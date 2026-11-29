@@ -1537,5 +1537,67 @@
   "source": "Greater Good Magazine",
   "published": "2026-10-14T18:23:00+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-11-29",
+  "category": 1,
+  "url": "https://www.sciencedaily.com/releases/2026/11/261105081000.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/11/261105081000.htm",
+  "title": "For decades, we were told to avoid full-fat dairy. New research says otherwise",
+  "source": "ScienceDaily",
+  "published": "2026-11-06T05:51:36+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-11-29",
+  "category": 3,
+  "url": "https://www.bphope.com/10-ways-to-tell-its-real-love-or-bipolar-mania/",
+  "norm_url": "https://bphope.com/10-ways-to-tell-its-real-love-or-bipolar-mania",
+  "title": "Is It Love or Bipolar Mania?",
+  "source": "bpHope",
+  "published": "2026-11-17T15:10:24+00:00",
+  "focus": [
+   "Bipolar disorder"
+  ]
+ },
+ {
+  "date": "2026-11-29",
+  "category": 4,
+  "url": "https://aeon.co/essays/what-would-parenting-by-ai-look-like",
+  "norm_url": "https://aeon.co/essays/what-would-parenting-by-ai-look-like",
+  "title": "At least it remembers",
+  "source": "Aeon",
+  "published": "2026-11-19T11:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-11-29",
+  "category": 5,
+  "url": "https://www.sciencedaily.com/releases/2026/10/261013015805.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/10/261013015805.htm",
+  "title": "Scientists reveal why some workout recovery tricks can backfire",
+  "source": "ScienceDaily",
+  "published": "2026-10-14T12:04:20+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-11-29",
+  "category": 6,
+  "url": "https://www.psychologytoday.com/us/blog/in-the-name-of-love/202611/should-we-love-people-as-they-are",
+  "norm_url": "https://psychologytoday.com/us/blog/in-the-name-of-love/202611/should-we-love-people-as-they-are",
+  "title": "Should We Love People as They Are?",
+  "source": "Psychology Today",
+  "published": "2026-11-28T16:24:02+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-11-29",
+  "category": 7,
+  "url": "https://www.sciencedaily.com/releases/2026/11/261126033220.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/11/261126033220.htm",
+  "title": "Scientists identify two ages when children may be most vulnerable to screen time",
+  "source": "ScienceDaily",
+  "published": "2026-11-27T03:56:06+00:00",
+  "focus": []
  }
 ]
