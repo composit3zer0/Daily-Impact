@@ -1599,5 +1599,67 @@
   "source": "ScienceDaily",
   "published": "2026-11-27T03:56:06+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-11-30",
+  "category": 1,
+  "url": "https://www.sciencedaily.com/releases/2026/11/261128010416.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/11/261128010416.htm",
+  "title": "Yale scientists may have found a shortcut to the anti-aging benefits of eating less",
+  "source": "ScienceDaily",
+  "published": "2026-11-28T13:44:12+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-11-30",
+  "category": 3,
+  "url": "https://neurosciencenews.com/autism-words-numbers-risk-decisions-32410/",
+  "norm_url": "https://neurosciencenews.com/autism-words-numbers-risk-decisions-32410",
+  "title": "Autism Shapes How Words vs. Numbers Drive Risk Decisions",
+  "source": "Neuroscience News",
+  "published": "2026-11-12T21:30:44+00:00",
+  "focus": [
+   "Autism"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "category": 4,
+  "url": "https://theconversation.com/how-porn-became-so-extreme-and-how-its-shaping-the-sex-lives-of-young-people-293851",
+  "norm_url": "https://theconversation.com/how-porn-became-so-extreme-and-how-its-shaping-the-sex-lives-of-young-people-293851",
+  "title": "How porn became so extreme – and how it’s shaping the sex lives of young people",
+  "source": "The Conversation",
+  "published": "2026-10-29T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-11-30",
+  "category": 5,
+  "url": "https://www.bphope.com/top-bipolar-vitamins-and-supplements-and-what-to-avoid/",
+  "norm_url": "https://bphope.com/top-bipolar-vitamins-and-supplements-and-what-to-avoid",
+  "title": "Can Vitamins and Supplements Help Bipolar Disorder?",
+  "source": "bpHope",
+  "published": "2026-10-30T17:10:46+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-11-30",
+  "category": 6,
+  "url": "https://www.psychologytoday.com/us/blog/self-made/202611/5-signs-your-boundaries-are-too-rigid",
+  "norm_url": "https://psychologytoday.com/us/blog/self-made/202611/5-signs-your-boundaries-are-too-rigid",
+  "title": "5 Signs Your Boundaries Are Too Rigid",
+  "source": "Psychology Today",
+  "published": "2026-11-29T15:20:53+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-11-30",
+  "category": 7,
+  "url": "https://www.sciencedaily.com/releases/2026/11/261124055713.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/11/261124055713.htm",
+  "title": "Stanford scientists discover 3 hidden brain types behind ADHD and anxiety",
+  "source": "ScienceDaily",
+  "published": "2026-11-25T04:11:59+00:00",
+  "focus": []
  }
 ]
