@@ -1661,5 +1661,67 @@
   "source": "ScienceDaily",
   "published": "2026-11-25T04:11:59+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-12-01",
+  "category": 1,
+  "url": "https://www.npr.org/2026/11/30/nx-s1-6048723/sleep-bedtime-health",
+  "norm_url": "https://npr.org/2026/11/30/nx-s1-6048723/sleep-bedtime-health",
+  "title": "A simple sleep hack could improve your health",
+  "source": "NPR Shots",
+  "published": "2026-11-30T10:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-01",
+  "category": 3,
+  "url": "https://www.bphope.com/bipolar-research/cannabis-perimenopause-psychosis-depression-nature-exercise/",
+  "norm_url": "https://bphope.com/bipolar-research/cannabis-perimenopause-psychosis-depression-nature-exercise",
+  "title": "Bipolar Research and Insights: Cannabis, Perimenopause, Psychosis, and More | November 2026",
+  "source": "bpHope",
+  "published": "2026-11-21T15:55:41+00:00",
+  "focus": [
+   "Bipolar disorder"
+  ]
+ },
+ {
+  "date": "2026-12-01",
+  "category": 4,
+  "url": "https://restofworld.org/2026/mahjong-san-fancisco-tech-chinese-culture/",
+  "norm_url": "https://restofworld.org/2026/mahjong-san-fancisco-tech-chinese-culture",
+  "title": "As U.S.-China tensions rise, Silicon Valley gathers around the mahjong table",
+  "source": "Rest of World",
+  "published": "2026-11-30T11:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-01",
+  "category": 5,
+  "url": "https://www.sciencedaily.com/releases/2026/10/261007232940.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/10/261007232940.htm",
+  "title": "Scientists warn a popular vitamin D supplement may have a hidden downside",
+  "source": "ScienceDaily",
+  "published": "2026-10-08T04:06:26+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-01",
+  "category": 6,
+  "url": "https://www.psychologytoday.com/us/blog/women-who-stray/202611/is-pornography-really-replacing-sex-for-young-people",
+  "norm_url": "https://psychologytoday.com/us/blog/women-who-stray/202611/is-pornography-really-replacing-sex-for-young-people",
+  "title": "Is Pornography Really Replacing Sex for Young People?",
+  "source": "Psychology Today",
+  "published": "2026-12-01T00:09:07+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-01",
+  "category": 7,
+  "url": "https://hechingerreport.org/improving-kids-literacy-is-hard-georgia-bets-that-coaching-for-teachers-can-help/",
+  "norm_url": "https://hechingerreport.org/improving-kids-literacy-is-hard-georgia-bets-that-coaching-for-teachers-can-help",
+  "title": "Improving kids’ literacy is hard. This state bets that coaching for teachers can help",
+  "source": "The Hechinger Report",
+  "published": "2026-11-30T11:04:24+00:00",
+  "focus": []
  }
 ]
