@@ -1795,5 +1795,77 @@
   "source": "Child Mind Institute",
   "published": "2026-12-01T17:49:04+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-12-03",
+  "category": 1,
+  "url": "https://www.sciencedaily.com/releases/2026/11/261128193123.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/11/261128193123.htm",
+  "title": "Ultra-processed foods may change your brain in just two weeks",
+  "source": "ScienceDaily",
+  "published": "2026-12-02T12:13:08+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-03",
+  "category": 2,
+  "url": "https://www.lionsroar.com/what-ai-cant-know/",
+  "norm_url": "https://lionsroar.com/what-ai-cant-know",
+  "title": "What AI Can’t Know",
+  "source": "Lion's Roar",
+  "published": "2026-12-02T18:47:40+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-03",
+  "category": 3,
+  "url": "https://www.additudemag.com/dopamine-deficiency-adhd-and-binge-eating/",
+  "norm_url": "https://additudemag.com/dopamine-deficiency-adhd-and-binge-eating",
+  "title": "Half of People with Eating Disorders Show Signs of Undiagnosed ADHD: Study",
+  "source": "ADDitude",
+  "published": "2026-11-18T22:46:06+00:00",
+  "focus": [
+   "ADHD"
+  ]
+ },
+ {
+  "date": "2026-12-03",
+  "category": 4,
+  "url": "https://aeon.co/essays/are-mental-illnesses-universal-or-are-they-culturally-specific",
+  "norm_url": "https://aeon.co/essays/are-mental-illnesses-universal-or-are-they-culturally-specific",
+  "title": "Is mental illness universal?",
+  "source": "Aeon",
+  "published": "2026-11-24T11:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-03",
+  "category": 5,
+  "url": "https://sciencebasedmedicine.org/lifewave-pseudoscience/",
+  "norm_url": "https://sciencebasedmedicine.org/lifewave-pseudoscience",
+  "title": "LifeWave Pseudoscience",
+  "source": "Science-Based Medicine",
+  "published": "2026-12-02T14:10:12+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-03",
+  "category": 6,
+  "url": "https://www.psychologytoday.com/us/blog/social-instincts/202612/can-too-much-honesty-ruin-your-relationship",
+  "norm_url": "https://psychologytoday.com/us/blog/social-instincts/202612/can-too-much-honesty-ruin-your-relationship",
+  "title": "Can Too Much Honesty Ruin Your Relationship?",
+  "source": "Psychology Today",
+  "published": "2026-12-02T12:14:21+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-03",
+  "category": 7,
+  "url": "https://neurosciencenews.com/maternal-infections-autism-risk-31226/",
+  "norm_url": "https://neurosciencenews.com/maternal-infections-autism-risk-31226",
+  "title": "Maternal Infections Drive Autism Risk",
+  "source": "Neuroscience News",
+  "published": "2026-09-21T16:57:20+00:00",
+  "focus": []
  }
 ]
