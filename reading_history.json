@@ -1929,5 +1929,77 @@
   "source": "The Gottman Institute",
   "published": "2026-12-02T06:22:11+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-12-05",
+  "category": 1,
+  "url": "https://theconversation.com/jumping-hopping-and-skipping-can-help-over-50s-stay-independent-as-they-get-older-heres-what-the-evidence-says-297438",
+  "norm_url": "https://theconversation.com/jumping-hopping-and-skipping-can-help-over-50s-stay-independent-as-they-get-older-heres-what-the-evidence-says-297438",
+  "title": "Jumping, hopping and skipping can help over-50s stay independent as they get older – here’s what the evidence says",
+  "source": "The Conversation",
+  "published": "2026-12-02T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-05",
+  "category": 2,
+  "url": "https://www.lionsroar.com/two-quietly-powerful-practices/",
+  "norm_url": "https://lionsroar.com/two-quietly-powerful-practices",
+  "title": "Two Quietly Powerful Practices",
+  "source": "Lion's Roar",
+  "published": "2026-12-02T18:47:40+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-05",
+  "category": 3,
+  "url": "https://www.sciencedaily.com/releases/2026/09/260929053543.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/09/260929053543.htm",
+  "title": "Scientists may have found a “unifying theory” of chronic fatigue",
+  "source": "ScienceDaily",
+  "published": "2026-10-02T01:59:44+00:00",
+  "focus": [
+   "PTSD"
+  ]
+ },
+ {
+  "date": "2026-12-05",
+  "category": 4,
+  "url": "https://restofworld.org/2026/character-ai-bankruptcy-auction-user-data-privacy/",
+  "norm_url": "https://restofworld.org/2026/character-ai-bankruptcy-auction-user-data-privacy",
+  "title": "If Character.AI is sold, who protects the private chats of its global users?",
+  "source": "Rest of World",
+  "published": "2026-12-04T11:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-05",
+  "category": 5,
+  "url": "https://www.sciencedaily.com/releases/2026/11/261130004228.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/11/261130004228.htm",
+  "title": "This ancient herbal remedy could make it easier to drink less alcohol",
+  "source": "ScienceDaily",
+  "published": "2026-12-04T07:33:12+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-05",
+  "category": 6,
+  "url": "https://www.psychologytoday.com/us/blog/psyched-about-sex/202612/the-death-of-the-make-out-session",
+  "norm_url": "https://psychologytoday.com/us/blog/psyched-about-sex/202612/the-death-of-the-make-out-session",
+  "title": "The Death of the Make-Out Session",
+  "source": "Psychology Today",
+  "published": "2026-12-04T16:13:20+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-05",
+  "category": 7,
+  "url": "https://hechingerreport.org/stable-housing-reduces-chronic-disease/",
+  "norm_url": "https://hechingerreport.org/stable-housing-reduces-chronic-disease",
+  "title": "Housing assistance for young children could be key to reducing chronic disease",
+  "source": "The Hechinger Report",
+  "published": "2026-12-03T18:50:00+00:00",
+  "focus": []
  }
 ]
