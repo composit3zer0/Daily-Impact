@@ -2001,5 +2001,77 @@
   "source": "The Hechinger Report",
   "published": "2026-12-03T18:50:00+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-12-06",
+  "category": 1,
+  "url": "https://theconversation.com/rapamycin-drug-being-trialled-to-combat-alzheimers-and-ageing-heres-what-the-evidence-says-296970",
+  "norm_url": "https://theconversation.com/rapamycin-drug-being-trialled-to-combat-alzheimers-and-ageing-heres-what-the-evidence-says-296970",
+  "title": "Rapamycin: drug being trialled to combat Alzheimer’s and ageing – here’s what the evidence says",
+  "source": "The Conversation",
+  "published": "2026-12-04T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-06",
+  "category": 2,
+  "url": "https://www.lionsroar.com/joy-from-beginning-to-end/",
+  "norm_url": "https://lionsroar.com/joy-from-beginning-to-end",
+  "title": "Joy from Beginning to End",
+  "source": "Lion's Roar",
+  "published": "2026-12-02T18:47:40+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-06",
+  "category": 3,
+  "url": "https://www.sciencedaily.com/releases/2026/11/261127203622.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/11/261127203622.htm",
+  "title": "Brain scans reveal that autistic brains are far more diverse than expected",
+  "source": "ScienceDaily",
+  "published": "2026-11-28T23:51:04+00:00",
+  "focus": [
+   "Autism"
+  ]
+ },
+ {
+  "date": "2026-12-06",
+  "category": 4,
+  "url": "https://restofworld.org/2026/satellite-internet-starlink-shutdown/",
+  "norm_url": "https://restofworld.org/2026/satellite-internet-starlink-shutdown",
+  "title": "The myth of the shutdown-proof satellite network",
+  "source": "Rest of World",
+  "published": "2026-12-03T11:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-06",
+  "category": 5,
+  "url": "https://www.sciencedaily.com/releases/2026/10/261031221203.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/10/261031221203.htm",
+  "title": "Drinking tea may help protect your heart, but there’s a surprising catch",
+  "source": "ScienceDaily",
+  "published": "2026-11-01T11:29:04+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-06",
+  "category": 6,
+  "url": "https://www.psychologytoday.com/us/blog/identity-in-disruption/202612/when-the-chatbots-a-honeypot",
+  "norm_url": "https://psychologytoday.com/us/blog/identity-in-disruption/202612/when-the-chatbots-a-honeypot",
+  "title": "When the Chatbot's a Honeypot",
+  "source": "Psychology Today",
+  "published": "2026-12-04T17:39:57+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-06",
+  "category": 7,
+  "url": "https://hechingerreport.org/are-schools-hitting-snooze-on-an-easy-academic-boost/",
+  "norm_url": "https://hechingerreport.org/are-schools-hitting-snooze-on-an-easy-academic-boost",
+  "title": "Are schools hitting snooze on an easy academic boost?",
+  "source": "The Hechinger Report",
+  "published": "2026-12-02T06:00:00+00:00",
+  "focus": []
  }
 ]
