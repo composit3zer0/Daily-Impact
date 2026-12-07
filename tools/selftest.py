@@ -188,6 +188,27 @@ def briefing_with_search_page_links_is_retried_once():
         finally:
             claude_llm.ask = real
 
+
+@test
+def news_story_whose_web_address_is_older_than_its_date_is_stale():
+    u = gr.url_date
+    assert u('https://www.sciencedaily.com/releases/2026/11/261130075014.htm') == (datetime(2026, 11, 30).date(), True)
+    assert u('https://www.abc.net.au/news/2026-12-07/asx/107467882') == (datetime(2026, 12, 7).date(), True)
+    assert u('https://example.com/2026/11/slug') == (datetime(2026, 11, 30).date(), False)
+    assert u('https://www.nationthailand.com/news/politics/40074354') is None
+    assert u('https://site.com/a?id=20261101') is None                  # query strings are ignored
+    h = lambda n: (BKK_NOW - timedelta(hours=n)).isoformat()
+    report = news_page([
+        ('Relabelled', h(20), 'general', 'https://www.sciencedaily.com/releases/2026/11/261110075014.htm'),
+        ('Month only', h(20), 'general', 'https://example.com/2026/10/slug'),
+        ('Same day', h(20), 'general', 'https://example.com/2026/11/17/slug'),
+        ('Yesterday in URL', h(5), 'general', 'https://example.com/2026/11/17/other'),   # time-zone slack
+        ('No date in URL', h(20), 'general', 'https://example.com/news/123')])
+    stale = {st['title']: why for st, why in gr.stale_news(report, BKK_NOW)}
+    assert set(stale) == {'Relabelled', 'Month only'}, stale
+    assert 'web address' in stale['Relabelled']
+    assert titles(gr.finish_briefing(report, BKK_NOW)) == ['Same day', 'Yesterday in URL', 'No date in URL']
+
 @test
 def reading_age_limit_is_three_months():
     assert er.MAX_AGE_DAYS == 90
