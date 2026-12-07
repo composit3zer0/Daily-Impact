@@ -16,6 +16,9 @@ is then removed from the page rather than published.
 A briefing with fewer than MIN_NEWS_STORIES fresh stories is also retried once,
 asking for more stories inside the same limits; the attempt with more fresh
 stories is published.
+Each story's source link must be the article itself, not a search page (the
+template used to produce Google News search links); search links trigger the
+same single retry.
 """
 import glob
 import os
@@ -113,8 +116,10 @@ def news_stories(report):
                     published = published.replace(tzinfo=BANGKOK)
             except ValueError:
                 published = None
+        src = re.search(r'class="story-source"[^>]*>.*?<a\b[^>]*href="([^"]*)"', block, re.I | re.S)
         stories.append({'start': m.start(), 'end': stop, 'title': title,
-                        'kind': kind, 'published': published})
+                        'kind': kind, 'published': published,
+                        'source_url': src.group(1).strip() if src else None})
         pos = stop
     return stories
 
@@ -133,6 +138,16 @@ def stale_news(report, now):
             hours = (now - st['published']).total_seconds() / 3600
             out.append((st, f"{hours:.0f} hours old (limit {limit} h for {st['kind'] or 'market'} news)"))
     return out
+
+
+SEARCH_LINK = re.compile(r'^https?://([^/]*\.)?(news\.google\.[^/]+|google\.[^/]+/search|bing\.com/(news/)?search'
+                         r'|duckduckgo\.com|search\.yahoo\.com)', re.I)
+
+
+def search_links(report):
+    """News stories whose source link is a search page (or missing) instead of the article."""
+    return [st for st in news_stories(report)
+            if not st['source_url'] or SEARCH_LINK.match(st['source_url'])]
 
 
 def remove_stale_news(report, now):
@@ -180,7 +195,10 @@ def freshness_rules(now):
         f"Published 17 Nov 2026, 14:00 Bangkok</div> "
         f'with the real publication time converted to Bangkok time, and data-kind="market" for market '
         f'news or data-kind="general" for everything else. Stories without this line, or older than '
-        f"the limits, are removed automatically. The time now is {now.strftime('%Y-%m-%d %H:%M')} Bangkok."
+        f"the limits, are removed automatically. The time now is {now.strftime('%Y-%m-%d %H:%M')} Bangkok. "
+        f"SOURCE LINKS (this overrides any link format in the template): each story's source link "
+        f"(the <a href> in its story-source line) must be the exact URL of the source article you "
+        f"opened and took the date from. Never link to a search page such as news.google.com/search."
     )
 
 
@@ -222,14 +240,19 @@ def generate_briefing(now, system_prompt):
             continue
         stale = stale_news(report, now)
         fresh = len(news_stories(report)) - len(stale)
-        if not stale and fresh >= MIN_NEWS_STORIES:
+        searchy = search_links(report)
+        if not stale and fresh >= MIN_NEWS_STORIES and not searchy:
             return finish_briefing(report, now)
         if stale:
             print(f"Briefing attempt {attempt}: {len(stale)} News stories break the freshness rules")
         if fresh < MIN_NEWS_STORIES:
             print(f"Briefing attempt {attempt}: only {fresh} fresh News stories (want {MIN_NEWS_STORIES})")
-        if best is None or fresh > best[1]:
-            best = (report, fresh)
+        if searchy:
+            print(f"Briefing attempt {attempt}: {len(searchy)} News stories link to a search page, not the article")
+        # Best = most fresh stories, then fewest search links.
+        score = (fresh, -len(searchy))
+        if best is None or score > best[1]:
+            best = (report, score)
         notes = []
         if stale:
             notes.append("Your previous answer had News stories that break the freshness rules: " +
@@ -241,6 +264,10 @@ def generate_briefing(now, system_prompt):
                          f"regions, business, technology, science, health, policy) for stories "
                          f"published inside the limits, and keep every story you already had that met them. "
                          f"Do not include anything older than the limits.")
+        if searchy:
+            notes.append(f"{len(searchy)} News stories linked to a search page or had no source link "
+                         f"instead of the article itself (for example \"{searchy[0]['title']}\"). "
+                         f"Link every story to the exact URL of the article you opened.")
         feedback = ' '.join(notes) + " Write the complete page again."
     if best:
         return finish_briefing(best[0], now)

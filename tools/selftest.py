@@ -82,11 +82,13 @@ BKK_NOW = datetime(2026, 11, 18, 7, 50, tzinfo=gr.BANGKOK)
 
 def news_page(stories, label=None):
     """A complete page whose News section holds the given (title, published, kind) stories."""
-    def story(title, published, kind):
+    def story(title, published, kind, url=None):
         date = ('' if published is None else
                 f'<div class="story-date" data-published="{published}" data-kind="{kind}">Published</div>')
+        url = url or 'https://example.com/news/' + re.sub(r'\W+', '-', title.lower())
         return (f'<div class="story"><div class="story-title">{title}</div>{date}'
-                f'<div class="story-summary">{"text " * 20}</div></div>')
+                f'<div class="story-summary">{"text " * 20}</div>'
+                f'<div class="story-source"><a href="{url}" target="_blank">Example</a></div></div>')
     news = (f'<div class="card"><div class="section-header">News</div><div class="news-scroll">'
             + (f'<div class="subsection-label">{label}</div>' if label else '')
             + ''.join(story(*s) for s in stories) + '</div></div>')
@@ -165,6 +167,26 @@ def briefing_with_too_few_fresh_stories_retries_and_keeps_the_fuller_one():
         assert len(calls) == 1
     finally:
         claude_llm.ask = real
+
+
+@test
+def briefing_with_search_page_links_is_retried_once():
+    h = lambda n: (BKK_NOW - timedelta(hours=n)).isoformat()
+    g = 'https://news.google.com/search?q=Story+2026'
+    searchy = news_page([(f'S{i}', h(i + 1), 'general', g) for i in range(6)])
+    good = news_page([(f'S{i}', h(i + 1), 'general') for i in range(6)])
+    assert len(gr.search_links(searchy)) == 6 and gr.search_links(good) == []
+    for second, want_links in ((good, 0), (searchy, 6)):
+        calls, pages = [], [searchy, second]
+        real = claude_llm.ask
+        claude_llm.ask = lambda prompt, **kw: calls.append(prompt) or pages[len(calls) - 1]
+        try:
+            out = gr.generate_briefing(BKK_NOW, 'system')
+            assert len(calls) == 2 and 'search page' in calls[1], calls[1:]
+            assert 'news.google.com/search' in calls[0]          # the rule is in the first prompt too
+            assert len(gr.search_links(out)) == want_links and len(titles(out)) == 6
+        finally:
+            claude_llm.ask = real
 
 @test
 def reading_age_limit_is_three_months():
