@@ -274,6 +274,51 @@ def generate_briefing(now, system_prompt):
     raise SystemExit("ERROR: briefing still incomplete after a retry; not publishing a broken page")
 
 
+READING_HISTORY = 'reading_history.json'
+
+
+def read_reading_history():
+    try:
+        with open(READING_HISTORY, encoding='utf-8') as f:
+            return f.read()
+    except OSError:
+        return None
+
+
+def restore_reading_history(text):
+    """Undo this run's reading picks when its edition is not published."""
+    if text is not None:
+        with open(READING_HISTORY, 'w', encoding='utf-8') as f:
+            f.write(text)
+
+
+def keep_earlier_edition(archive_filename, report):
+    """True when today's edition already exists and meets the standard better than this one.
+
+    A same-day re-run (for example the watchdog's automatic fresh run) must never replace a
+    better edition with a worse one. Freshness is left out of the comparison: each edition
+    was checked against the limits when it was made.
+    """
+    if not os.path.exists(archive_filename):
+        return False
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tools'))
+        from check_edition import edition_problems, shortfall
+        with open(archive_filename, encoding='utf-8') as f:
+            earlier = shortfall(f.read())
+        new = shortfall(report)
+    except Exception as e:  # noqa: BLE001
+        print(f"WARNING: could not compare with the earlier edition ({e}); publishing the new one")
+        return False
+    if new > earlier:
+        print(f"Kept the earlier edition of today (shortfall {earlier}); this run's is worse "
+              f"(shortfall {new}: {'; '.join(edition_problems(report))})")
+        return True
+    if os.path.exists(archive_filename):
+        print(f"Replacing today's earlier edition (shortfall {earlier}) with this run's (shortfall {new})")
+    return False
+
+
 def main():
     now = datetime.now(BANGKOK)
     archive_filename = now.strftime('%Y-%m-%d') + '.html'
@@ -281,6 +326,7 @@ def main():
     system_prompt = os.environ['SYSTEM_PROMPT']
 
     report = generate_briefing(now, system_prompt)
+    history_before = read_reading_history()
 
     # Add "Today's Essential Reading". This step never blocks the main report:
     # on any failure the briefing is published without the section.
@@ -290,15 +336,18 @@ def main():
     except Exception as e:
         print(f"WARNING: Essential Reading skipped: {e}")
 
-    # Write today's report as index.html (live page)
-    with open('index.html', 'w', encoding='utf-8') as f:
-        f.write(report)
-    print("Written: index.html")
+    if keep_earlier_edition(archive_filename, report):
+        restore_reading_history(history_before)
+    else:
+        # Write today's report as index.html (live page)
+        with open('index.html', 'w', encoding='utf-8') as f:
+            f.write(report)
+        print("Written: index.html")
 
-    # Write archive copy
-    with open(archive_filename, 'w', encoding='utf-8') as f:
-        f.write(report)
-    print(f"Written: {archive_filename}")
+        # Write archive copy
+        with open(archive_filename, 'w', encoding='utf-8') as f:
+            f.write(report)
+        print(f"Written: {archive_filename}")
 
     # Rebuild archive index
     archive_files = sorted(glob.glob('20*.html'), reverse=True)

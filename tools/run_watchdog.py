@@ -8,7 +8,10 @@ self-repair job (tools/self_repair.py) then asks Claude to fix the code.
 Modes (run by .github/workflows/run-watchdog.yml):
   after-run   right after each Daily Impact Report run. Alerts on a failed or
               cancelled run, or a successful run whose Essential Reading
-              section is missing or too thin.
+              section is missing or too thin. Then checks the published
+              edition against the standard (tools/check_edition.py); an
+              edition below it gets an alert and, once a day, an automatic
+              fresh run (the `rerun` job, comment marked RERUN_TAG).
   daily       safety net. Alerts when there is no successful run on main
               today (UTC) or the workflow has been disabled.
 
@@ -26,6 +29,8 @@ REPO = os.environ.get('GITHUB_REPOSITORY', 'composit3zer0/Daily-Impact')
 WORKFLOW = 'daily-report.yml'
 LABEL = 'daily-impact-alert'
 MIN_READING = 4          # alert when fewer of the 7 recommendations were published
+RERUN_TAG = '[auto-rerun]'
+MAX_RERUNS_PER_DAY = 1   # fresh runs started because the edition fell below the standard
 
 
 def gh(*args, check=True):
@@ -93,6 +98,42 @@ def alert(title, body, repairable=False):
     set_output(alert='true', issue=number or '', repairable='true' if repairable else 'false')
 
 
+def reruns_today(number):
+    """Automatic re-runs already requested today (UTC), counted from the alert issue's comments."""
+    if not number:
+        return 0
+    today = datetime.now(timezone.utc).date().isoformat()
+    out = gh('api', f'repos/{REPO}/issues/{number}/comments?per_page=100', '--jq',
+             f'[.[] | select((.created_at | startswith("{today}")) and (.body | contains("{RERUN_TAG}")))] | length',
+             check=False).strip()
+    return int(out) if out.isdigit() else 0
+
+
+def published_edition():
+    """The live index.html on main, or None."""
+    out = gh('api', f'repos/{REPO}/contents/index.html?ref=main', '-H',
+             'Accept: application/vnd.github.raw', check=False)
+    return out or None
+
+
+def run_started():
+    raw = os.environ.get('RUN_STARTED', '')
+    try:
+        return datetime.fromisoformat(raw.replace('Z', '+00:00')) if raw else None
+    except ValueError:
+        return None
+
+
+def edition_check():
+    """Problems with the published edition (empty = meets the standard)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from check_edition import edition_problems
+    html = published_edition()
+    if not html:
+        return ['Could not read the published index.html to check it.']
+    return edition_problems(html, run_started())
+
+
 def resolve(run_url):
     number = open_issue()
     if number:
@@ -129,8 +170,24 @@ def after_run():
         alert('run degraded',
               f'Run: {url} succeeded, but:\n' + '\n'.join(f'- {p}' for p in problems) +
               f'\n\nRelevant log lines:\n```\n{tail_of_log(log)}\n```', repairable=True)
-    else:
-        resolve(url)
+        return
+    try:
+        below = edition_check()
+    except Exception as e:  # noqa: BLE001  (the check must never hide a healthy run)
+        print(f'Edition check could not run: {e}')
+        below = []
+    if below:
+        alert('edition below standard',
+              f'Run: {url} published an edition that falls short of the standard:\n' +
+              '\n'.join(f'- {p}' for p in below))
+        number = open_issue()
+        if reruns_today(number) < MAX_RERUNS_PER_DAY:
+            set_output(rerun='true')
+            print('Requesting one automatic fresh run.')
+        else:
+            print('Automatic re-run already used today; leaving this for the owner and the 16:41 check.')
+        return
+    resolve(url)
 
 
 def daily():

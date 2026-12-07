@@ -27,11 +27,12 @@ jobs:
     outputs:
       alert: ${{ steps.after.outputs.alert }}
       repairable: ${{ steps.after.outputs.repairable }}
+      rerun: ${{ steps.after.outputs.rerun }}
       issue: ${{ steps.after.outputs.issue }}
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: tools
+          sparse-checkout: tools      # cone mode also brings the root files (generate_report.py)
       - name: Check after a run
         id: after
         if: github.event_name == 'workflow_run'
@@ -41,12 +42,35 @@ jobs:
           RUN_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
           RUN_URL: ${{ github.event.workflow_run.html_url }}
           RUN_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          RUN_STARTED: ${{ github.event.workflow_run.run_started_at }}
         run: python3 tools/run_watchdog.py after-run
       - name: Daily safety check
         if: github.event_name != 'workflow_run'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 tools/run_watchdog.py daily
+
+  rerun:
+    # The edition was published but falls below the standard (thin News, search links,
+    # stories outside the freshness limits, fewer than 7 reading picks): start one fresh
+    # run a day. generate_report.py keeps the earlier edition if the new one is worse.
+    needs: watch
+    if: needs.watch.outputs.rerun == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      issues: write
+    steps:
+      - name: Start a fresh Daily Impact run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ needs.watch.outputs.issue }}
+        run: |
+          gh workflow run daily-report.yml --repo "$GITHUB_REPOSITORY" --ref main
+          if [ -n "$ISSUE" ]; then
+            gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "[auto-rerun] Started one fresh Daily Impact run to bring today's edition up to standard. The watchdog will close this issue if it comes out healthy."
+          fi
 
   repair:
     needs: watch
