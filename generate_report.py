@@ -124,6 +124,43 @@ def news_stories(report):
     return stories
 
 
+_URL_DAY = [
+    re.compile(r'(?<!\d)(20\d\d)[/_-](\d{1,2})[/_-](\d{1,2})(?!\d)'),            # /2026/12/06/, 2026-12-06
+    re.compile(r'/releases/(20)\d\d/\d\d/(\d\d)(\d\d)(\d\d)\d'),               # ScienceDaily 261130...
+    re.compile(r'(?<![\d.])(20\d\d)(\d\d)(\d\d)(?![\d.])'),                      # 20261206
+]
+_URL_MONTH = re.compile(r'(?<!\d)(20\d\d)/(\d{1,2})/(?!\d{1,2}(?:/|\d))')        # /2026/11/ with no day
+
+
+def url_date(url):
+    """Latest date the article can be from, judging by its web address: (date, exact) or None.
+
+    exact=False for a month-only address (/2026/11/slug), which gives the month's last day.
+    """
+    if not url:
+        return None
+    path = re.sub(r'^https?://[^/]+', '', url).split('?')[0]
+    for i, rx in enumerate(_URL_DAY):
+        m = rx.search(path)
+        if not m:
+            continue
+        if i == 1:                                   # ScienceDaily: century from "20", YYMMDD
+            y, mo, d = 2000 + int(m.group(2)), int(m.group(3)), int(m.group(4))
+        else:
+            y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        try:
+            return datetime(y, mo, d).date(), True
+        except ValueError:
+            continue
+    m = _URL_MONTH.search(path)
+    if m:
+        y, mo = int(m.group(1)), int(m.group(2))
+        if 1 <= mo <= 12:
+            nxt = datetime(y + (mo == 12), mo % 12 + 1, 1)
+            return (nxt - timedelta(days=1)).date(), False
+    return None
+
+
 def stale_news(report, now):
     """News stories that break the freshness rules, as (story, reason) pairs."""
     out = []
@@ -137,6 +174,13 @@ def stale_news(report, now):
         elif now - st['published'] > timedelta(hours=limit):
             hours = (now - st['published']).total_seconds() / 3600
             out.append((st, f"{hours:.0f} hours old (limit {limit} h for {st['kind'] or 'market'} news)"))
+        else:
+            # The web address can date the article too; a day's slack covers time zones.
+            ud = url_date(st.get('source_url'))
+            if ud and ud[0] + timedelta(days=1) < st['published'].astimezone(BANGKOK).date():
+                when = ud[0].isoformat() if ud[1] else f"no later than {ud[0].isoformat()}"
+                out.append((st, f"its web address dates it {when}, earlier than the date shown "
+                                f"({st['published'].astimezone(BANGKOK).date().isoformat()})"))
     return out
 
 
@@ -198,7 +242,10 @@ def freshness_rules(now):
         f"the limits, are removed automatically. The time now is {now.strftime('%Y-%m-%d %H:%M')} Bangkok. "
         f"SOURCE LINKS (this overrides any link format in the template): each story's source link "
         f"(the <a href> in its story-source line) must be the exact URL of the source article you "
-        f"opened and took the date from. Never link to a search page such as news.google.com/search."
+        f"opened and took the date from. Never link to a search page such as news.google.com/search. "
+        f"The script also reads any date in that web address (such as /2026/11/30/ or ScienceDaily's "
+        f"/releases/2026/11/261130...): a story whose address is older than the date shown is removed, "
+        f"so give the article's original publication date, not the day you found it."
     )
 
 
