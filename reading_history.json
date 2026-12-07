@@ -2109,11 +2109,21 @@
  {
   "date": "2026-12-07",
   "category": 4,
-  "url": "https://www.pewresearch.org/short-reads/2026/11/11/key-facts-about-us-data-centers/",
-  "norm_url": "https://pewresearch.org/short-reads/2026/11/11/key-facts-about-us-data-centers",
-  "title": "Key Facts About U.S. Data Centers",
-  "source": "Pew Research Center",
-  "published": "2026-11-11T00:00:00+00:00",
+  "url": "https://psyche.co/notes-to-self/how-celebrity-gossip-and-literary-scandal-eased-my-stress",
+  "norm_url": "https://psyche.co/notes-to-self/how-celebrity-gossip-and-literary-scandal-eased-my-stress",
+  "title": "In praise of online gossip",
+  "source": "Psyche",
+  "published": "2026-12-02T11:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-07",
+  "category": 5,
+  "url": "https://www.sciencedaily.com/releases/2026/12/261202040559.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/12/261202040559.htm",
+  "title": "Nearly 10,000 patients reveal what really works for knee arthritis pain",
+  "source": "ScienceDaily",
+  "published": "2026-12-05T17:50:11+00:00",
   "focus": []
  },
  {
