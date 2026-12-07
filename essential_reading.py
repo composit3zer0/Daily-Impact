@@ -495,13 +495,20 @@ def shortlist(model, system, candidates, context_text, focus=None, history=()):
             for num, _ in CATEGORIES}
 
 
-def search_fallback(model, system, num, context_text, blocked, focus_label=None):
-    """Ask Claude (with web search) for candidate URLs for one category."""
+def search_fallback(model, system, num, context_text, blocked, focus_label=None, rejected=None):
+    """Ask Claude (with web search) for candidate URLs for one category.
+
+    `rejected`: why today's candidates were turned down (rescue round), so the search
+    looks for articles that squarely fit the category instead.
+    """
     import claude_llm
     what = (f"article on {focus_label} (the editorial focus) for category {num}: {CATEGORY_NAMES[num]}"
             if focus_label else f"suitable article for category {num}: {CATEGORY_NAMES[num]}")
+    opening = (f"None of today's candidates for category {num}: {CATEGORY_NAMES[num]} could be "
+               f"recommended ({rejected.rstrip('.')}). Find articles that squarely fit this category. "
+               if rejected else f"Our curated feeds have no {what} today. ")
     prompt = (
-        f"Our curated feeds have no {what} today. "
+        opening +
         f"Use web search to find up to 4 exceptional, freely accessible articles or essays "
         f"{'on ' + focus_label if focus_label else 'in this category'} published within the last {MAX_AGE_DAYS} days. Exclude these paywalled or unsuitable "
         f"domains: {', '.join(blocked)}. Give the direct article URL exactly as published; do not guess "
@@ -744,6 +751,52 @@ def build_picks(model, report, now, today):
                     choices[str(num)] = redo[str(num)]
         except Exception as e:  # noqa: BLE001
             log(f"correction round failed: {e}")
+
+    # Rescue round: a category still without a pick (no candidate fitted, or none could be
+    # verified) gets one targeted web search; new verified articles go back to Claude.
+    rescue = [num for num, _ in CATEGORIES if not (choices.get(str(num)) or {}).get('id')]
+    if rescue:
+        log(f"rescue round for categories {rescue}")
+    newly = set()
+    for num in rescue:
+        if out_of_time():
+            log(f"cat {num}: time budget used up, skipping rescue search")
+            break
+        reason = (choices.get(str(num)) or {}).get('reason') or 'no candidate met the editorial bar'
+        label = focus[num]['label'] if num in focus else None
+        try:
+            urls = search_fallback(model, system, num, context_text, blocked, label, rejected=reason)
+        except Exception as e:  # noqa: BLE001
+            log(f"cat {num} rescue search failed: {e}")
+            continue
+        known = {normalize_url(v['final_url']) for v in verified[num]}
+        for _, res in verify_many([{'url': u} for u in urls]):
+            if not res['ok']:
+                log(f"cat {num} rescue rejected {res['url']}: {res['reason']}")
+                continue
+            if not accept(res, res['title']) or normalize_url(res['final_url']) in known:
+                continue
+            art = tag_focus(num, dict(res, id=f"S{sid + 1}",
+                                      source=res.get('site_name') or domain_of(res['final_url'])))
+            if num in focus and any(v.get('focus') for v in verified[num]) and not art.get('focus'):
+                continue                    # keep the focus filter's guarantee
+            sid += 1
+            known.add(normalize_url(res['final_url']))
+            verified[num].append(art)
+            newly.add(num)
+    if newly:
+        used_ids = [ch.get('id') for ch in choices.values() if isinstance(ch, dict) and ch.get('id')]
+        fb = ("RESCUE ROUND (answer only these categories): new candidates were found by a targeted "
+              "search because no pick was made earlier. Choose one that genuinely fits, or null with a "
+              "reason. Articles already used elsewhere today: " + (', '.join(used_ids) or 'none') + '.')
+        try:
+            redo = write_summaries(model, system, verified, context_text, only=newly, feedback=fb)
+            for num in newly:
+                if (redo.get(str(num)) or {}).get('id'):
+                    choices[str(num)] = redo[str(num)]
+                    log(f"cat {num}: rescued")
+        except Exception as e:  # noqa: BLE001
+            log(f"rescue summaries failed: {e}")
 
     picks, used = {}, set()
     for num, _ in CATEGORIES:

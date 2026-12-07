@@ -82,11 +82,13 @@ BKK_NOW = datetime(2026, 11, 18, 7, 50, tzinfo=gr.BANGKOK)
 
 def news_page(stories, label=None):
     """A complete page whose News section holds the given (title, published, kind) stories."""
-    def story(title, published, kind):
+    def story(title, published, kind, url=None):
         date = ('' if published is None else
                 f'<div class="story-date" data-published="{published}" data-kind="{kind}">Published</div>')
+        url = url or 'https://example.com/news/' + re.sub(r'\W+', '-', title.lower())
         return (f'<div class="story"><div class="story-title">{title}</div>{date}'
-                f'<div class="story-summary">{"text " * 20}</div></div>')
+                f'<div class="story-summary">{"text " * 20}</div>'
+                f'<div class="story-source"><a href="{url}" target="_blank">Example</a></div></div>')
     news = (f'<div class="card"><div class="section-header">News</div><div class="news-scroll">'
             + (f'<div class="subsection-label">{label}</div>' if label else '')
             + ''.join(story(*s) for s in stories) + '</div></div>')
@@ -165,6 +167,26 @@ def briefing_with_too_few_fresh_stories_retries_and_keeps_the_fuller_one():
         assert len(calls) == 1
     finally:
         claude_llm.ask = real
+
+
+@test
+def briefing_with_search_page_links_is_retried_once():
+    h = lambda n: (BKK_NOW - timedelta(hours=n)).isoformat()
+    g = 'https://news.google.com/search?q=Story+2026'
+    searchy = news_page([(f'S{i}', h(i + 1), 'general', g) for i in range(6)])
+    good = news_page([(f'S{i}', h(i + 1), 'general') for i in range(6)])
+    assert len(gr.search_links(searchy)) == 6 and gr.search_links(good) == []
+    for second, want_links in ((good, 0), (searchy, 6)):
+        calls, pages = [], [searchy, second]
+        real = claude_llm.ask
+        claude_llm.ask = lambda prompt, **kw: calls.append(prompt) or pages[len(calls) - 1]
+        try:
+            out = gr.generate_briefing(BKK_NOW, 'system')
+            assert len(calls) == 2 and 'search page' in calls[1], calls[1:]
+            assert 'news.google.com/search' in calls[0]          # the rule is in the first prompt too
+            assert len(gr.search_links(out)) == want_links and len(titles(out)) == 6
+        finally:
+            claude_llm.ask = real
 
 @test
 def reading_age_limit_is_three_months():
@@ -248,6 +270,72 @@ def reading_pipeline_end_to_end_with_stub_claude():
 
 
 @test
+def reading_rescue_round_fills_a_category_claude_left_empty():
+    tmp = tempfile.mkdtemp()
+    saved = (er.HERE, er.HISTORY_FILE, er.fetch_feed, er.HTTP.get, claude_llm.ask)
+    try:
+        er.HISTORY_FILE = os.path.join(tmp, 'reading_history.json')
+        er.HERE = tmp
+        with open(er.HISTORY_FILE, 'w') as f:
+            json.dump([], f)
+
+        def fake_feed(url, now=None):
+            slug = re.sub(r'\W+', '-', url)[-30:]
+            title = 'New thinking on ADHD' if 'adhd' in url else 'Article'
+            return [{'title': f'{title} {i} {slug}', 'url': f'https://{er.domain_of(url)}/a/{slug}-{i}',
+                     'published': NOW - timedelta(days=i + 1), 'summary': 'teaser'} for i in range(2)], None
+
+        class R:
+            def __init__(self, url):
+                self.url, self.status_code = url, 200
+                self.text = ('<html><head><meta property="og:title" content="T"><script type="application/'
+                             'ld+json">{"datePublished":"2026-11-06T00:00:00Z"}</script></head><body><article><p>'
+                             + 'word ' * 2400 + '</p></article></body></html>')
+
+        searched = []
+
+        def fake_ask(prompt, schema=None, **kw):
+            if 'Step 1 of 2' in prompt:
+                out, taken = {}, set()
+                for n in range(1, 8):
+                    block = prompt.split(f'## Category {n}:')[1].split('## Category')[0]
+                    ids = [i for i in re.findall(r'^(F\d+) \|', block, re.M) if i not in taken][:3]
+                    taken.update(ids)
+                    out[str(n)] = ids
+                return out
+            if 'Step 2 of 2' in prompt:
+                out = {}
+                rescue = 'RESCUE ROUND' in prompt
+                for n in schema['required']:
+                    block = prompt.split(f'## Category {n}:')[1].split('## Category')[0]
+                    ids = re.findall(r'^### ([FS]\d+) \|', block, re.M)
+                    if n == '5' and not rescue:
+                        ids = []                       # Claude turns down every feed candidate
+                    if rescue:
+                        ids = [i for i in ids if i.startswith('S')]
+                    out[n] = {'id': ids[0], 'summary': ' '.join(['insight'] * 100)} if ids else {'id': None, 'reason': 'off-topic'}
+                return out
+            if "None of today's candidates for category 5" in prompt:
+                searched.append(prompt)
+                return {'urls': ['https://herbs.example.net/turmeric-review']}
+            return {'urls': []}
+
+        er.fetch_feed, er.HTTP.get, claude_llm.ask = fake_feed, lambda url, **kw: R(url), fake_ask
+        out = er.add_essential_reading(page(), NOW)
+        sec = out[out.index("Today's Essential Reading"):]
+        assert out.index("Today's Essential Reading") < out.index('Personal Reflection'), 'section misplaced'
+        assert searched and 'off-topic' in searched[0], 'rescue search must say why candidates failed'
+        assert 'herbs.example.net/turmeric-review' in sec, 'category 5 should be rescued'
+        assert sec.count('<a href') == 7, f"expected 7 picks, got {sec.count('<a href')}"
+        hist = json.load(open(er.HISTORY_FILE))
+        assert len(hist) == 7 and len({h['url'] for h in hist}) == 7, 'picks must be unique'
+        assert any(h['focus'] for h in hist if h['category'] == 3), 'category 3 must be a focus pick'
+    finally:
+        er.HERE, er.HISTORY_FILE, er.fetch_feed, er.HTTP.get, claude_llm.ask = saved
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
 def reading_failure_never_breaks_the_briefing():
     real, real_hist = claude_llm.ask, er.HISTORY_FILE
     tmp = tempfile.mkdtemp()
@@ -281,6 +369,93 @@ def source_list_is_valid():
         for url, cats in er.feeds_of(s):
             assert url.startswith('https://') and set(cats) <= set(range(1, 8)), (s['name'], url)
 
+
+
+# --------------------------------------------------------- edition standard
+
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import check_edition as ce  # noqa: E402
+
+
+def full_edition(n_news=6, picks=7, url=None):
+    h = lambda n: (BKK_NOW - timedelta(hours=n)).isoformat()
+    report = news_page([(f'S{i}', h(i + 1), 'general', url) for i in range(n_news)])
+    chosen = {num: ({'url': f'https://example.org/r{num}', 'title': f'R{num}', 'source': 'Ex',
+                     'published': '2026-11-01T00:00:00+00:00', 'minutes': 5, 'summary': 'x ' * 90}
+                    if num <= picks else {'omitted': 'nothing fit'}) for num, _ in er.CATEGORIES}
+    return er.insert_section(report, er.render_section(chosen))
+
+
+@test
+def edition_standard_check_flags_each_shortfall():
+    assert ce.edition_problems(full_edition(), BKK_NOW) == []
+    assert ce.shortfall(full_edition()) == 0
+    probs = ce.edition_problems(full_edition(n_news=2, picks=6, url='https://news.google.com/search?q=x'), BKK_NOW)
+    assert any('only 2 stories' in p for p in probs), probs
+    assert any('search page' in p for p in probs), probs
+    assert any('6/7' in p for p in probs), probs
+    late = BKK_NOW + timedelta(hours=60)                 # every story now outside 48 h
+    assert any('freshness' in p for p in ce.edition_problems(full_edition(), late))
+    assert any('Essential Reading section is missing' in p for p in ce.edition_problems(news_page([]), None))
+    assert ce.shortfall(full_edition(n_news=2)) > ce.shortfall(full_edition(n_news=4)) > 0
+
+
+@test
+def same_day_rerun_never_replaces_a_better_edition():
+    tmp, cwd = tempfile.mkdtemp(), os.getcwd()
+    try:
+        os.chdir(tmp)
+        name = '2026-11-18.html'
+        with open(name, 'w') as f:
+            f.write(full_edition())
+        assert gr.keep_earlier_edition(name, full_edition(n_news=2)) is True
+        assert gr.keep_earlier_edition(name, full_edition()) is False      # as good: publish the new one
+        assert gr.keep_earlier_edition('2026-11-19.html', full_edition(n_news=1)) is False  # first run
+        with open(gr.READING_HISTORY, 'w') as f:
+            f.write('[1]')
+        before = gr.read_reading_history()
+        with open(gr.READING_HISTORY, 'w') as f:
+            f.write('[1, 2]')
+        gr.restore_reading_history(before)
+        assert open(gr.READING_HISTORY).read() == '[1]'
+    finally:
+        os.chdir(cwd)
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def watchdog_reruns_a_below_standard_edition_once_a_day():
+    import run_watchdog as wd
+    saved = (wd.gh, wd.alert, wd.open_issue, wd.set_output, wd.published_edition, wd.resolve)
+    outputs, alerts, state = {}, [], {'comments': 0, 'html': full_edition(n_news=2)}
+    def fake_gh(*args, check=True):
+        if args[:2] == ('run', 'view'):
+            return '[reading] section published with 7/7 recommendations'
+        if args[0] == 'api' and 'comments' in args[1]:
+            return str(state['comments'])
+        return ''
+    try:
+        wd.gh = fake_gh
+        wd.alert = lambda title, body, repairable=False: alerts.append((title, repairable))
+        wd.open_issue = lambda: 42
+        wd.set_output = lambda **kv: outputs.update(kv)
+        wd.published_edition = lambda: state['html']
+        os.environ.update(RUN_ID='1', RUN_CONCLUSION='success', RUN_BRANCH='main',
+                          RUN_STARTED=BKK_NOW.isoformat())
+        wd.after_run()
+        assert alerts == [('edition below standard', False)] and outputs.get('rerun') == 'true', (alerts, outputs)
+        alerts.clear(); outputs.clear(); state['comments'] = 1
+        wd.after_run()
+        assert alerts and 'rerun' not in outputs, 'only one automatic re-run a day'
+        alerts.clear(); state['html'] = full_edition()
+        resolved = []
+        wd.resolve = lambda url: resolved.append(url)
+        wd.after_run()
+        assert not alerts and resolved, 'a healthy edition closes the alert'
+    finally:
+        wd.gh, wd.alert, wd.open_issue, wd.set_output, wd.published_edition, wd.resolve = saved
+        for k in ('RUN_ID', 'RUN_CONCLUSION', 'RUN_BRANCH', 'RUN_STARTED'):
+            os.environ.pop(k, None)
 
 if __name__ == '__main__':
     os.chdir(ROOT)

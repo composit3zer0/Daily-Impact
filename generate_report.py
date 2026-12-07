@@ -16,6 +16,9 @@ is then removed from the page rather than published.
 A briefing with fewer than MIN_NEWS_STORIES fresh stories is also retried once,
 asking for more stories inside the same limits; the attempt with more fresh
 stories is published.
+Each story's source link must be the article itself, not a search page (the
+template used to produce Google News search links); search links trigger the
+same single retry.
 """
 import glob
 import os
@@ -113,8 +116,10 @@ def news_stories(report):
                     published = published.replace(tzinfo=BANGKOK)
             except ValueError:
                 published = None
+        src = re.search(r'class="story-source"[^>]*>.*?<a\b[^>]*href="([^"]*)"', block, re.I | re.S)
         stories.append({'start': m.start(), 'end': stop, 'title': title,
-                        'kind': kind, 'published': published})
+                        'kind': kind, 'published': published,
+                        'source_url': src.group(1).strip() if src else None})
         pos = stop
     return stories
 
@@ -133,6 +138,16 @@ def stale_news(report, now):
             hours = (now - st['published']).total_seconds() / 3600
             out.append((st, f"{hours:.0f} hours old (limit {limit} h for {st['kind'] or 'market'} news)"))
     return out
+
+
+SEARCH_LINK = re.compile(r'^https?://([^/]*\.)?(news\.google\.[^/]+|google\.[^/]+/search|bing\.com/(news/)?search'
+                         r'|duckduckgo\.com|search\.yahoo\.com)', re.I)
+
+
+def search_links(report):
+    """News stories whose source link is a search page (or missing) instead of the article."""
+    return [st for st in news_stories(report)
+            if not st['source_url'] or SEARCH_LINK.match(st['source_url'])]
 
 
 def remove_stale_news(report, now):
@@ -180,7 +195,10 @@ def freshness_rules(now):
         f"Published 17 Nov 2026, 14:00 Bangkok</div> "
         f'with the real publication time converted to Bangkok time, and data-kind="market" for market '
         f'news or data-kind="general" for everything else. Stories without this line, or older than '
-        f"the limits, are removed automatically. The time now is {now.strftime('%Y-%m-%d %H:%M')} Bangkok."
+        f"the limits, are removed automatically. The time now is {now.strftime('%Y-%m-%d %H:%M')} Bangkok. "
+        f"SOURCE LINKS (this overrides any link format in the template): each story's source link "
+        f"(the <a href> in its story-source line) must be the exact URL of the source article you "
+        f"opened and took the date from. Never link to a search page such as news.google.com/search."
     )
 
 
@@ -222,14 +240,19 @@ def generate_briefing(now, system_prompt):
             continue
         stale = stale_news(report, now)
         fresh = len(news_stories(report)) - len(stale)
-        if not stale and fresh >= MIN_NEWS_STORIES:
+        searchy = search_links(report)
+        if not stale and fresh >= MIN_NEWS_STORIES and not searchy:
             return finish_briefing(report, now)
         if stale:
             print(f"Briefing attempt {attempt}: {len(stale)} News stories break the freshness rules")
         if fresh < MIN_NEWS_STORIES:
             print(f"Briefing attempt {attempt}: only {fresh} fresh News stories (want {MIN_NEWS_STORIES})")
-        if best is None or fresh > best[1]:
-            best = (report, fresh)
+        if searchy:
+            print(f"Briefing attempt {attempt}: {len(searchy)} News stories link to a search page, not the article")
+        # Best = most fresh stories, then fewest search links.
+        score = (fresh, -len(searchy))
+        if best is None or score > best[1]:
+            best = (report, score)
         notes = []
         if stale:
             notes.append("Your previous answer had News stories that break the freshness rules: " +
@@ -241,10 +264,59 @@ def generate_briefing(now, system_prompt):
                          f"regions, business, technology, science, health, policy) for stories "
                          f"published inside the limits, and keep every story you already had that met them. "
                          f"Do not include anything older than the limits.")
+        if searchy:
+            notes.append(f"{len(searchy)} News stories linked to a search page or had no source link "
+                         f"instead of the article itself (for example \"{searchy[0]['title']}\"). "
+                         f"Link every story to the exact URL of the article you opened.")
         feedback = ' '.join(notes) + " Write the complete page again."
     if best:
         return finish_briefing(best[0], now)
     raise SystemExit("ERROR: briefing still incomplete after a retry; not publishing a broken page")
+
+
+READING_HISTORY = 'reading_history.json'
+
+
+def read_reading_history():
+    try:
+        with open(READING_HISTORY, encoding='utf-8') as f:
+            return f.read()
+    except OSError:
+        return None
+
+
+def restore_reading_history(text):
+    """Undo this run's reading picks when its edition is not published."""
+    if text is not None:
+        with open(READING_HISTORY, 'w', encoding='utf-8') as f:
+            f.write(text)
+
+
+def keep_earlier_edition(archive_filename, report):
+    """True when today's edition already exists and meets the standard better than this one.
+
+    A same-day re-run (for example the watchdog's automatic fresh run) must never replace a
+    better edition with a worse one. Freshness is left out of the comparison: each edition
+    was checked against the limits when it was made.
+    """
+    if not os.path.exists(archive_filename):
+        return False
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tools'))
+        from check_edition import edition_problems, shortfall
+        with open(archive_filename, encoding='utf-8') as f:
+            earlier = shortfall(f.read())
+        new = shortfall(report)
+    except Exception as e:  # noqa: BLE001
+        print(f"WARNING: could not compare with the earlier edition ({e}); publishing the new one")
+        return False
+    if new > earlier:
+        print(f"Kept the earlier edition of today (shortfall {earlier}); this run's is worse "
+              f"(shortfall {new}: {'; '.join(edition_problems(report))})")
+        return True
+    if os.path.exists(archive_filename):
+        print(f"Replacing today's earlier edition (shortfall {earlier}) with this run's (shortfall {new})")
+    return False
 
 
 def main():
@@ -254,6 +326,7 @@ def main():
     system_prompt = os.environ['SYSTEM_PROMPT']
 
     report = generate_briefing(now, system_prompt)
+    history_before = read_reading_history()
 
     # Add "Today's Essential Reading". This step never blocks the main report:
     # on any failure the briefing is published without the section.
@@ -263,15 +336,18 @@ def main():
     except Exception as e:
         print(f"WARNING: Essential Reading skipped: {e}")
 
-    # Write today's report as index.html (live page)
-    with open('index.html', 'w', encoding='utf-8') as f:
-        f.write(report)
-    print("Written: index.html")
+    if keep_earlier_edition(archive_filename, report):
+        restore_reading_history(history_before)
+    else:
+        # Write today's report as index.html (live page)
+        with open('index.html', 'w', encoding='utf-8') as f:
+            f.write(report)
+        print("Written: index.html")
 
-    # Write archive copy
-    with open(archive_filename, 'w', encoding='utf-8') as f:
-        f.write(report)
-    print(f"Written: {archive_filename}")
+        # Write archive copy
+        with open(archive_filename, 'w', encoding='utf-8') as f:
+            f.write(report)
+        print(f"Written: {archive_filename}")
 
     # Rebuild archive index
     archive_files = sorted(glob.glob('20*.html'), reverse=True)
