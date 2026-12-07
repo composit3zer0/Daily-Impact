@@ -139,6 +139,33 @@ def briefing_retries_stale_news_then_publishes_without_it():
         claude_llm.ask = real
 
 
+
+@test
+def briefing_with_too_few_fresh_stories_retries_and_keeps_the_fuller_one():
+    h = lambda n: (BKK_NOW - timedelta(hours=n)).isoformat()
+    thin = news_page([('A', h(30), 'general'), ('B', h(10), 'general')])
+    full = news_page([(f'S{i}', h(i + 1), 'general') for i in range(6)])
+    for second, want in ((full, 6), (news_page([('C', h(5), 'general')]), 2)):
+        calls, pages = [], [thin, second]
+        real = claude_llm.ask
+        claude_llm.ask = lambda prompt, **kw: calls.append(prompt) or pages[len(calls) - 1]
+        try:
+            out = gr.generate_briefing(BKK_NOW, 'system')
+            assert len(calls) == 2 and 'only 2 News stories' in calls[1], calls[1:]
+            assert 'Do not include anything older' in calls[1]
+            assert len(titles(out)) == want, titles(out)
+        finally:
+            claude_llm.ask = real
+    # A briefing that already has enough fresh stories is not retried.
+    calls = []
+    real = claude_llm.ask
+    claude_llm.ask = lambda prompt, **kw: calls.append(prompt) or full
+    try:
+        gr.generate_briefing(BKK_NOW, 'system')
+        assert len(calls) == 1
+    finally:
+        claude_llm.ask = real
+
 @test
 def reading_age_limit_is_three_months():
     assert er.MAX_AGE_DAYS == 90

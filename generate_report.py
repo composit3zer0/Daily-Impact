@@ -13,6 +13,9 @@ publication date. Market stories (prices of stocks, crypto, commodities, currenc
 bonds) must be at most 24 hours old and every other story at most 48 hours old.
 A briefing with stale or undated stories is retried once; whatever is still stale
 is then removed from the page rather than published.
+A briefing with fewer than MIN_NEWS_STORIES fresh stories is also retried once,
+asking for more stories inside the same limits; the attempt with more fresh
+stories is published.
 """
 import glob
 import os
@@ -31,6 +34,7 @@ BANGKOK = ZoneInfo("Asia/Bangkok")
 MARKET_MAX_HOURS = 24            # market news: prices of stocks, crypto, commodities, currencies, bonds
 NEWS_MAX_HOURS = 48              # every other News story
 FUTURE_TOLERANCE = timedelta(hours=3)
+MIN_NEWS_STORIES = 5             # fewer fresh stories than this triggers one retry (limits unchanged)
 STORY_DATE_CSS = ('<style>.story-date { font-size: 0.78rem; color: #7ecfd4; letter-spacing: 0.05em; '
                   'margin-bottom: 8px; }</style>')
 
@@ -203,7 +207,7 @@ def finish_briefing(report, now):
 
 def generate_briefing(now, system_prompt):
     feedback = ''
-    best = None                         # complete briefing with the fewest stale stories so far
+    best = None                         # complete briefing with the most fresh stories so far
     for attempt in (1, 2):
         raw = claude_llm.ask(briefing_prompt(now, feedback), system=system_prompt,
                              tools=claude_llm.WEB_TOOLS, timeout=1500, attempts=2,
@@ -217,14 +221,27 @@ def generate_briefing(now, system_prompt):
                         ". Write the complete page again, keeping every section concise.")
             continue
         stale = stale_news(report, now)
-        if not stale:
+        fresh = len(news_stories(report)) - len(stale)
+        if not stale and fresh >= MIN_NEWS_STORIES:
             return finish_briefing(report, now)
-        print(f"Briefing attempt {attempt}: {len(stale)} News stories break the freshness rules")
-        if best is None or len(stale) < best[1]:
-            best = (report, len(stale))
-        feedback = ("Your previous answer had News stories that break the freshness rules: " +
-                    '; '.join(f'"{st["title"]}" ({reason})' for st, reason in stale) +
-                    ". Replace or drop them and write the complete page again.")
+        if stale:
+            print(f"Briefing attempt {attempt}: {len(stale)} News stories break the freshness rules")
+        if fresh < MIN_NEWS_STORIES:
+            print(f"Briefing attempt {attempt}: only {fresh} fresh News stories (want {MIN_NEWS_STORIES})")
+        if best is None or fresh > best[1]:
+            best = (report, fresh)
+        notes = []
+        if stale:
+            notes.append("Your previous answer had News stories that break the freshness rules: " +
+                         '; '.join(f'"{st["title"]}" ({reason})' for st, reason in stale) +
+                         ". Replace or drop them.")
+        if fresh < MIN_NEWS_STORIES:
+            notes.append(f"Your previous answer had only {fresh} News stories within the freshness "
+                         f"limits; aim for at least {MIN_NEWS_STORIES}. Search more widely (other "
+                         f"regions, business, technology, science, health, policy) for stories "
+                         f"published inside the limits, and keep every story you already had that met them. "
+                         f"Do not include anything older than the limits.")
+        feedback = ' '.join(notes) + " Write the complete page again."
     if best:
         return finish_briefing(best[0], now)
     raise SystemExit("ERROR: briefing still incomplete after a retry; not publishing a broken page")
