@@ -2073,5 +2073,67 @@
   "source": "The Hechinger Report",
   "published": "2026-12-02T06:00:00+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-12-07",
+  "category": 1,
+  "url": "https://theconversation.com/i-study-wearables-here-are-the-health-metrics-i-track-and-the-ones-i-treat-cautiously-297133",
+  "norm_url": "https://theconversation.com/i-study-wearables-here-are-the-health-metrics-i-track-and-the-ones-i-treat-cautiously-297133",
+  "title": "I study wearables – here are the health metrics I track and the ones I treat cautiously",
+  "source": "The Conversation",
+  "published": "2026-12-03T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-07",
+  "category": 2,
+  "url": "https://aeon.co/essays/what-altered-states-reveal-about-the-shape-of-the-mind",
+  "norm_url": "https://aeon.co/essays/what-altered-states-reveal-about-the-shape-of-the-mind",
+  "title": "When I vanished",
+  "source": "Aeon",
+  "published": "2026-12-04T11:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-07",
+  "category": 3,
+  "url": "https://www.psychiatrictimes.com/view/orexin-2-receptor-agonism-for-adhd-early-data-on-cognition-and-safety",
+  "norm_url": "https://psychiatrictimes.com/view/orexin-2-receptor-agonism-for-adhd-early-data-on-cognition-and-safety",
+  "title": "<![CDATA[Orexin 2 Receptor Agonism for ADHD: Early Data on Cognition and Safety]]>",
+  "source": "Psychiatric Times",
+  "published": "2026-11-30T21:00:00+00:00",
+  "focus": [
+   "ADHD"
+  ]
+ },
+ {
+  "date": "2026-12-07",
+  "category": 4,
+  "url": "https://www.pewresearch.org/short-reads/2026/11/11/key-facts-about-us-data-centers/",
+  "norm_url": "https://pewresearch.org/short-reads/2026/11/11/key-facts-about-us-data-centers",
+  "title": "Key Facts About U.S. Data Centers",
+  "source": "Pew Research Center",
+  "published": "2026-11-11T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-07",
+  "category": 6,
+  "url": "https://www.psychologytoday.com/us/blog/being-human/202612/what-sex-can-mean-in-later-life",
+  "norm_url": "https://psychologytoday.com/us/blog/being-human/202612/what-sex-can-mean-in-later-life",
+  "title": "What Sex Can Mean in Later Life",
+  "source": "Psychology Today",
+  "published": "2026-12-06T19:10:47+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-07",
+  "category": 7,
+  "url": "https://www.additudemag.com/how-to-set-boundaries-adult-children-adhd/",
+  "norm_url": "https://additudemag.com/how-to-set-boundaries-adult-children-adhd",
+  "title": "The Enabling Behaviors That Aren’t Helping Your Adult Child",
+  "source": "ADDitude",
+  "published": "2026-12-03T10:21:03+00:00",
+  "focus": []
  }
 ]
