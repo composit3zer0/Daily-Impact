@@ -2145,5 +2145,77 @@
   "source": "ADDitude",
   "published": "2026-12-03T10:21:03+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-12-08",
+  "category": 1,
+  "url": "https://theconversation.com/heart-attack-and-stroke-risk-can-be-detected-up-to-30-years-in-advance-study-finds-297946",
+  "norm_url": "https://theconversation.com/heart-attack-and-stroke-risk-can-be-detected-up-to-30-years-in-advance-study-finds-297946",
+  "title": "Heart attack and stroke risk can be detected up to 30 years in advance, study finds",
+  "source": "The Conversation",
+  "published": "2026-12-07T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-08",
+  "category": 2,
+  "url": "https://www.mindful.org/the-dark-and-bright-side-of-mindfulness/",
+  "norm_url": "https://mindful.org/the-dark-and-bright-side-of-mindfulness",
+  "title": "The Dark (and Bright) Side of Mindfulness",
+  "source": "Mindful",
+  "published": "2026-12-02T21:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-08",
+  "category": 3,
+  "url": "https://www.psychiatrictimes.com/view/fda-clears-deep-tms-for-major-depression-with-comorbid-ptsd-symptoms",
+  "norm_url": "https://psychiatrictimes.com/view/fda-clears-deep-tms-for-major-depression-with-comorbid-ptsd-symptoms",
+  "title": "<![CDATA[FDA Clears Deep TMS for Major Depression With Comorbid PTSD Symptoms]]>",
+  "source": "Psychiatric Times",
+  "published": "2026-12-07T16:00:00+00:00",
+  "focus": [
+   "PTSD"
+  ]
+ },
+ {
+  "date": "2026-12-08",
+  "category": 4,
+  "url": "https://restofworld.org/2026/gulf-labs-arabic-ai-chatbots/",
+  "norm_url": "https://restofworld.org/2026/gulf-labs-arabic-ai-chatbots",
+  "title": "The Gulf is putting AI models to the test on local customs and language",
+  "source": "Rest of World",
+  "published": "2026-12-07T11:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-08",
+  "category": 5,
+  "url": "https://www.sciencedaily.com/releases/2026/12/261203012508.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/12/261203012508.htm",
+  "title": "Popular sleep supplement linked to a 90% higher risk of heart failure",
+  "source": "ScienceDaily",
+  "published": "2026-12-06T17:27:17+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-08",
+  "category": 6,
+  "url": "https://greatergood.berkeley.edu/article/item/how_to_cultivate_self_work_and_secureish_attachment",
+  "norm_url": "https://greatergood.berkeley.edu/article/item/how_to_cultivate_self_work_and_secureish_attachment",
+  "title": "How to Cultivate Self-Worth and Secure-ish Attachment",
+  "source": "Greater Good Magazine",
+  "published": "2026-12-07T16:18:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-08",
+  "category": 7,
+  "url": "https://hechingerreport.org/proof-points-adhd-accommodations/",
+  "norm_url": "https://hechingerreport.org/proof-points-adhd-accommodations",
+  "title": "Schools give extra time and frequent breaks to children with ADHD. More and more research casts doubt on whether accommodations work",
+  "source": "The Hechinger Report",
+  "published": "2026-12-07T11:00:00+00:00",
+  "focus": []
  }
 ]
