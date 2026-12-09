@@ -2217,5 +2217,77 @@
   "source": "The Hechinger Report",
   "published": "2026-12-07T11:00:00+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-12-09",
+  "category": 1,
+  "url": "https://theconversation.com/losing-a-little-weight-in-your-50s-could-improve-your-heart-health-for-years-294977",
+  "norm_url": "https://theconversation.com/losing-a-little-weight-in-your-50s-could-improve-your-heart-health-for-years-294977",
+  "title": "Losing a little weight in your 50s could improve your heart health for years",
+  "source": "The Conversation",
+  "published": "2026-12-08T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-09",
+  "category": 2,
+  "url": "https://www.lionsroar.com/how-grief-opens-your-heart/",
+  "norm_url": "https://lionsroar.com/how-grief-opens-your-heart",
+  "title": "How Grief Opens Your Heart",
+  "source": "Lion's Roar",
+  "published": "2026-12-02T18:47:40+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-09",
+  "category": 3,
+  "url": "https://www.bphope.com/blog/5-strategies-handling-holiday-triggers-trauma-substance-abuse-bipolar-disorder/",
+  "norm_url": "https://bphope.com/blog/5-strategies-handling-holiday-triggers-trauma-substance-abuse-bipolar-disorder",
+  "title": "How to Manage Bipolar Triggers During the Holidays",
+  "source": "bpHope",
+  "published": "2026-11-05T20:42:27+00:00",
+  "focus": [
+   "Bipolar disorder"
+  ]
+ },
+ {
+  "date": "2026-12-09",
+  "category": 4,
+  "url": "https://www.pewresearch.org/short-reads/2026/12/07/americans-increasingly-say-they-see-ai-summaries-in-search-results/",
+  "norm_url": "https://pewresearch.org/short-reads/2026/12/07/americans-increasingly-say-they-see-ai-summaries-in-search-results",
+  "title": "Americans Increasingly Say They See AI Summaries in Search Results",
+  "source": "Pew Research Center",
+  "published": "2026-12-07T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-09",
+  "category": 5,
+  "url": "https://www.businesstoday.in/india/story/how-new-safety-evidence-is-boosting-indias-expanding-ashwagandha-market-558540-2026-09-29",
+  "norm_url": "https://businesstoday.in/india/story/how-new-safety-evidence-is-boosting-indias-expanding-ashwagandha-market-558540-2026-09-29",
+  "title": "How new safety evidence is boosting India’s expanding Ashwagandha market - BusinessToday",
+  "source": "Business Today",
+  "published": "2026-09-29T09:41:10+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-09",
+  "category": 6,
+  "url": "https://www.psychologytoday.com/us/blog/couples-thrive/202612/when-you-stop-asking-your-partner-for-anything",
+  "norm_url": "https://psychologytoday.com/us/blog/couples-thrive/202612/when-you-stop-asking-your-partner-for-anything",
+  "title": "When You Stop Asking Your Partner for Anything",
+  "source": "Psychology Today",
+  "published": "2026-12-08T02:03:44+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-09",
+  "category": 7,
+  "url": "https://www.additudemag.com/how-to-reduce-screen-time/",
+  "norm_url": "https://additudemag.com/how-to-reduce-screen-time",
+  "title": "Why Kids with ADHD Get Stuck in the Screen-Time Loop. And How to Break It.",
+  "source": "ADDitude",
+  "published": "2026-11-19T10:35:39+00:00",
+  "focus": []
  }
 ]
