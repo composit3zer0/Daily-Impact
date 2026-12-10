@@ -2289,5 +2289,77 @@
   "source": "ADDitude",
   "published": "2026-11-19T10:35:39+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-12-10",
+  "category": 1,
+  "url": "https://www.sciencedaily.com/releases/2026/11/261129014728.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/11/261129014728.htm",
+  "title": "Massive study of 8.8 million people links ultra-processed foods to eight major health risks",
+  "source": "ScienceDaily",
+  "published": "2026-12-01T04:32:25+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-10",
+  "category": 2,
+  "url": "https://www.mindful.org/what-mindfulness-can-teach-us-about-using-ai-wisely/",
+  "norm_url": "https://mindful.org/what-mindfulness-can-teach-us-about-using-ai-wisely",
+  "title": "What Mindfulness Can Teach Us About Using AI Wisely",
+  "source": "Mindful",
+  "published": "2026-12-09T22:38:03+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-10",
+  "category": 3,
+  "url": "https://www.nationalelfservice.net/mental-health/anxiety/autistic-adults-describe-anxiety-as-a-constant-part-of-life/",
+  "norm_url": "https://nationalelfservice.net/mental-health/anxiety/autistic-adults-describe-anxiety-as-a-constant-part-of-life",
+  "title": "Autistic adults describe anxiety as a constant part of life",
+  "source": "The Mental Elf",
+  "published": "2026-12-08T05:00:23+00:00",
+  "focus": [
+   "Autism"
+  ]
+ },
+ {
+  "date": "2026-12-10",
+  "category": 4,
+  "url": "https://www.pewresearch.org/internet/2026/12/09/americans-views-of-ai-turned-more-negative-in-2026/",
+  "norm_url": "https://pewresearch.org/internet/2026/12/09/americans-views-of-ai-turned-more-negative-in-2026",
+  "title": "Americans’ Views of AI Turned More Negative in 2026",
+  "source": "Pew Research Center",
+  "published": "2026-12-09T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-10",
+  "category": 5,
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13458026/",
+  "norm_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13458026",
+  "title": "Efficacy and Safety of Chinese Herbal Medicine for Patients With Chronic Wound: A Systematic Review and Meta‐Analysis - PMC",
+  "source": "pmc.ncbi.nlm.nih.gov",
+  "published": "2026-12-01T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-10",
+  "category": 6,
+  "url": "https://www.gottman.com/blog/why-financial-infidelity-goes-unnoticed-in-therapy/",
+  "norm_url": "https://gottman.com/blog/why-financial-infidelity-goes-unnoticed-in-therapy",
+  "title": "Why Financial Infidelity Goes Unnoticed in Therapy",
+  "source": "The Gottman Institute",
+  "published": "2026-12-07T19:30:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-10",
+  "category": 7,
+  "url": "https://theconversation.com/what-happens-when-one-rogue-kid-tells-other-children-the-truth-about-santa-297651",
+  "norm_url": "https://theconversation.com/what-happens-when-one-rogue-kid-tells-other-children-the-truth-about-santa-297651",
+  "title": "What happens when one rogue kid tells other children the truth about Santa",
+  "source": "The Conversation",
+  "published": "2026-11-29T00:00:00+00:00",
+  "focus": []
  }
 ]
