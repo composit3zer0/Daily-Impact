@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Daily Impact — Friday, 11 December 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Georgia, serif;
+      background: #0a0e16 url('mainbg.png') no-repeat center center fixed;
+      background-size: cover;
+      color: #edeff2;
+      min-height: 100vh;
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 10, 5, 0.62);
+      z-index: 0;
+    }
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+    .masthead {
+      text-align: center;
+      padding: 48px 24px 36px;
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+      margin-bottom: 40px;
+    }
+    .masthead h1 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #c9a84c;
+      text-transform: uppercase;
+    }
+    .masthead .dateline {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      color: #7ecfd4;
+      text-transform: uppercase;
+    }
+    .masthead .tagline {
+      margin-top: 14px;
+      font-size: 0.95rem;
+      color: #8a9bb0;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+    .card {
+      background: rgba(12, 16, 8, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 14px;
+      padding: 32px 36px;
+      margin-bottom: 28px;
+    }
+    .section-header {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #c9a84c;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+    .news-scroll {
+      display: block;
+      max-height: 600px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+    .news-scroll::-webkit-scrollbar { width: 4px; }
+    .news-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); border-radius: 2px; }
+    .news-scroll::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.35); border-radius: 2px; }
+    .story { display: block; margin-bottom: 32px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .story:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .story-title { font-size: 1.1rem; font-weight: 700; color: #edeff2; line-height: 1.4; margin-bottom: 10px; }
+    .story-summary { font-size: 0.95rem; color: #b0bcc8; line-height: 1.7; margin-bottom: 10px; }
+    .story-impact { font-size: 0.92rem; color: #b8c8d0; line-height: 1.6; margin-bottom: 8px; font-style: normal; }
+    .story-impact strong { color: #c9a84c; font-style: normal; font-weight: 700; }
+    .story-personal { font-size: 0.92rem; color: #b8c8d0; line-height: 1.6; margin-bottom: 12px; font-style: normal; }
+    .story-personal strong { color: #c9a84c; font-style: normal; font-weight: 700; }
+    .story-source a { font-size: 0.82rem; color: #c9a84c; text-decoration: none; letter-spacing: 0.05em; }
+    .story-source a:hover { color: #7ecfd4; text-decoration: underline; }
+    .subsection-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #7ecfd4;
+      margin: 28px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(126,207,212,0.2);
+    }
+    .editorial-note { font-style: italic; font-size: 0.88rem; color: #6b7a8d; margin-bottom: 20px; line-height: 1.6; }
+    .editorial-scroll {
+      display: block;
+      max-height: 420px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+    .editorial-scroll::-webkit-scrollbar { width: 4px; }
+    .editorial-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); border-radius: 2px; }
+    .editorial-scroll::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.35); border-radius: 2px; }
+    .chat-message {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 22px;
+      width: 100%;
+    }
+    .chat-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid rgba(201,168,76,0.35);
+      flex-shrink: 0;
+      object-fit: cover;
+      background: rgba(201,168,76,0.1);
+    }
+    .chat-bubble { flex: 1; min-width: 0; }
+    .chat-name {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #c9a84c;
+      margin-bottom: 5px;
+    }
+    .chat-text {
+      font-size: 0.96rem;
+      color: #cdd5de;
+      line-height: 1.75;
+      background: rgba(255,255,255,0.04);
+      padding: 12px 16px;
+      border-radius: 0 12px 12px 12px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .dhamma-body { font-size: 0.97rem; color: #cdd5de; line-height: 1.85; }
+    .dhamma-body p { margin-bottom: 20px; }
+    .sutta-ref { margin-top: 28px; padding: 16px 20px; background: rgba(126,207,212,0.06); border-left: 3px solid #7ecfd4; border-radius: 0 8px 8px 0; font-size: 0.88rem; color: #8a9bb0; }
+    .sutta-ref a { color: #7ecfd4; text-decoration: none; }
+    .sutta-ref a:hover { text-decoration: underline; }
+    .reflection-body { font-size: 0.97rem; color: #cdd5de; line-height: 1.85; }
+    .reflection-body p { margin-bottom: 16px; }
+    .reflection-prompt {
+      margin-top: 20px;
+      font-style: italic;
+      font-size: 0.93rem;
+      color: #7ecfd4;
+      border-left: 3px solid rgba(201,168,76,0.4);
+      padding-left: 16px;
+      line-height: 1.7;
+    }
+    @media (max-width: 600px) {
+      .card { padding: 24px 20px; }
+      .page { padding: 24px 16px 60px; }
+      .chat-avatar { width: 38px; height: 38px; }
+    }
+  </style>
+<style>.story-date { font-size: 0.78rem; color: #7ecfd4; letter-spacing: 0.05em; margin-bottom: 8px; }</style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="page">
+    <div class="masthead">
+      <h1>The Daily Impact</h1>
+      <div class="dateline">Friday, 11 December 2026 · Bangkok</div>
+      <div class="tagline">Intelligence for decision-makers, builders and mobile professionals: markets, power, technology and inner clarity.</div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">News</div>
+      <div class="news-scroll">
+
+        <div class="story">
+          <div class="story-title">NYT: CENTCOM chief warned in February of an "ugly" Iran outcome as the IRGC claims control of Hormuz</div>
+          <div class="story-date" data-published="2026-12-10T20:00+07:00" data-kind="general">Published 10 Dec 2026, 20:00 Bangkok</div>
+          <div class="story-summary">The New York Times reports that Adm. Brad Cooper, head of U.S. Central Command, sent a 15 February email warning that without rigorous planning the U.S. could be left with a "new really bad Iran" or a long-simmering conflict and failed state. An IRGC spokesperson said Iran would control the Strait of Hormuz. Iran also ordered a one-day nationwide shutdown of schools and government offices to save fuel.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Nine months into the conflict, Gulf shipping risk and fuel rationing are still shaping energy prices and political choices in Washington.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Keep energy and freight exposure in scenario plans, not just base cases. If you travel through Gulf hubs, build in flexibility for rerouting and fuel-driven fare swings.</div>
+          <div class="story-source"><a href="https://www.democracynow.org/2026/12/10/headlines/nyt_top_us_military_commander_issued_secret_warning_about_potential_fallout_of_us_war_in_iran" target="_blank" rel="noopener noreferrer">Democracy Now!</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Fed raises rates a quarter point unanimously, its second hike this year</div>
+          <div class="story-date" data-published="2026-12-10T20:00+07:00" data-kind="general">Published 10 Dec 2026, 20:00 Bangkok</div>
+          <div class="story-summary">The Federal Reserve voted unanimously to lift its benchmark rate by 25 basis points. Chair Kevin Warsh said activity is expanding at a strong pace while uncertainty remains elevated and inflation is high. The vote came despite reported emails from a Trump aide urging governors to cut.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> A unanimous hike against open political pressure signals that the committee is prioritising inflation, and it resets the cost of capital globally.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Expect tighter financing and a stronger dollar bias. Review floating-rate debt and consider how currency moves affect your costs if you earn in one currency and live in another.</div>
+          <div class="story-source"><a href="https://www.democracynow.org/2026/12/10/headlines/us_federal_reserve_unanimously_votes_to_raise_interest_rates" target="_blank" rel="noopener noreferrer">Democracy Now!</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">US stock futures slide after Fed hike; 10-year yield near 4.95%</div>
+          <div class="story-date" data-published="2026-12-10T19:00+07:00" data-kind="market">Published 10 Dec 2026, 19:00 Bangkok</div>
+          <div class="story-summary">Premarket S&amp;P 500 futures were down about 0.6% near 7,221 and Nasdaq 100 futures down about 1.1%. The 10-year Treasury yield was around 4.95% after the Fed decision, and WTI crude was near $82.4. November CPI was due later in the session.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Equity weakness alongside a high long-end yield shows that valuations, especially in tech, are under pressure from tighter policy.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Check concentration in growth equities and cash buffers before the next inflation print. Futures levels move quickly, so confirm against a live quote before acting.</div>
+          <div class="story-source"><a href="https://alertsify.com/blog/daily-briefing-2026-12-10" target="_blank" rel="noopener noreferrer">Alertsify</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Bitcoin trades near $48,200, hovering around its lowest levels since 2024</div>
+          <div class="story-date" data-published="2026-12-10T20:15+07:00" data-kind="market">Published 10 Dec 2026, 20:15 Bangkok</div>
+          <div class="story-summary">Fortune's daily tracker put Bitcoin at $48,234.81 at 8 a.m. ET, down about 1% from $48,740.38 the prior morning. Other market recaps show it has been volatile in a roughly $47,500–$51,000 range around the Fed decision.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Crypto is trading as a rate-sensitive risk asset, and a hawkish Fed is weighing on it rather than supporting a hedge narrative.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> If you hold digital assets as part of a nomad treasury, size positions to survive large swings. Keep a fiat runway for living costs rather than relying on crypto for near-term expenses.</div>
+          <div class="story-source"><a href="https://fortune.com/article/price-of-bitcoin-12-10-2026" target="_blank" rel="noopener noreferrer">Fortune</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Gold and silver fall after the Fed hike, ahead of the US inflation report</div>
+          <div class="story-date" data-published="2026-12-10T19:00+07:00" data-kind="market">Published 10 Dec 2026, 19:00 Bangkok</div>
+          <div class="story-summary">At 7 a.m. ET gold was $3,781.20 an ounce, down 1.36%, and silver was $45.58, down 3.05%. Later in the session the recap showed gold near $3,737 and silver near $44.52. Bitcoin also slipped in the same window.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Higher real yields are raising the cost of holding non-yielding metals, even with geopolitical risk elevated.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Gold is still a defensive holding, but the Fed is a headwind in the short term. Stagger purchases rather than trying to time one entry.</div>
+          <div class="story-source"><a href="https://corgano.com/morning-market-recap-2026-12-10/" target="_blank" rel="noopener noreferrer">Corgano</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Trump says US will extend China trade truce ahead of Xi meeting</div>
+          <div class="story-date" data-published="2026-12-10T21:50+07:00" data-kind="general">Published 10 Dec 2026, 21:50 Bangkok</div>
+          <div class="story-summary">Asked about the truce, set to expire on 10 January, Trump said "We'll extend it, yeah." He is due to meet Xi Jinping next week at the G20 summit in Florida, their fourth meeting this year. Tensions persist over U.S. advanced-chip export limits and Chinese overcapacity, and tariff increases proposed earlier in December fall within the truce's limits.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Extending the truce lowers the near-term risk of a tariff spike hitting supply chains, though the room left for further increases keeps uncertainty alive.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Treat the extension as a window rather than a resolution. If your business depends on China-linked sourcing, use the time to diversify suppliers.</div>
+          <div class="story-source"><a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/10/trump-says-us-will-extend-trade-truce-with-china" target="_blank" rel="noopener noreferrer">The Star (Reuters)</a></div>
+        </div>
+
+        <div class="subsection-label">Southeast Asia</div>
+
+        <div class="story">
+          <div class="story-title">Philippines plans major renewable push, targeting 33.7 GW of new capacity by 2032</div>
+          <div class="story-date" data-published="2026-12-10T21:27+07:00" data-kind="general">Published 10 Dec 2026, 21:27 Bangkok</div>
+          <div class="story-summary">The Department of Energy plans to add 33,673 MW of generation and storage by 2032, about 60% of it renewable, with 63 transmission projects. It aims for renewables to supply 35% of power by 2030. The plan also covers EVs, biofuels and a strategic petroleum reserve, given high fuel prices linked to the US-Iran war.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Import-dependent Southeast Asian economies are treating energy security as a national-security issue, which opens opportunities in solar, storage and grid investment.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Full foreign ownership and easier financing may open openings for investors in the sector. Expect data-centre and cooling demand to keep pressuring power prices in the region.</div>
+          <div class="story-source"><a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/10/philippines-plans-major-renewable-push-to-boost-energy-security" target="_blank" rel="noopener noreferrer">The Star (Bloomberg)</a></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">Editorial</div>
+      <div class="editorial-note">This is an imaginative editorial device. These figures are fictional constructions. These are not real quotations or historical claims.</div>
+      <div class="editorial-scroll">
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="aristotle.jpeg" alt="Aristotle">
+          <div class="chat-bubble">
+            <div class="chat-name">Aristotle</div>
+            <div class="chat-text">A unanimous Fed, a falling Bitcoin, a truce extended. Observe the pattern: each actor seeks the mean between excess and deficiency and lands on it late. Rates that were too loose now go up. The virtue of policy is timing, and timing is a habit, not a formula.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="seneca.jpeg" alt="Seneca the Younger">
+          <div class="chat-bubble">
+            <div class="chat-name">Seneca the Younger</div>
+            <div class="chat-text">Gold falls and men wail as though it were their own flesh. Fortune lends; she does not give. Rehearse the loss in advance. Imagine the portfolio at half and see whether your sleep survives. If it does, you are richer than the number says.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="confucius.jpeg" alt="Confucius">
+          <div class="chat-bubble">
+            <div class="chat-name">Confucius</div>
+            <div class="chat-text">When Trump and Xi sit down, I ask only one thing: is there trust? A truce without trust is a bridge of ropes. Rulers who keep their word need fewer tariffs, fewer soldiers and fewer lawyers. Rectify the names first: call a pause a pause, not peace.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="leonardo.jpeg" alt="Leonardo da Vinci">
+          <div class="chat-bubble">
+            <div class="chat-name">Leonardo da Vinci</div>
+            <div class="chat-text">Look at Manila's plan: sun, wind, water, batteries, wires. A machine of many gears, and the grid is the weakest gear. I would sketch the whole system first, every transformer, before praising any single panel. Nature wastes nothing; an engineer should not either.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="sartre.jpeg" alt="Jean-Paul Sartre">
+          <div class="chat-bubble">
+            <div class="chat-name">Jean-Paul Sartre</div>
+            <div class="chat-text">The admiral wrote his warning in February, and still the war continued. That is bad faith: to say "the situation forced us." No situation forces. Every hike, every blockade, every refusal to plan is a choice, and the chooser owns it.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="tesla.jpeg" alt="Nikola Tesla">
+          <div class="chat-bubble">
+            <div class="chat-name">Nikola Tesla</div>
+            <div class="chat-text">Iran shuts schools to save fuel; the Philippines imports oil it cannot afford. The lesson is old: energy is the master currency. Whoever generates, stores and transmits it cleanly owns the century. Fuel is a leash. The current should flow freely, from the sun and the wire.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="carljung.jpeg" alt="Carl Jung">
+          <div class="chat-bubble">
+            <div class="chat-name">Carl Jung</div>
+            <div class="chat-text">Markets drop and everyone talks of "fear" as if it were external weather. It is a projection. The collective shadow, greed denied, returns as panic. Whoever cannot admit his own appetite for gain will be governed by it, quietly, at 8:30 when the CPI prints.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="stevejobs.jpeg" alt="Steve Jobs">
+          <div class="chat-bubble">
+            <div class="chat-name">Steve Jobs</div>
+            <div class="chat-text">Everyone is staring at the Bitcoin chart. Boring. The real question is what you're building that people can't live without. Markets reprice every day. A product that's insanely good doesn't care what the 10-year yield is. Focus. Say no to a thousand things.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="brucelee.jpeg" alt="Bruce Lee">
+          <div class="chat-bubble">
+            <div class="chat-name">Bruce Lee</div>
+            <div class="chat-text">Be water. A rate hike is a punch you can see coming if you're relaxed enough to watch. The stiff fighter dies in his plan; the fluid one adapts. Empty your cup of last year's assumptions, then respond to what is actually in front of you.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="einstein.jpeg" alt="Albert Einstein">
+          <div class="chat-bubble">
+            <div class="chat-name">Albert Einstein</div>
+            <div class="chat-text">What strikes me is how confidently everyone forecasts. Nine months of war, and the warning email says "ugly." Models are maps, not territory. I would hold every prediction loosely, including mine, and ask what observation would prove it wrong.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="sartre.jpeg" alt="Jean-Paul Sartre">
+          <div class="chat-bubble">
+            <div class="chat-name">Jean-Paul Sartre</div>
+            <div class="chat-text">Seneca, your rehearsal of loss is comfortable. It makes the philosopher calm while others choose. Calm is not the same as responsibility. I'd rather see the man act on the half-portfolio than merely endure it.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="aristotle.jpeg" alt="Aristotle">
+          <div class="chat-bubble">
+            <div class="chat-name">Aristotle</div>
+            <div class="chat-text">Perhaps both speak of one thing from two sides. Sartre emphasises the act; Seneca the disposition behind it. Which comes first: the habit that shapes the choice, or the choice that forms the habit?</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="stevejobs.jpeg" alt="Steve Jobs">
+          <div class="chat-bubble">
+            <div class="chat-name">Steve Jobs</div>
+            <div class="chat-text">Tesla, I love the grid talk, but nobody buys a transformer. They buy the experience. Make clean energy feel effortless, like a phone that just works, and the oil argument ends by itself.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="tesla.jpeg" alt="Nikola Tesla">
+          <div class="chat-bubble">
+            <div class="chat-name">Nikola Tesla</div>
+            <div class="chat-text">Jobs, you are half right. Effortless to the user, yes, but the effortlessness is built from relentless invention hidden behind the wall. I devoted my nights to the hidden parts. Someone must.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="confucius.jpeg" alt="Confucius">
+          <div class="chat-bubble">
+            <div class="chat-name">Confucius</div>
+            <div class="chat-text">Leonardo speaks of the whole machine and its weakest gear. Perhaps the weakest gear in any state is not the wire but the official who does not do his duty. What if the first thing to repair is the person, not the plan?</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="einstein.jpeg" alt="Albert Einstein">
+          <div class="chat-bubble">
+            <div class="chat-name">Albert Einstein</div>
+            <div class="chat-text">Jung, you say fear is projection. A pleasant theory, but I worry it is unfalsifiable. Show me a test. Otherwise a nervous trader and a nervous analyst both call it the shadow and carry on.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="carljung.jpeg" alt="Carl Jung">
+          <div class="chat-bubble">
+            <div class="chat-name">Carl Jung</div>
+            <div class="chat-text">Perhaps the experiment is the individual life. Einstein asks for a test; the test may be this: watch what you feel when your holdings fall, and note who you blame. The data is within.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="brucelee.jpeg" alt="Bruce Lee">
+          <div class="chat-bubble">
+            <div class="chat-name">Bruce Lee</div>
+            <div class="chat-text">Confucius, you want to repair the person first. I agree, but training the person means sparring. Trust is built under pressure, not in the temple. Two sides who keep meeting, like Trump and Xi, are at least in the ring together.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="leonardo.jpeg" alt="Leonardo da Vinci">
+          <div class="chat-bubble">
+            <div class="chat-name">Leonardo da Vinci</div>
+            <div class="chat-text">Aristotle, you ask about habit and choice. In the workshop, the hand learns by repeating, and the eye improves by drawing. I think habit is the apprenticeship of choice. Both are taught by practice, not by speech.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="seneca.jpeg" alt="Seneca the Younger">
+          <div class="chat-bubble">
+            <div class="chat-name">Seneca the Younger</div>
+            <div class="chat-text">Jobs says build something the world needs, and ignore the yield. Notice this is not far from my counsel: concern yourself with what is yours to do, and let the markets be weather. Different dress, same cloth.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="tesla.jpeg" alt="Nikola Tesla">
+          <div class="chat-bubble">
+            <div class="chat-name">Nikola Tesla</div>
+            <div class="chat-text">Aristotle spoke of the mean in timing. Consider that nature has a frequency; the markets too have resonance. Push at the right moment and a small force topples a bridge. Push at the wrong moment and nothing happens.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="sartre.jpeg" alt="Jean-Paul Sartre">
+          <div class="chat-bubble">
+            <div class="chat-name">Jean-Paul Sartre</div>
+            <div class="chat-text">Confucius, you say repair the person. But which person? The one the state has named an official? I distrust duty handed down. Duty that I have chosen, yes. Duty that I merely inherit is a costume.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="confucius.jpeg" alt="Confucius">
+          <div class="chat-bubble">
+            <div class="chat-name">Confucius</div>
+            <div class="chat-text">Sartre, a costume worn long enough becomes the skin. I have never asked a man to wear a role blindly. I ask him to understand it, practise it, and then, at seventy, to follow his heart without crossing the line.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="einstein.jpeg" alt="Albert Einstein">
+          <div class="chat-bubble">
+            <div class="chat-name">Albert Einstein</div>
+            <div class="chat-text">Leonardo says habit is the apprenticeship of choice. Neither endorsing nor rejecting it, I wonder what happens when the apprenticeship was in the wrong craft. Can a person unlearn a lifetime of practice quickly enough to meet a changed world?</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="stevejobs.jpeg" alt="Steve Jobs">
+          <div class="chat-bubble">
+            <div class="chat-name">Steve Jobs</div>
+            <div class="chat-text">Bruce, I like "be water," but water also needs a container. Without a clear vision you just flow downhill. Know what you're for, then be fluid about how you get there.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="brucelee.jpeg" alt="Bruce Lee">
+          <div class="chat-bubble">
+            <div class="chat-name">Bruce Lee</div>
+            <div class="chat-text">Seneca, your "weather" is useful, though I'd add: the sailor still trims the sail. Not controlling the wind does not mean sitting still. Let go of the outcome; do not let go of the oar.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="aristotle.jpeg" alt="Aristotle">
+          <div class="chat-bubble">
+            <div class="chat-name">Aristotle</div>
+            <div class="chat-text">Jung, I accept that appetite hides in us, but I would not call it a shadow to be feared. Appetite trained by reason becomes courage and ambition. The task is not to exile the desire for gain but to educate it.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="leonardo.jpeg" alt="Leonardo da Vinci">
+          <div class="chat-bubble">
+            <div class="chat-name">Leonardo da Vinci</div>
+            <div class="chat-text">Tesla speaks of resonance, and I recall how a small ripple in water spreads far. Perhaps a single policy, a single hike, is a stone thrown into a pond whose edges we haven't mapped yet. Curiosity is the only honest response.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="carljung.jpeg" alt="Carl Jung">
+          <div class="chat-bubble">
+            <div class="chat-name">Carl Jung</div>
+            <div class="chat-text">Sartre, you distrust inherited duty, and I distrust unexamined freedom. A man who thinks he chose everything is often possessed by what he has not seen. Choice begins when the unconscious is made conscious.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="seneca.jpeg" alt="Seneca the Younger">
+          <div class="chat-bubble">
+            <div class="chat-name">Seneca the Younger</div>
+            <div class="chat-text">Einstein asks whether we can unlearn fast enough. I say: begin each evening by auditing the day, what you did, what you feared, what you could do better. A small unlearning daily beats a heroic one in crisis.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">Dhamma Corner</div>
+      <div class="dhamma-body">
+        <p>Yesterday's headlines offered a lesson in how quickly fortunes turn. The Federal Reserve raised rates; gold and silver fell; Bitcoin lurched around a multi-year low. In the same news cycle, a truce was extended, a warning emailed in February was revealed, and a country closed its schools to save fuel. For anyone who allocates capital, builds companies or lives between countries, this is the texture of working life: uncertain, fast, and emotionally loud.</p>
+        <p>The early teachings name this texture directly. In the Worldly Conditions discourses of the Anguttara Nikaya, the Buddha describes eight conditions that keep the world turning: gain and loss, fame and disrepute, praise and blame, pleasure and pain. Every person, he says, meets all of them. The difference lies in how one meets them. The uninstructed worldling is elated by gain and crushed by loss, and so is tossed about. The instructed disciple understands these conditions as impermanent, unsatisfying and subject to change, and so is not overwhelmed.</p>
+        <p>Notice what the sutta does not claim. It does not tell a trader to stop caring about prices or tell a founder to feel nothing when a round falls through. It points to the reactive grip beneath the circumstance: the craving for gain to last, and the aversion to loss. Pleasure and pain arrive, and the mind adds a second arrow of clinging or dread. A leader who sees this can act without being driven.</p>
+        <p>There is a practical discipline here. When a number moves against you, name the condition: this is loss. Name the feeling: this is aversion, or fear. Then ask what action is wise, not what action quiets the discomfort fastest. Many costly decisions are simply attempts to end an unpleasant feeling. The same applies to praise. A strong quarter and an admiring audience are also conditions that will change. Equanimity does not mean coldness; it means that your steadiness does not depend on the market's mood.</p>
+        <p>For the digital nomad, the same applies to the quieter conditions: a visa refused, a flight cancelled, a client lost. Each is gain or loss in miniature. Each is an invitation to practise, in small matters, the steadiness that will be needed in large ones.</p>
+        <p>Today, choose one worldly condition that is currently pulling at you. Observe it for five breaths, without trying to fix it. Then decide what to do. Skilful action tends to look different once the grip has loosened.</p>
+      </div>
+      <div class="sutta-ref">
+        <strong>Sutta reference:</strong> Worldly Conditions (Lokadhamma), Anguttara Nikaya, AN 8.6 — <a href="https://suttacentral.net/an8.6/en/sujato" target="_blank" rel="noopener noreferrer">suttacentral.net/an8.6</a>. The teaching above is a paraphrase, not a direct quotation.
+      </div>
+    </div>
+
+    
+    <!-- SECTION: TODAY'S ESSENTIAL READING (added by essential_reading.py) -->
+    
+<style>
+  .essential-reading .reading-category { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; opacity: .75; margin: 0 0 .35rem; }
+  .essential-reading .story-title a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; }
+  .essential-reading .story-title a:hover { opacity: .8; }
+  .essential-reading .reading-meta { font-size: .85rem; opacity: .75; margin: .35rem 0 .6rem; }
+  .essential-reading .reading-omitted { font-style: italic; opacity: .8; }
+</style>
+    <div class="card essential-reading">
+      <div class="section-header">Today's Essential Reading</div>
+      <div class="story"><div class="reading-category">1. Health and Wellness</div><div class="story-title"><a href="https://theconversation.com/superagers-the-remarkable-brains-of-people-who-stay-mentally-sharp-into-old-age-298038" target="_blank" rel="noopener noreferrer">Superagers: the remarkable brains of people who stay mentally sharp into old age</a></div><div class="reading-meta">Source: The Conversation · Published: 9 Dec 2026 · Reading time: 5 minutes</div><div class="story-summary"><strong>Summary:</strong> Some people reach their eighties with memories as sharp as those of people decades younger, and researchers at Northwestern University have studied these so-called superagers for more than 25 years. Their brains differ measurably: a thicker cerebral cortex, an anterior cingulate that can exceed that of much younger adults, cortical thinning at less than half the typical rate over 18 months, and unusually large entorhinal neurons. A February 2026 analysis of almost 356,000 cell nuclei also suggested the ageing hippocampus can still generate new neurons, especially in superagers. The author, a GP and neuroscientist, stresses caveats: postmortem tissue offers only a snapshot, and it remains unclear whether neurogenesis preserves memory or merely accompanies a healthier brain.</div></div>
+      <div class="story"><div class="reading-category">2. Religion and Spirituality</div><div class="story-title"><a href="https://psyche.co/ideas/what-an-ancient-chinese-parable-tells-us-about-caring-well" target="_blank" rel="noopener noreferrer">What an ancient Chinese parable tells us about caring well</a></div><div class="reading-meta">Source: Psyche · Published: 9 Dec 2026 · Reading time: 9 minutes</div><div class="story-summary"><strong>Summary:</strong> A seabird lands in the state of Lu, and the marquis lavishes it with banquets and music, only for the bird to die within three days. Drawing on this Zhuangzi parable, a historian and new father argues that failures of care often come from misperception rather than neglect: the marquis nourished the bird with what nourished himself. Trying harder merely narrows attention and deepens projection, so the golden rule, applied unexamined, can do harm. The lesson matters most with those who cannot say what they need, such as infants, people with dementia, animals or the vulnerable in a power imbalance. Well-meant protection, like friends who avoid a widow&#x27;s husband&#x27;s name, can wound.</div></div>
+      <div class="story"><div class="reading-category">3. Psychology, Psychiatry, and Mental Health</div><div class="story-title"><a href="https://neurosciencenews.com/adhd-time-perception-breathing-32419/" target="_blank" rel="noopener noreferrer">How ADHD Shapes Breathing and Time Perception</a></div><div class="reading-meta">Source: Neuroscience News · Published: 16 Nov 2026 · Reading time: 2 minutes</div><div class="story-summary"><strong>Summary:</strong> Four studies presented at the Society for Neuroscience annual meeting argue that ADHD reaches well beyond inattention and hyperactivity. Brain scans at UC San Diego found lower iron in specific regions in children and adolescents with ADHD, which may matter because iron supports dopamine production. Other work links ADHD to distinct breathing patterns in young adults and to chronic psychological time pressure, while University of Florida data suggest medication may reduce problem drinking among young adults with both ADHD and alcohol use disorder. A session moderator calls ADHD a systemic condition affecting body and brain. These are conference presentations, summarised here without sample sizes or peer review, so treat them as early signals rather than settled findings.</div></div>
+      <div class="story"><div class="reading-category">4. Social Media and Sociocultural Trends</div><div class="story-title"><a href="https://www.psychologytoday.com/us/blog/more-happy-life/202612/5-ways-to-use-social-media-without-getting-hooked" target="_blank" rel="noopener noreferrer">5 Ways to Use Social Media Without Getting Hooked</a></div><div class="reading-meta">Source: Psychology Today · Published: 9 Dec 2026 · Reading time: 9 minutes</div><div class="story-summary"><strong>Summary:</strong> A behavioural scientist, torn about posting online, turns to the research on what makes social media compulsive and how to engage more healthily. In systematic reviews of younger people, problematic use rather than time spent is linked to depression, anxiety and loneliness, and features such as variable-reward likes, infinite scroll and notifications are built to hook. Active exchange is associated with greater perceived support, whereas passive scrolling predicted lower well-being, partly through envy. His practical suggestions include asking whether you connected or merely consumed, not tying self-worth to metrics, checking numbers weekly or delegating that, batching notifications, using grayscale and keeping phones out of bed. Much of the evidence is correlational, and the advice is personal rather than prescriptive.</div></div>
+      <div class="story"><div class="reading-category">5. Alternative Medicine and Herbology</div><div class="story-title"><a href="https://www.psychologytoday.com/us/blog/the-leading-edge/202612/a-mushroom-that-may-improve-your-memory" target="_blank" rel="noopener noreferrer">A Mushroom That May Improve Your Memory</a></div><div class="reading-meta">Source: Psychology Today · Published: 10 Dec 2026 · Reading time: 5 minutes</div><div class="story-summary"><strong>Summary:</strong> Lion&#x27;s mane mushroom, long used as food and medicine in China and Japan, now turns up in coffees, gummies and bars promising sharper thinking. The author explains the proposed mechanism: compounds called hericenones and erinacines boost nerve growth factor and, in mice, triggered a pathway used by BDNF, which she compares loosely with those stimulated by psychedelics. Human evidence is thinner. An eight-week trial of 109 adults aged 40 to 75 found better attention and working memory than placebo, and smaller trials in older adults, mild cognitive impairment and mild Alzheimer&#x27;s reported memory gains, though benefits faded after stopping. Side effects appear mild, but the trials are small and short, and the psychedelic analogy is speculative.</div></div>
+      <div class="story"><div class="reading-category">6. Sex and Relationships</div><div class="story-title"><a href="https://psyche.co/ideas/the-neuroscience-of-how-gaslighting-makes-you-doubt-your-own-mind" target="_blank" rel="noopener noreferrer">The neuroscience of how gaslighting makes you doubt your own mind</a></div><div class="reading-meta">Source: Psyche · Published: 7 Dec 2026 · Reading time: 11 minutes</div><div class="story-summary"><strong>Summary:</strong> Gaslighting was Merriam-Webster&#x27;s word of the year in 2022, yet psychologists have offered few testable theories of how it makes people doubt their own perception. This piece traces the term from a 1969 Lancet case series, in which families sought to institutionalise relatives who were in fact healthy, to its broader modern sense of manipulation that undermines someone&#x27;s grip on reality. The author, a doctoral researcher, frames it as epistemic abuse and points to recent work using a prediction-error framework that links close relationships, attachment and trust in one&#x27;s own judgement. Understanding the mechanism matters because the word is often misused to dismiss ordinary disagreements. The text shown sets out background and theory rather than trial evidence.</div></div>
+      <div class="story"><div class="reading-category">7. Parenting and Special Needs</div><div class="story-title"><a href="https://hechingerreport.org/students-with-disabilities-are-supposed-to-get-support-after-the-school-day-ends-that-doesnt-always-happen/" target="_blank" rel="noopener noreferrer">Students with disabilities are supposed to get support after the school day ends. That doesn’t always happen</a></div><div class="reading-meta">Source: The Hechinger Report · Published: 10 Dec 2026 · Reading time: 10 minutes</div><div class="story-summary"><strong>Summary:</strong> Federal law requires after-school programmes and summer camps to make reasonable changes for children with disabilities, but advocates say practice lags far behind. Parents describe programmes refusing to give insulin, lacking a nurse on duty, or removing children for behavioural outbursts, forcing early pickups, lost income and constant self-advocacy. Roughly two-thirds of students with disabilities spend most of the school day alongside peers, yet nobody tracks how many are excluded afterwards, and few families file formal complaints. Terms such as fundamental alteration and undue burden leave room for interpretation. A leading disability-rights attorney calls discrimination a regular and consistent issue. For parents and providers, the story shows how inclusion gaps cost children friendship and physical activity.</div></div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">Personal Reflection</div>
+      <div class="reflection-body">
+        <p>When prices fall, you may notice how fast your mood follows. A number changes on a screen, and suddenly your day feels smaller, or larger when it rises. That reaction is information, not a flaw. It shows what you have quietly attached your sense of worth to: security, status, being right, being ahead. You don't have to judge it. Just look at it with some curiosity, the way you would study a friend's habits, and see what it asks of you.</p>
+        <div class="reflection-prompt">If every number you track stayed exactly where it is today, what would you still need in order to feel that you are enough?</div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
