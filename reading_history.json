@@ -2434,5 +2434,77 @@
   "source": "The Hechinger Report",
   "published": "2026-12-10T07:05:00+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-12-12",
+  "category": 1,
+  "url": "https://www.sciencedaily.com/releases/2026/10/261020085025.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/10/261020085025.htm",
+  "title": "Just 4 minutes a day can dramatically improve strength after 65",
+  "source": "ScienceDaily",
+  "published": "2026-10-21T09:52:28+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-12",
+  "category": 2,
+  "url": "https://psyche.co/ideas/what-an-ancient-chinese-parable-tells-us-about-caring-well",
+  "norm_url": "https://psyche.co/ideas/what-an-ancient-chinese-parable-tells-us-about-caring-well",
+  "title": "What an ancient Chinese parable tells us about caring well",
+  "source": "Psyche",
+  "published": "2026-12-09T11:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-12",
+  "category": 3,
+  "url": "https://www.psychiatrictimes.com/view/lumateperone-in-bipolar-mania-early-response-and-remaining-evidence-gaps",
+  "norm_url": "https://psychiatrictimes.com/view/lumateperone-in-bipolar-mania-early-response-and-remaining-evidence-gaps",
+  "title": "<![CDATA[Lumateperone in Bipolar Mania: Early Response and Remaining Evidence Gaps]]>",
+  "source": "Psychiatric Times",
+  "published": "2026-12-10T16:00:00+00:00",
+  "focus": [
+   "Bipolar disorder"
+  ]
+ },
+ {
+  "date": "2026-12-12",
+  "category": 4,
+  "url": "https://neurosciencenews.com/gen-z-alcohol-aging-psychology-32468/",
+  "norm_url": "https://neurosciencenews.com/gen-z-alcohol-aging-psychology-32468",
+  "title": "Gen Z Drinks Far Less Than Older Generations",
+  "source": "Neuroscience News",
+  "published": "2026-12-09T19:47:22+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-12",
+  "category": 5,
+  "url": "https://www.sciencedaily.com/releases/2026/12/261201200729.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/12/261201200729.htm",
+  "title": "This little-known green fruit could help lower blood pressure",
+  "source": "ScienceDaily",
+  "published": "2026-12-07T21:42:49+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-12",
+  "category": 6,
+  "url": "https://psyche.co/ideas/the-neuroscience-of-how-gaslighting-makes-you-doubt-your-own-mind",
+  "norm_url": "https://psyche.co/ideas/the-neuroscience-of-how-gaslighting-makes-you-doubt-your-own-mind",
+  "title": "The neuroscience of how gaslighting makes you doubt your own mind",
+  "source": "Psyche",
+  "published": "2026-12-07T11:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-12",
+  "category": 7,
+  "url": "https://theconversation.com/do-babies-know-how-to-sleep-or-do-we-need-to-teach-them-292463",
+  "norm_url": "https://theconversation.com/do-babies-know-how-to-sleep-or-do-we-need-to-teach-them-292463",
+  "title": "Do babies know how to sleep? Or do we need to teach them?",
+  "source": "The Conversation",
+  "published": "2026-12-10T00:00:00+00:00",
+  "focus": []
  }
 ]

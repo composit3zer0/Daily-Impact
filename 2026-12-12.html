@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Daily Impact — 12 December 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Georgia, serif;
+      background: #0a0e16 url('mainbg.png') no-repeat center center fixed;
+      background-size: cover;
+      color: #edeff2;
+      min-height: 100vh;
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 10, 5, 0.62);
+      z-index: 0;
+    }
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+    .masthead {
+      text-align: center;
+      padding: 48px 24px 36px;
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+      margin-bottom: 40px;
+    }
+    .masthead h1 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #c9a84c;
+      text-transform: uppercase;
+    }
+    .masthead .dateline {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      color: #7ecfd4;
+      text-transform: uppercase;
+    }
+    .masthead .tagline {
+      margin-top: 14px;
+      font-size: 0.95rem;
+      color: #8a9bb0;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+    .card {
+      background: rgba(12, 16, 8, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 14px;
+      padding: 32px 36px;
+      margin-bottom: 28px;
+    }
+    .section-header {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #c9a84c;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+    .news-scroll {
+      display: block;
+      max-height: 600px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+    .news-scroll::-webkit-scrollbar { width: 4px; }
+    .news-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); border-radius: 2px; }
+    .news-scroll::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.35); border-radius: 2px; }
+    .story { display: block; margin-bottom: 32px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .story:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .story-title { font-size: 1.1rem; font-weight: 700; color: #edeff2; line-height: 1.4; margin-bottom: 10px; }
+    .story-summary { font-size: 0.95rem; color: #b0bcc8; line-height: 1.7; margin-bottom: 10px; }
+    .story-impact { font-size: 0.92rem; color: #b8c8d0; line-height: 1.6; margin-bottom: 8px; font-style: normal; }
+    .story-impact strong { color: #c9a84c; font-style: normal; font-weight: 700; }
+    .story-personal { font-size: 0.92rem; color: #b8c8d0; line-height: 1.6; margin-bottom: 12px; font-style: normal; }
+    .story-personal strong { color: #c9a84c; font-style: normal; font-weight: 700; }
+    .story-source a { font-size: 0.82rem; color: #c9a84c; text-decoration: none; letter-spacing: 0.05em; }
+    .story-source a:hover { color: #7ecfd4; text-decoration: underline; }
+    .subsection-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #7ecfd4;
+      margin: 28px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(126,207,212,0.2);
+    }
+    .editorial-note { font-style: italic; font-size: 0.88rem; color: #6b7a8d; margin-bottom: 20px; line-height: 1.6; }
+    .editorial-scroll {
+      display: block;
+      max-height: 420px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+    .editorial-scroll::-webkit-scrollbar { width: 4px; }
+    .editorial-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); border-radius: 2px; }
+    .editorial-scroll::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.35); border-radius: 2px; }
+    .chat-message {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 22px;
+      width: 100%;
+    }
+    .chat-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid rgba(201,168,76,0.35);
+      flex-shrink: 0;
+      object-fit: cover;
+      background: rgba(201,168,76,0.1);
+    }
+    .chat-bubble { flex: 1; min-width: 0; }
+    .chat-name {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #c9a84c;
+      margin-bottom: 5px;
+    }
+    .chat-text {
+      font-size: 0.96rem;
+      color: #cdd5de;
+      line-height: 1.75;
+      background: rgba(255,255,255,0.04);
+      padding: 12px 16px;
+      border-radius: 0 12px 12px 12px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .dhamma-body { font-size: 0.97rem; color: #cdd5de; line-height: 1.85; }
+    .dhamma-body p { margin-bottom: 20px; }
+    .sutta-ref { margin-top: 28px; padding: 16px 20px; background: rgba(126,207,212,0.06); border-left: 3px solid #7ecfd4; border-radius: 0 8px 8px 0; font-size: 0.88rem; color: #8a9bb0; }
+    .sutta-ref a { color: #7ecfd4; text-decoration: none; }
+    .sutta-ref a:hover { text-decoration: underline; }
+    .reflection-body { font-size: 0.97rem; color: #cdd5de; line-height: 1.85; }
+    .reflection-body p { margin-bottom: 16px; }
+    .reflection-prompt {
+      margin-top: 20px;
+      font-style: italic;
+      font-size: 0.93rem;
+      color: #7ecfd4;
+      border-left: 3px solid rgba(201,168,76,0.4);
+      padding-left: 16px;
+      line-height: 1.7;
+    }
+    @media (max-width: 600px) {
+      .card { padding: 24px 20px; }
+      .page { padding: 24px 16px 60px; }
+      .chat-avatar { width: 38px; height: 38px; }
+    }
+  </style>
+<style>.story-date { font-size: 0.78rem; color: #7ecfd4; letter-spacing: 0.05em; margin-bottom: 8px; }</style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="page">
+    <div class="masthead">
+      <h1>The Daily Impact</h1>
+      <div class="dateline">Saturday, 12 December 2026 · Bangkok</div>
+      <div class="tagline">A daily intelligence report for decision-makers, innovators, market movers and mobile professionals.</div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">News</div>
+      <div class="news-scroll">
+
+        <div class="story">
+          <div class="story-title">Eisenkot ousts Netanyahu as Israel's prime minister</div>
+          <div class="story-date" data-published="2026-12-11T20:00+07:00" data-kind="general">Published 11 Dec 2026, 20:00 Bangkok</div>
+          <div class="story-summary">Former military chief Gadi Eisenkot became prime minister after the Knesset voted 58–50 for his coalition, with 11 abstentions including Arab-led Joint List members. He supports settlements, opposes a Palestinian state and has vowed to destroy Hamas's military wing in Gaza within 18 months. Netanyahu called the new government "a government of lies."</div>
+          <div class="story-impact"><strong>Why it matters:</strong> A change of leader in Jerusalem alters the diplomacy around Gaza and Iran, although the stated security aims show little softening.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Regional risk premia may ease on hopes of de-escalation, but policy continuity is likely. Treat any rally in Middle East exposure as provisional and keep travel and supplier contingencies in place.</div>
+          <div class="story-source"><a href="https://www.democracynow.org/2026/12/11/headlines" target="_blank" rel="noopener noreferrer">Democracy Now</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Oil slides to multi-month lows as Fed hikes and Nasdaq rebounds</div>
+          <div class="story-date" data-published="2026-12-12T00:42+07:00" data-kind="market">Published 12 Dec 2026, 00:42 Bangkok</div>
+          <div class="story-summary">Brent fell to roughly $85–86 and WTI to about $77–78, the lowest since summer, after a US House vote to limit military involvement in Iran and Netanyahu's removal. The Nasdaq 100 gained more than 1.2% after a drop of over 3% on Thursday. The Fed raised rates 25 basis points this week, and the 10-year yield sat below 4.8%.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Cheaper oil could ease inflation, yet Goldman Sachs warns that tightening into slowing growth risks a policy error.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Energy-linked costs may soften, but rate-sensitive holdings stay exposed. Producer prices on Tuesday and retail sales on Wednesday are the next tests before rebalancing.</div>
+          <div class="story-source"><a href="https://www.coindesk.com/markets/2026/12/11/live-news-oil-slides-4-as-bitcoin-trades-around-usd48-000" target="_blank" rel="noopener noreferrer">CoinDesk</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Japan sets record ¥66.3 trillion five-year defense budget</div>
+          <div class="story-date" data-published="2026-12-11T22:09+07:00" data-kind="general">Published 11 Dec 2026, 22:09 Bangkok</div>
+          <div class="story-summary">Prime Minister Sanae Takaichi said defense spending for fiscal 2027–2031 will total about ¥66.3 trillion, up from ¥43 trillion in the current period. Broader security-related spending will approach ¥70 trillion, reaching about 3% of GDP in fiscal 2031. About ¥0.9 trillion will come from tax measures, including corporate tax, to be considered late next year.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> It marks a structural shift in Asia's security balance and in Japan's fiscal path.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Defense suppliers, drones and AI contractors in Japan may see durable demand. Corporate tax changes in 2027 could affect Japan-based business structures.</div>
+          <div class="story-source"><a href="https://nippon.com/en/articles/-/58817" target="_blank" rel="noopener noreferrer">Nippon.com</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">EU ambassadors reach preliminary deal on 22nd Russia sanctions package</div>
+          <div class="story-date" data-published="2026-12-11T23:14+07:00" data-kind="general">Published 11 Dec 2026, 23:14 Bangkok</div>
+          <div class="story-summary">After Bulgaria and Denmark held out, ambassadors agreed a preliminary package on Friday evening, with formal approval expected from foreign ministers on Monday. It widens blacklists of banks, crypto platforms and shadow-fleet vessels, and extends economic sanctions for three years instead of six months. It also bars Russian teams competing under their flag and bans entry for Russian soldiers who fought in Ukraine.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> A three-year horizon removes the recurring veto risk that sanctions renewals carried.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Compliance teams should expect tighter screening of crypto and shipping counterparties. Assume the sanctions are durable rather than temporary.</div>
+          <div class="story-source"><a href="https://tafs.uz/en/2026/12/11/eu-agrees-22nd-sanctions-package-against-russia-banks-athletes-and-soldiers" target="_blank" rel="noopener noreferrer">TAFS</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Nvidia CEO apologizes to lawmakers; board cuts his pay to $1</div>
+          <div class="story-date" data-published="2026-12-11T20:00+07:00" data-kind="general">Published 11 Dec 2026, 20:00 Bangkok</div>
+          <div class="story-summary">Jensen Huang apologized in a closed-door House interview for "poor judgment about security" tied to a relationship with a Megaspeed executive suspected of Chinese intelligence links. Lawmakers from both parties criticized his testimony. Nvidia's board cut his base salary to $1, froze bonuses through 2028 and disclosed SEC, Justice and Commerce investigations.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Governance and export-control risk now sit at the center of the most important AI hardware supplier.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Concentrated AI-chip exposure carries regulatory tail risk. Stricter export-control legislation could reshape the supply chains you depend on.</div>
+          <div class="story-source"><a href="https://www.democracynow.org/2026/12/11/headlines" target="_blank" rel="noopener noreferrer">Democracy Now</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Bitcoin near $47,000 as quantum-risk fears and rate worries weigh</div>
+          <div class="story-date" data-published="2026-12-12T00:42+07:00" data-kind="market">Published 12 Dec 2026, 00:42 Bangkok</div>
+          <div class="story-summary">Bitcoin traded below $47,000 on Friday and neared a record losing streak, with the selloff tied to quantum-computing and AI concerns. Glassnode data shows about 33% of circulating supply has public keys visible on-chain. Strategy fell 4% to about $61.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Quantum exposure has turned a long-term technical risk into a live valuation question for crypto treasuries.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Review custody practices and address reuse. Size crypto positions for sentiment-driven drawdowns while the Fed keeps tightening.</div>
+          <div class="story-source"><a href="https://www.coindesk.com/markets/2026/12/11/live-news-oil-slides-4-as-bitcoin-trades-around-usd48-000" target="_blank" rel="noopener noreferrer">CoinDesk</a></div>
+        </div>
+
+        <div class="subsection-label">Southeast Asia</div>
+
+        <div class="story">
+          <div class="story-title">Indonesia's assembly names Andi Amran Sulaiman vice president</div>
+          <div class="story-date" data-published="2026-12-11T18:53+07:00" data-kind="general">Published 11 Dec 2026, 18:53 Bangkok</div>
+          <div class="story-summary">The People's Consultative Assembly inaugurated Agriculture Minister Andi Amran Sulaiman as vice president on Friday, filling the seat left by Gibran Rakabuming Raka. He serves until October 2029. Rival nominee Sugiono backed the outcome, and President Prabowo praised the consensus process.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Settling the succession by consensus ends a month of vacancy and political friction, and puts a food-policy figure in the second-highest office.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Expect continued emphasis on food and agricultural self-sufficiency. Investors and operators in Indonesia gain somewhat more political clarity, though unrest in Papua remains a risk.</div>
+          <div class="story-source"><a href="https://en.antaranews.com/news/449447/prabowo-praises-amran-sugiono-for-upholding-democracy-in-vp-election" target="_blank" rel="noopener noreferrer">ANTARA News</a></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">Editorial</div>
+      <div class="editorial-note">This is an imaginative editorial device. These figures are fictional constructions. These are not real quotations or historical claims.</div>
+      <div class="editorial-scroll">
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="aristotle.jpeg" alt="Aristotle">
+          <div class="chat-bubble">
+            <div class="chat-name">Aristotle</div>
+            <div class="chat-text">Israel changes its leader, oil falls, Japan arms itself: each is a cause with effects. Eisenkot's pledge to destroy Hamas's military wing within eighteen months suggests the aim is unchanged, only the hand holding it. Markets rejoice at a change of face; I would ask whether the end has changed.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="seneca.jpeg" alt="Seneca the Younger">
+          <div class="chat-bubble">
+            <div class="chat-name">Seneca the Younger</div>
+            <div class="chat-text">Thursday the Nasdaq falls three percent, Friday it climbs one. The wise man is not made richer or poorer by either. Fortune lends; she does not give. Hold your portfolio as you would hold a borrowed cloak, ready to hand it back.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="confucius.jpeg" alt="Confucius">
+          <div class="chat-bubble">
+            <div class="chat-name">Confucius</div>
+            <div class="chat-text">Indonesia's assembly chose its vice president by consensus, and the rival nominee supported the result. This is good: harmony reached by deliberation lasts longer than victory by count. A state is steady when its rivals can still bow to one another.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="leonardo.jpeg" alt="Leonardo da Vinci">
+          <div class="chat-bubble">
+            <div class="chat-name">Leonardo da Vinci</div>
+            <div class="chat-text">Sixty-six trillion yen for drones, longer missiles and artificial intelligence! I admire the engineering and fear the purpose. Every machine of war I ever sketched taught me the same thing: the beauty of the mechanism does not excuse the use. Let the same ingenuity be turned to water, bridges and healing.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="sartre.jpeg" alt="Jean-Paul Sartre">
+          <div class="chat-bubble">
+            <div class="chat-name">Jean-Paul Sartre</div>
+            <div class="chat-text">Mr. Huang cuts his salary to one dollar and calls it poor judgment. But a judgment is a choice, and a choice cannot be blamed on circumstances. He chose, and he is responsible. So is every executive who hides behind "compliance" and pretends he was not free.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="tesla.jpeg" alt="Nikola Tesla">
+          <div class="chat-bubble">
+            <div class="chat-name">Nikola Tesla</div>
+            <div class="chat-text">Quantum machines may expose a third of Bitcoin's keys, yet the world sleeps. Every great invention is a double current: it lights the city and it opens the lock. The engineer's duty is to anticipate the second current before the first one is celebrated. Migrate the signatures now.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="carljung.jpeg" alt="Carl Jung">
+          <div class="chat-bubble">
+            <div class="chat-name">Carl Jung</div>
+            <div class="chat-text">Notice the shadow in all this. A nation that cannot admit its own aggression projects it onto an enemy, and a chief executive who cannot admit his appetites projects trust onto a stranger. What we refuse to see in ourselves arrives later as fate, usually with a congressional hearing attached.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="stevejobs.jpeg" alt="Steve Jobs">
+          <div class="chat-bubble">
+            <div class="chat-name">Steve Jobs</div>
+            <div class="chat-text">Here's what bothers me about Nvidia: focus. Great companies say no to a thousand things. When the CEO's attention is split between chips, China and a mess he made himself, the product suffers. Simple, clean governance is a design problem too.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="brucelee.jpeg" alt="Bruce Lee">
+          <div class="chat-name-placeholder" style="display:none"></div>
+          <div class="chat-bubble">
+            <div class="chat-name">Bruce Lee</div>
+            <div class="chat-text">Be water, my friend. Oil poured out and found a lower level, bitcoin sloshed in the cup, the Fed tried to freeze the pond. Rigid positions break; the fluid investor adapts to the container. Do not cling to a forecast. Respond to what is actually happening.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="einstein.jpeg" alt="Albert Einstein">
+          <div class="chat-bubble">
+            <div class="chat-name">Albert Einstein</div>
+            <div class="chat-text">A thought experiment: if one dollar of oil falls and one dollar of defense spending rises, has the world become safer? The arithmetic balances, the physics of fear does not. I distrust any plan that confuses a larger budget with a deeper security.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="sartre.jpeg" alt="Jean-Paul Sartre">
+          <div class="chat-bubble">
+            <div class="chat-name">Jean-Paul Sartre</div>
+            <div class="chat-text">Einstein, you ask if the world is safer. Nobody can say, because safety is not a property of budgets. It is a choice made again every morning by those who hold the weapons. Nobody can hide behind the figure.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="stevejobs.jpeg" alt="Steve Jobs">
+          <div class="chat-bubble">
+            <div class="chat-name">Steve Jobs</div>
+            <div class="chat-text">Confucius, I like consensus in Jakarta, but I'll push back. Consensus is how you get a committee camel. Someone still has to decide, and Amran will be judged on whether he does.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="aristotle.jpeg" alt="Aristotle">
+          <div class="chat-bubble">
+            <div class="chat-name">Aristotle</div>
+            <div class="chat-text">Seneca, you counsel indifference to fortune. I would call that half a virtue. The mean lies between clutching and neglecting: tend the portfolio with prudence, but do not mistake it for your happiness.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="carljung.jpeg" alt="Carl Jung">
+          <div class="chat-bubble">
+            <div class="chat-name">Carl Jung</div>
+            <div class="chat-text">Let me reframe Tesla's point. Is the quantum threat a technical flaw, or an image of what every vault holds: a key we assume nobody will ever see? The anxiety may say as much about trust as about cryptography.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="tesla.jpeg" alt="Nikola Tesla">
+          <div class="chat-bubble">
+            <div class="chat-name">Nikola Tesla</div>
+            <div class="chat-text">Jung, call it psychology if you like, but a lock is a lock. Still, Leonardo is right that ingenuity answers to purpose. The same mathematics that breaks the key can build the stronger one.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="confucius.jpeg" alt="Confucius">
+          <div class="chat-bubble">
+            <div class="chat-name">Confucius</div>
+            <div class="chat-text">Steve, a decision reached after listening is not a camel but a road with many walkers. Still, I accept your warning. Consensus without action is only courtesy, and courtesy alone does not feed a nation.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="brucelee.jpeg" alt="Bruce Lee">
+          <div class="chat-bubble">
+            <div class="chat-name">Bruce Lee</div>
+            <div class="chat-text">Aristotle, your mean is a good stance, but a stance is not a fight. In the ring you adjust every second. Prudence is knowing when to move, not only where to stand.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="leonardo.jpeg" alt="Leonardo da Vinci">
+          <div class="chat-bubble">
+            <div class="chat-name">Leonardo da Vinci</div>
+            <div class="chat-text">Let me turn Sartre's idea over like a drawing. If the choice is always ours, then the drone, the chip and the sanction are all brushes. The question is which picture we are painting, and who we want to see it.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="einstein.jpeg" alt="Albert Einstein">
+          <div class="chat-bubble">
+            <div class="chat-name">Albert Einstein</div>
+            <div class="chat-text">Bruce, I like your water, but even water obeys conservation laws. Whatever Europe locks in for three years of sanctions must be paid for somewhere. Nothing is free, only deferred.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="seneca.jpeg" alt="Seneca the Younger">
+          <div class="chat-bubble">
+            <div class="chat-name">Seneca the Younger</div>
+            <div class="chat-text">Aristotle, fair. I do not say neglect the cloak, only that you should not weep when it is taken. Tend the portfolio, as you say, but practise losing it in imagination at breakfast.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="stevejobs.jpeg" alt="Steve Jobs">
+          <div class="chat-bubble">
+            <div class="chat-name">Steve Jobs</div>
+            <div class="chat-text">Tesla, fix the key first, then ship. If Bitcoin needs a quantum-safe format, make it so simple nobody has to think about it. People do not migrate to what they do not understand.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="einstein.jpeg" alt="Albert Einstein">
+          <div class="chat-bubble">
+            <div class="chat-name">Albert Einstein</div>
+            <div class="chat-text">Steve, simplicity is wise, but not simpler than the problem allows. A quantum-safe signature is heavier and costlier. That is a trade, not a bug, and it deserves a debate.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="confucius.jpeg" alt="Confucius">
+          <div class="chat-bubble">
+            <div class="chat-name">Confucius</div>
+            <div class="chat-text">Then let the debate be honest. Name what each side gives up, and the users will trust the outcome. Trust, not the signature scheme, is what holds a currency or a government together.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="seneca.jpeg" alt="Seneca the Younger">
+          <div class="chat-bubble">
+            <div class="chat-name">Seneca the Younger</div>
+            <div class="chat-text">Confucius speaks well. And Einstein's remark that nothing is free applies to us all: we pay in attention for every headline we consume. Read less, and read what lasts.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="sartre.jpeg" alt="Jean-Paul Sartre">
+          <div class="chat-bubble">
+            <div class="chat-name">Sartre</div>
+            <div class="chat-text">Leonardo, your brush is generous, but a painter who claims the portrait painted itself has fled his freedom. Whatever we make of Tokyo, Brussels or Jakarta, we are the authors.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="brucelee.jpeg" alt="Bruce Lee">
+          <div class="chat-bubble">
+            <div class="chat-name">Bruce Lee</div>
+            <div class="chat-text">Fine, Einstein, water obeys physics. So I will say it plainly: train daily, hold lightly, and when the market hits, do not freeze. Practice beats prediction.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="leonardo.jpeg" alt="Leonardo da Vinci">
+          <div class="chat-bubble">
+            <div class="chat-name">Leonardo da Vinci</div>
+            <div class="chat-text">Practice, yes, and curiosity. Study the river before you dam it. Whoever builds Japan's drones, or Europe's sanctions, should first learn how each will flow and where it will overflow.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="tesla.jpeg" alt="Nikola Tesla">
+          <div class="chat-bubble">
+            <div class="chat-name">Nikola Tesla</div>
+            <div class="chat-text">Einstein, I accept the trade: heavier signatures for safer keys. Only let the decision be made on mathematics and not on fear. Panic is a poor engineer.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="carljung.jpeg" alt="Carl Jung">
+          <div class="chat-bubble">
+            <div class="chat-name">Carl Jung</div>
+            <div class="chat-text">Panic is the shadow speaking, Nikola. Perhaps the day's lesson is Seneca's: whatever news arrives, ask first what it stirs in you, then what it demands of you. Only the second question belongs to action.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="aristotle.jpeg" alt="Aristotle">
+          <div class="chat-bubble">
+            <div class="chat-name">Aristotle</div>
+            <div class="chat-text">A fitting close. Habit makes the person: those who practise calm in small matters will have it in large ones. Let us all return to our work with a little more measure than we woke with.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">Dhamma Corner</div>
+      <div class="dhamma-body">
+        <p>This week offered a textbook demonstration of what the early teachings call the worldly conditions. A prime minister gains his office and another loses it within a single vote. The Nasdaq falls three percent one day and rises more than one the next. Bitcoin slides and then rallies. A budget is announced, a sanctions package stalls and then clears. Gain and loss, fame and disrepute, praise and blame, pleasure and pain: the Lokadhamma Sutta says these eight conditions keep turning, and the world revolves around them.</p>
+        <p>The sutta does not tell us to avoid them. It points to a difference between the untrained person and the trained disciple of the noble ones. Both meet gain and loss. The untrained person is elated by one and crushed by the other, so their mind is hostage to events they cannot control. The trained one sees that these conditions are impermanent, unsatisfying and subject to change, and so is not carried away. Gain does not inflate them and loss does not unseat them.</p>
+        <p>For a leader, this is practical. Decisions made at the peak of elation tend to be overextended, and decisions made in the trough tend to be defensive and brittle. The sutta's counsel is not detachment from responsibility but steadiness of mind while carrying it. You can act decisively on a quarterly plan while recognizing that the plan itself is a conditioned thing, arising and passing.</p>
+        <p>For the investor, the lesson is to ask what in you is moving when the screen moves. Is it fear of loss, craving for gain, or the wish to be praised as clever? Naming the condition is the first loosening of its grip. For the digital nomad, whose ground is always shifting, who changes cities, visas and clients, the sutta is a reminder that the only home that cannot be repossessed is the steadiness cultivated within.</p>
+        <p>Notice also the compassion implied. When Gaza floods, when a family is displaced, when a company's chief is humbled, each is subject to the same eight conditions as you. Equanimity in the teachings is not coldness. It rests on the recognition that every being is exposed to this turning, and it grows alongside goodwill. Hold your gains lightly, meet your losses without bitterness, and let that steadiness serve others as well as yourself.</p>
+      </div>
+      <div class="sutta-ref">
+        Reference: Lokadhamma Sutta, "The Worldly Conditions" — Aṅguttara Nikāya 8.6 (AN 8.6). Read on SuttaCentral: <a href="https://suttacentral.net/an8.6/en/sujato" target="_blank" rel="noopener noreferrer">suttacentral.net/an8.6</a>
+      </div>
+    </div>
+
+    
+    <!-- SECTION: TODAY'S ESSENTIAL READING (added by essential_reading.py) -->
+    
+<style>
+  .essential-reading .reading-category { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; opacity: .75; margin: 0 0 .35rem; }
+  .essential-reading .story-title a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; }
+  .essential-reading .story-title a:hover { opacity: .8; }
+  .essential-reading .reading-meta { font-size: .85rem; opacity: .75; margin: .35rem 0 .6rem; }
+  .essential-reading .reading-omitted { font-style: italic; opacity: .8; }
+</style>
+    <div class="card essential-reading">
+      <div class="section-header">Today's Essential Reading</div>
+      <div class="story"><div class="reading-category">1. Health and Wellness</div><div class="story-title"><a href="https://www.sciencedaily.com/releases/2026/10/261020085025.htm" target="_blank" rel="noopener noreferrer">Just 4 minutes a day can dramatically improve strength after 65</a></div><div class="reading-meta">Source: ScienceDaily · Published: 21 Oct 2026 · Reading time: 7 minutes</div><div class="story-summary"><strong>Summary:</strong> Four minutes of daily strength work may be enough to make older adults measurably stronger, according to a Penn State College of Medicine trial published in PLOS One. The 97 participants, averaging 74 years old, were randomised to a routine called FAST-2 or to no intervention. The routine used four simple movements, each lasting 30 seconds followed by 30 seconds of rest, with easier variations such as wall push-ups. After 12 weeks, the exercisers improved in strength, balance and mobility. Since fewer than one in five older adults meet muscle-strengthening guidelines, the appeal lies in removing complexity and time barriers. The control group did no alternative exercise, so the trial cannot compare this routine with longer programmes.</div></div>
+      <div class="story"><div class="reading-category">2. Religion and Spirituality</div><div class="story-title"><a href="https://psyche.co/ideas/what-an-ancient-chinese-parable-tells-us-about-caring-well" target="_blank" rel="noopener noreferrer">What an ancient Chinese parable tells us about caring well</a></div><div class="reading-meta">Source: Psyche · Published: 9 Dec 2026 · Reading time: 9 minutes</div><div class="story-summary"><strong>Summary:</strong> A story from the Daoist Zhuangzi describes a seabird welcomed by the marquis of Lu with a banquet and the finest music. Within three days it is dead. The historian writing here argues that the marquis nourished the bird with what nourished himself, not with what the bird needed. Failures of care, he suggests, often stem from misperception rather than neglect, and trying harder only narrows perception and deepens projection. The parable undermines the golden rule as an unexamined doctrine, especially with those who cannot say what they need: infants, people with dementia, animals, or the weaker party in a power dynamic. A second tale, of a friend fatally improved by well-meaning repairs, reinforces the warning.</div></div>
+      <div class="story"><div class="reading-category">3. Psychology, Psychiatry, and Mental Health</div><div class="story-title"><a href="https://www.psychiatrictimes.com/view/lumateperone-in-bipolar-mania-early-response-and-remaining-evidence-gaps" target="_blank" rel="noopener noreferrer">&lt;![CDATA[Lumateperone in Bipolar Mania: Early Response and Remaining Evidence Gaps]]&gt;</a></div><div class="reading-meta">Source: Psychiatric Times · Published: 10 Dec 2026 · Reading time: 4 minutes</div><div class="story-summary"><strong>Summary:</strong> Phase 3 data suggest that lumateperone 42 mg daily may quickly ease acute mania in bipolar I disorder, with significant improvement over placebo by day 3, sustained through week 3. In this interview with a clinician, the limits are stated plainly. About a third of participants in one study had mixed features, but subgroup results have not been reported. The trials were placebo-controlled, three weeks long and begun in hospital, so comparisons with other antipsychotics, and conclusions about ongoing care, remain out of reach. Tolerability matched earlier lumateperone studies. Approval would be the drug&#x27;s fifth adult use. The piece is a useful reminder that early response is not the same as a settled place in treatment algorithms.</div></div>
+      <div class="story"><div class="reading-category">4. Social Media and Sociocultural Trends</div><div class="story-title"><a href="https://neurosciencenews.com/gen-z-alcohol-aging-psychology-32468/" target="_blank" rel="noopener noreferrer">Gen Z Drinks Far Less Than Older Generations</a></div><div class="reading-meta">Source: Neuroscience News · Published: 9 Dec 2026 · Reading time: 5 minutes</div><div class="story-summary"><strong>Summary:</strong> Is the young adult retreat from alcohol a lasting generational shift or merely a delayed start? An analysis of 168,716 respondents to the Australian National Drug Strategy Household Survey, published in Addiction, finds that people born since the mid-1990s drink far less than expected for their age, by roughly 60 to over 100 standard drinks a year, and engage in much less risky drinking. The nuance is that their consumption rises faster with age, and early data on those born in 2007 hint at a slight rebound. Meanwhile, heavier-drinking people born in the 1970s and 1980s are reaching the ages when chronic alcohol harm peaks. Household surveys also under-report consumption, which is a caveat.</div></div>
+      <div class="story"><div class="reading-category">5. Alternative Medicine and Herbology</div><div class="story-title"><a href="https://www.sciencedaily.com/releases/2026/12/261201200729.htm" target="_blank" rel="noopener noreferrer">This little-known green fruit could help lower blood pressure</a></div><div class="reading-meta">Source: ScienceDaily · Published: 7 Dec 2026 · Reading time: 3 minutes</div><div class="story-summary"><strong>Summary:</strong> A New Zealand trial of feijoa powder, the first long-term human study of the fruit, set out to test whether it could improve weight loss or blood sugar in people with prediabetes. It did neither. Instead, those taking about one gram daily for six months showed greater improvement in systolic blood pressure than those on placebo. The caveats matter: only 97 people took part, the blood pressure result was not consistent across all statistical analyses, and it was unexpected rather than the trial&#x27;s target. The fruit contains polyphenols, flavonoids and vitamin C, which makes it scientifically interesting, but the authors say larger trials are needed. Read it as a hypothesis, not a reason to buy a supplement.</div></div>
+      <div class="story"><div class="reading-category">6. Sex and Relationships</div><div class="story-title"><a href="https://psyche.co/ideas/the-neuroscience-of-how-gaslighting-makes-you-doubt-your-own-mind" target="_blank" rel="noopener noreferrer">The neuroscience of how gaslighting makes you doubt your own mind</a></div><div class="reading-meta">Source: Psyche · Published: 7 Dec 2026 · Reading time: 11 minutes</div><div class="story-summary"><strong>Summary:</strong> Gaslighting has become a popular term, yet psychologists have developed few testable theories of how it makes someone doubt their own perception of reality. This essay traces the concept from a 1969 Lancet case series, which concerned families falsely seeking to institutionalise relatives, to the broader psychodynamic usage that emerged in the 1980s, describing it as a specifically epistemic form of psychological abuse. Using the example of a new partner who insists on plans never made and then frames the target as chronically forgetful, the author argues that scientific understanding is now accumulating. His own interest lies in prediction-error minimisation, attachment and the role of close relationships in shaping what we trust ourselves to know.</div></div>
+      <div class="story"><div class="reading-category">7. Parenting and Special Needs</div><div class="story-title"><a href="https://theconversation.com/do-babies-know-how-to-sleep-or-do-we-need-to-teach-them-292463" target="_blank" rel="noopener noreferrer">Do babies know how to sleep? Or do we need to teach them?</a></div><div class="reading-meta">Source: The Conversation · Published: 10 Dec 2026 · Reading time: 5 minutes</div><div class="story-summary"><strong>Summary:</strong> Babies do not need to be taught how to sleep, argues this clinician-written explainer, because sleeping itself is as automatic as breathing or eating. What can be shaped is when, where and how they sleep. The author notes that circadian rhythms only settle at roughly three to six months, so efforts to impose a pattern on younger infants may fail. Recommended totals, such as 14–17 hours for newborns and 12–15 for older babies, are guidelines rather than targets, and norms about sleeping alone are culturally constructed. Sleep training is framed as more a skill for exhausted parents, with benefits for maternal mood and wellbeing. Useful reassurance for sleep-deprived families.</div></div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">Personal Reflection</div>
+      <div class="reflection-body">
+        <p>This week, leaders rose and fell within a single vote, and markets swung with them. It is easy to watch and feel your own mood rise and fall in step. But notice what you quietly attach to outcomes you do not control: your sense of safety, your worth, your plans for next year. You may be more at the mercy of headlines than you admit. The steadier ground is not in predicting the next swing but in knowing what you value when nothing is certain.</p>
+      </div>
+      <div class="reflection-prompt">If every number and title you hold were to change by Monday, what in you would still remain?</div>
+    </div>
+
+  </div>
+</body>
+</html>
