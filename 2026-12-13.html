@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Daily Impact — 13 December 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Georgia, serif;
+      background: #0a0e16 url('mainbg.png') no-repeat center center fixed;
+      background-size: cover;
+      color: #edeff2;
+      min-height: 100vh;
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 10, 5, 0.62);
+      z-index: 0;
+    }
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+    .masthead {
+      text-align: center;
+      padding: 48px 24px 36px;
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+      margin-bottom: 40px;
+    }
+    .masthead h1 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #c9a84c;
+      text-transform: uppercase;
+    }
+    .masthead .dateline {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      color: #7ecfd4;
+      text-transform: uppercase;
+    }
+    .masthead .tagline {
+      margin-top: 14px;
+      font-size: 0.95rem;
+      color: #8a9bb0;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+    .card {
+      background: rgba(12, 16, 8, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 14px;
+      padding: 32px 36px;
+      margin-bottom: 28px;
+    }
+    .section-header {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #c9a84c;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+    .news-scroll {
+      display: block;
+      max-height: 600px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+    .news-scroll::-webkit-scrollbar { width: 4px; }
+    .news-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); border-radius: 2px; }
+    .news-scroll::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.35); border-radius: 2px; }
+    .story { display: block; margin-bottom: 32px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .story:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .story-title { font-size: 1.1rem; font-weight: 700; color: #edeff2; line-height: 1.4; margin-bottom: 10px; }
+    .story-summary { font-size: 0.95rem; color: #b0bcc8; line-height: 1.7; margin-bottom: 10px; }
+    .story-impact { font-size: 0.92rem; color: #b8c8d0; line-height: 1.6; margin-bottom: 8px; font-style: normal; }
+    .story-impact strong { color: #c9a84c; font-style: normal; font-weight: 700; }
+    .story-personal { font-size: 0.92rem; color: #b8c8d0; line-height: 1.6; margin-bottom: 12px; font-style: normal; }
+    .story-personal strong { color: #c9a84c; font-style: normal; font-weight: 700; }
+    .story-source a { font-size: 0.82rem; color: #c9a84c; text-decoration: none; letter-spacing: 0.05em; }
+    .story-source a:hover { color: #7ecfd4; text-decoration: underline; }
+    .subsection-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #7ecfd4;
+      margin: 28px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(126,207,212,0.2);
+    }
+    .editorial-note { font-style: italic; font-size: 0.88rem; color: #6b7a8d; margin-bottom: 20px; line-height: 1.6; }
+    .editorial-scroll {
+      display: block;
+      max-height: 420px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+    .editorial-scroll::-webkit-scrollbar { width: 4px; }
+    .editorial-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); border-radius: 2px; }
+    .editorial-scroll::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.35); border-radius: 2px; }
+    .chat-message {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 22px;
+      width: 100%;
+    }
+    .chat-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid rgba(201,168,76,0.35);
+      flex-shrink: 0;
+      object-fit: cover;
+      background: rgba(201,168,76,0.1);
+    }
+    .chat-bubble { flex: 1; min-width: 0; }
+    .chat-name {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #c9a84c;
+      margin-bottom: 5px;
+    }
+    .chat-text {
+      font-size: 0.96rem;
+      color: #cdd5de;
+      line-height: 1.75;
+      background: rgba(255,255,255,0.04);
+      padding: 12px 16px;
+      border-radius: 0 12px 12px 12px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .dhamma-body { font-size: 0.97rem; color: #cdd5de; line-height: 1.85; }
+    .dhamma-body p { margin-bottom: 20px; }
+    .sutta-ref { margin-top: 28px; padding: 16px 20px; background: rgba(126,207,212,0.06); border-left: 3px solid #7ecfd4; border-radius: 0 8px 8px 0; font-size: 0.88rem; color: #8a9bb0; }
+    .sutta-ref a { color: #7ecfd4; text-decoration: none; }
+    .sutta-ref a:hover { text-decoration: underline; }
+    .reflection-body { font-size: 0.97rem; color: #cdd5de; line-height: 1.85; }
+    .reflection-body p { margin-bottom: 16px; }
+    .reflection-prompt {
+      margin-top: 20px;
+      font-style: italic;
+      font-size: 0.93rem;
+      color: #7ecfd4;
+      border-left: 3px solid rgba(201,168,76,0.4);
+      padding-left: 16px;
+      line-height: 1.7;
+    }
+    @media (max-width: 600px) {
+      .card { padding: 24px 20px; }
+      .page { padding: 24px 16px 60px; }
+      .chat-avatar { width: 38px; height: 38px; }
+    }
+  </style>
+<style>.story-date { font-size: 0.78rem; color: #7ecfd4; letter-spacing: 0.05em; margin-bottom: 8px; }</style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="page">
+    <div class="masthead">
+      <h1>The Daily Impact</h1>
+      <div class="dateline">Sunday, 13 December 2026 · Bangkok</div>
+      <div class="tagline">Verified signals for decision-makers, innovators and mobile professionals. Only stories confirmed within the freshness window are included today.</div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">News</div>
+      <div class="news-scroll">
+        <div class="story">
+          <div class="story-title">EU backs Christmas and New Year ceasefire initiative in Ukraine war</div>
+          <div class="story-date" data-published="2026-12-12T22:16+07:00" data-kind="general">Published 12 Dec 2026, 22:16 Bangkok</div>
+          <div class="story-summary">European Council President António Costa welcomed a possible Russia–Ukraine truce over the holidays, saying it could give diplomacy a chance to build a lasting ceasefire. He invited Volodymyr Zelenskyy to Brussels next Thursday. The idea follows Donald Trump's claim that Vladimir Putin agreed to pauses on 31 December–2 January and 6–8 January, though Axios reports Putin has not agreed to a 24–26 December truce. Russian strikes continue, including one in Zaporizhzhia that killed 27 people.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Short, conditional truces can test whether broader talks are possible. They also shift risk premia for energy, shipping and European defence spending.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Treat the truce as unconfirmed until both sides commit publicly. If you hold exposure to European energy or Ukraine-adjacent logistics, plan for headline volatility rather than a clean de-escalation.</div>
+          <div class="story-source"><a href="https://www.euronews.com/2026/12/12/eu-backs-christmas-and-new-year-ceasefire-initiative-in-ukraine-war" target="_blank" rel="noopener noreferrer">Euronews</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Eisenkot becomes Israel's prime minister after narrowly ousting Netanyahu</div>
+          <div class="story-date" data-published="2026-12-11T23:17+07:00" data-kind="general">Published 11 Dec 2026, 23:17 Bangkok</div>
+          <div class="story-summary">Former army chief Gadi Eisenkot took office after narrowly defeating Benjamin Netanyahu in a parliamentary vote, ending Netanyahu's tenure as Israel's longest-serving leader. His government won a confidence vote 58 to 50, short of an absolute majority. It depends on Arab-led and ultra-Orthodox parties. Trump, Macron and von der Leyen welcomed the change, though Eisenkot shares several of his predecessor's positions, including support for ongoing military campaigns.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> A new Israeli leader could change the diplomacy around the U.S.–Iran standoff and Gulf security, both of which drive oil and shipping risk. The thin coalition limits how fast he can move.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Expect continuity in military policy but a possible shift in tone toward allies. Keep Middle East travel and energy-cost assumptions flexible until the coalition's first budget and security decisions are visible.</div>
+          <div class="story-source"><a href="https://www.euronews.com/2026/12/11/eisenkot-pledges-a-new-chapter-for-israel-as-world-leaders-welcome-his-rise-to-power" target="_blank" rel="noopener noreferrer">Euronews</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">UN announces deal to open new crossing points across divided Cyprus</div>
+          <div class="story-date" data-published="2026-12-12T06:00+07:00" data-kind="general">Published 12 Dec 2026, 06:00 Bangkok</div>
+          <div class="story-summary">UN Secretary-General António Guterres announced an agreement to open new crossing points between the island's two sides, reached at a meeting in New York. Cyprus has been divided since 1974, and the last formal reunification talks collapsed in 2017. Guterres said he was "encouraged by the progress" on confidence-building measures. The report also notes Colombia's president saying an airstrike killed 20 FARC dissidents allied with the Gulf Clan cartel.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Practical confidence-building steps can reopen diplomacy on a frozen conflict. Cyprus also sits near Eastern Mediterranean energy and shipping routes.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> The deal is incremental and changes little for markets today. Anyone with Cyprus-based entities or Eastern Mediterranean energy exposure should watch whether it leads to formal talks.</div>
+          <div class="story-source"><a href="https://www.taipeitimes.com/News/world/archives/2026/12/12/2003869352" target="_blank" rel="noopener noreferrer">Taipei Times</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Bitcoin rebounds toward $48,000 as it nears snapping a nine-week slide</div>
+          <div class="story-date" data-published="2026-12-12T20:38+07:00" data-kind="market">Published 12 Dec 2026, 20:38 Bangkok</div>
+          <div class="story-summary">Bitcoin rose about 2.3% to roughly $47,700 after dipping to $45,000. It needs to close Sunday above $46,492 to end a nine-week losing streak that has erased about 46% of its value. Derivatives buying on Binance perpetual futures outweighed selling by $176.5 million, offsetting $197.2 million of net outflows from U.S. spot bitcoin ETFs on Friday. Analysts call the rebound fragile, citing Federal Reserve rate increases, a tech selloff and concerns about bitcoin's cryptography.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> A rebound led by leveraged futures, while ETF money leaves, suggests fragile demand. Crypto is trading as a high-beta risk asset alongside the AI-driven tech selloff.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Do not read one green day as a trend change. Check position sizing and leverage, and note that the weekly close tonight is a closely watched level.</div>
+          <div class="story-source"><a href="https://coindesk.com/markets/2026/12/12/bitcoin-rebounds-toward-usd48-000-as-it-closes-in-on-snapping-nine-week-slide" target="_blank" rel="noopener noreferrer">CoinDesk</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">NASA's Roman Space Telescope reveals the aftermath of a galactic collision</div>
+          <div class="story-date" data-published="2026-12-12T08:00+07:00" data-kind="general">Published 12 Dec 2026, 08:00 Bangkok</div>
+          <div class="story-summary">NASA's Nancy Grace Roman Space Telescope captured a wide, high-resolution image of Fornax A, about 65 million light-years away, in nine hours. The galaxy is roughly 3 billion years into a merger that has stretched stars into faint streams, torn apart a dwarf galaxy and sent gas toward an active central black hole. Astronomers say the image lets them trace which stars came from each original galaxy.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Roman's wide-field imaging shows how quickly large-scale survey data can be produced. That feeds the data, imaging and AI-analysis industries that support space science.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> It is a reminder that long-horizon public research funding produces the datasets private firms later build on. If you track deep-tech, watch space-data analytics as a growing niche.</div>
+          <div class="story-source"><a href="https://www.sciencedaily.com/releases/2026/12/261212012815.htm" target="_blank" rel="noopener noreferrer">ScienceDaily</a></div>
+        </div>
+
+        <div class="subsection-label">Southeast Asia</div>
+
+        <div class="story">
+          <div class="story-title">Thai PM Anutin survives no-confidence vote with 346 votes</div>
+          <div class="story-date" data-published="2026-12-11T10:38+07:00" data-kind="general">Published 11 Dec 2026, 10:38 Bangkok</div>
+          <div class="story-summary">Prime Minister Anutin Charnvirakul won the House no-confidence vote with 346 votes in favour, 148 against and five abstentions, according to Khaosod English. Other outlets later reported 345 in favour and six abstentions after a vote adjustment. The vote followed a censure debate targeting 18 ministers. The opposition, led by the People's Party, accused the government of interfering with independent watchdog agencies.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> A comfortable majority removes near-term political risk for Thailand's government. That supports policy continuity on investment, border affairs and the economy.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> For investors and residents in Thailand, policy stability looks intact into 2027. The watchdog-independence allegations are a governance risk to monitor, not a short-term disruption.</div>
+          <div class="story-source"><a href="https://www.khaosodenglish.com/politics/2026/12/11/anutin-survives-no-confidence-vote-with-346-votes-in-favour/" target="_blank" rel="noopener noreferrer">Khaosod English</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">Editorial</div>
+      <div class="editorial-note">This is an imaginative editorial device. These figures are fictional constructions. These are not real quotations or historical claims.</div>
+      <div class="editorial-scroll">
+        <div class="chat-message">
+          <img class="chat-avatar" src="aristotle.jpeg" alt="Aristotle">
+          <div class="chat-bubble">
+            <div class="chat-name">Aristotle</div>
+            <div class="chat-text">A holiday truce is a means, not an end. Costa praises a pause so that diplomacy may act, but the proper end of a state is the good life of its citizens. A pause that merely lets armies rearm is no peace at all. Judge it by what follows.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="seneca.jpeg" alt="Seneca the Younger">
+          <div class="chat-bubble">
+            <div class="chat-name">Seneca the Younger</div>
+            <div class="chat-text">Netanyahu held power longer than any before him, and a single vote ended it. Fortune lends; she does not give. Bitcoin down forty-six percent in nine weeks teaches the same lesson to those who thought their gains were permanent.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="confucius.jpeg" alt="Confucius">
+          <div class="chat-bubble">
+            <div class="chat-name">Confucius</div>
+            <div class="chat-text">Anutin counts 346 votes. But a ruler's strength is not in the count; it is in whether the people trust him. If watchdogs are bent to protect friends, the numbers are a loan against future trust. Rectify the conduct, and the votes follow.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="leonardo.jpeg" alt="Leonardo da Vinci">
+          <div class="chat-bubble">
+            <div class="chat-name">Leonardo da Vinci</div>
+            <div class="chat-text">Nine hours, and Roman draws a whole galaxy mid-collision! Stars pulled in streams like paint in water. Observe first, always. Everyone arguing about truces and tokens would be wiser after an hour studying how things actually flow.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="sartre.jpeg" alt="Jean-Paul Sartre">
+          <div class="chat-bubble">
+            <div class="chat-name">Jean-Paul Sartre</div>
+            <div class="chat-text">Cyprus has been divided since 1974, yet a crossing opens only when people choose to open it. Division is not fate; it is a choice renewed daily. To say "it has always been so" is bad faith.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="tesla.jpeg" alt="Nikola Tesla">
+          <div class="chat-bubble">
+            <div class="chat-name">Nikola Tesla</div>
+            <div class="chat-text">A rebound built on leveraged futures while ETFs bleed? That is a circuit with no stable current. Real value needs a real flow of energy and use behind it. I would watch the oil and chip selloffs, for compute is only as steady as the power beneath it.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="carljung.jpeg" alt="Carl Jung">
+          <div class="chat-bubble">
+            <div class="chat-name">Carl Jung</div>
+            <div class="chat-text">A nation that rallies behind a war hero is projecting its need for safety onto one figure. Eisenkot will carry that projection, and also the shadow of the campaigns he supports. The dangerous moment is when the crowd mistakes the symbol for the man.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="stevejobs.jpeg" alt="Steve Jobs">
+          <div class="chat-bubble">
+            <div class="chat-name">Steve Jobs</div>
+            <div class="chat-text">Everyone's drowning in numbers: 346 votes, 46% drawdowns, nine-week streaks. Decide what the one thing is. In a selloff, the people who know what they actually build survive. Say no to the noise.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="brucelee.jpeg" alt="Bruce Lee">
+          <div class="chat-bubble">
+            <div class="chat-name">Bruce Lee</div>
+            <div class="chat-text">A ceasefire is a pause in the exchange, not the end of the fight. Stay formless: if the truce holds, flow into talks; if it breaks, don't be caught stiff. The one who is rigid in expectation gets hit first.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="einstein.jpeg" alt="Albert Einstein">
+          <div class="chat-bubble">
+            <div class="chat-name">Albert Einstein</div>
+            <div class="chat-text">Fornax A is sixty-five million light-years away, so we see it as it was. All our news is like that: light from an earlier moment. A truce announced on Saturday describes intentions, not facts. Distance in time matters as much as distance in space.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="stevejobs.jpeg" alt="Steve Jobs">
+          <div class="chat-bubble">
+            <div class="chat-name">Steve Jobs</div>
+            <div class="chat-text">Albert, that's the point. You look at old light and still see something clear. Most of us get ten dashboards and no clarity. Be like the telescope: one question, one frame.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="sartre.jpeg" alt="Jean-Paul Sartre">
+          <div class="chat-bubble">
+            <div class="chat-name">Jean-Paul Sartre</div>
+            <div class="chat-text">Perhaps the frame itself is the choice. Choosing which question to ask is already an act of freedom, and with it a responsibility. A telescope that points only where it is told hides who told it.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="aristotle.jpeg" alt="Aristotle">
+          <div class="chat-bubble">
+            <div class="chat-name">Aristotle</div>
+            <div class="chat-text">Jean-Paul, choice without virtue is only will. Ask which questions are worth asking, and you return to the good. Freedom without a standard of the good is merely motion.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="brucelee.jpeg" alt="Bruce Lee">
+          <div class="chat-bubble">
+            <div class="chat-name">Bruce Lee</div>
+            <div class="chat-text">Another way to see Aristotle's point: a standard is a form, and forms can become cages. The good may be less a fixed target than the skill of adjusting to what is in front of you.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="leonardo.jpeg" alt="Leonardo da Vinci">
+          <div class="chat-bubble">
+            <div class="chat-name">Leonardo da Vinci</div>
+            <div class="chat-text">Bruce, water is my teacher as well. I filled notebooks with eddies and still could not predict one. Adjusting is wise, but only after long watching.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="carljung.jpeg" alt="Carl Jung">
+          <div class="chat-bubble">
+            <div class="chat-name">Carl Jung</div>
+            <div class="chat-text">Leonardo's patient watching is a kind of listening. Perhaps the market, a parliament and a galaxy all show us a pattern only once we stop demanding it answer at once.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="confucius.jpeg" alt="Confucius">
+          <div class="chat-bubble">
+            <div class="chat-name">Confucius</div>
+            <div class="chat-text">Carl, I agree that patience reveals pattern. But in a state the pattern is made by people keeping their roles faithfully. Where ministers guard the people and not their allies, order grows by itself.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="tesla.jpeg" alt="Nikola Tesla">
+          <div class="chat-bubble">
+            <div class="chat-name">Nikola Tesla</div>
+            <div class="chat-text">One might say that faithful roles are the insulation on the wire. Remove it and everything shorts. Whether it is a regulator, a validator or a minister, the design must make the honest path the easy one.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="einstein.jpeg" alt="Albert Einstein">
+          <div class="chat-bubble">
+            <div class="chat-name">Albert Einstein</div>
+            <div class="chat-text">Nikola, I like the insulation image, though I would test it. Systems tend to fail at their weakest joint, not in their grand design. Check the joints, whether in a grid, a coalition or a crypto protocol.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="seneca.jpeg" alt="Seneca the Younger">
+          <div class="chat-bubble">
+            <div class="chat-name">Seneca the Younger</div>
+            <div class="chat-text">Albert speaks of joints that fail. Consider that the joint most likely to fail is the mind that expected nothing to break. Rehearse the loss in advance, and it will wound less when it comes.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="tesla.jpeg" alt="Nikola Tesla">
+          <div class="chat-bubble">
+            <div class="chat-name">Nikola Tesla</div>
+            <div class="chat-text">Seneca, rehearsing loss is fine, but I prefer to engineer against it. Redundancy for the grid, hedges for the portfolio, backup for the mind. Stoicism and good design are cousins.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="aristotle.jpeg" alt="Aristotle">
+          <div class="chat-bubble">
+            <div class="chat-name">Aristotle</div>
+            <div class="chat-text">Between Tesla's redundancy and Seneca's rehearsal lies the mean. Too little preparation is recklessness; too much is paralysis. The prudent person prepares in proportion to the risk.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="einstein.jpeg" alt="Albert Einstein">
+          <div class="chat-bubble">
+            <div class="chat-name">Albert Einstein</div>
+            <div class="chat-text">Aristotle, the mean is elegant, but nature does not always oblige. Some risks are tails, rare and large. A good policy asks not only what is likely but also what would be unrecoverable.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="confucius.jpeg" alt="Confucius">
+          <div class="chat-bubble">
+            <div class="chat-name">Confucius</div>
+            <div class="chat-text">Albert's unrecoverable harms are often those to trust. A leader can repair a budget, but a broken promise stays long in the memory. This may be why a truce, even a short one, is so delicate.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="stevejobs.jpeg" alt="Steve Jobs">
+          <div class="chat-bubble">
+            <div class="chat-name">Steve Jobs</div>
+            <div class="chat-text">Confucius, exactly. Trust is the product. Do one thing, keep the promise, and people forgive a lot. Break it once and no feature saves you.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="leonardo.jpeg" alt="Leonardo da Vinci">
+          <div class="chat-bubble">
+            <div class="chat-name">Leonardo da Vinci</div>
+            <div class="chat-text">Seen another way, Steve, trust and craft are the same discipline. A well-made thing keeps its promise silently, and a well-made institution does too. Beauty and reliability share a root.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="brucelee.jpeg" alt="Bruce Lee">
+          <div class="chat-bubble">
+            <div class="chat-name">Bruce Lee</div>
+            <div class="chat-text">Leonardo, craft is repetition until it is invisible. Same with peace. You do not announce it; you practise it daily until it is simply how people move.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="carljung.jpeg" alt="Carl Jung">
+          <div class="chat-bubble">
+            <div class="chat-name">Carl Jung</div>
+            <div class="chat-text">Bruce speaks of practice without announcement, and I would add that what we do not acknowledge in ourselves we meet as fate in the world. A society practising peace must also face its own aggression.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="sartre.jpeg" alt="Jean-Paul Sartre">
+          <div class="chat-bubble">
+            <div class="chat-name">Jean-Paul Sartre</div>
+            <div class="chat-text">Carl, I resist calling it fate or shadow, since that lets us off the hook. Aggression is chosen each day, as is restraint. No one gets to blame the unconscious for a missile.</div>
+          </div>
+        </div>
+        <div class="chat-message">
+          <img class="chat-avatar" src="seneca.jpeg" alt="Seneca the Younger">
+          <div class="chat-bubble">
+            <div class="chat-name">Seneca the Younger</div>
+            <div class="chat-text">Jean-Paul, we agree more than you admit: the one thing within our power is our choice, and the rest is weather. Hold your portfolio loosely, your word tightly, and sleep well tonight.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">Dhamma Corner</div>
+      <div class="dhamma-body">
+        <p>This week, a prime minister in Bangkok counted 346 votes in his favour. A longtime Israeli leader lost his office by a margin of a few. Bitcoin has slid through nine weeks and erased close to half its value, only to bounce on a Saturday. A truce is proposed and doubted in the same breath. Early Buddhist teaching has a compact way to describe this restless weather.</p>
+        <p>In the Lokadhamma Sutta, the Buddha, as recorded in the Aṅguttara Nikāya, speaks of eight worldly conditions that keep the world turning: gain and loss, fame and disrepute, praise and blame, pleasure and pain. The text says that these arise for everyone, the untrained person and the noble disciple alike. The difference lies in how each meets them. The untrained person is elated by gain and crushed by loss, and so is moved around like a leaf. The trained disciple reflects that each condition is impermanent and unsatisfying by nature, and does not cling to or push against it.</p>
+        <p>For leaders, this is practical guidance. A vote of confidence is a gain, and a vote of no confidence is a loss, but neither is the ground you stand on. A founder who rides a market rally will feel fame; the same founder in a nine-week slide will feel disrepute. The sutta does not ask you to stop caring about results or to withdraw from responsibility. It asks you to notice how quickly the mind tightens around the pleasant and recoils from the unpleasant, and to see that this tightening, not the event, is where suffering is made.</p>
+        <p>For investors, this means holding positions with awareness of the urge to chase and the urge to flee. For digital nomads, whose homes, visas and income streams shift frequently, it means finding steadiness that does not depend on any single place or payment. For anyone reading headlines about ceasefires and coalitions, it means holding hope lightly. Compassion remains possible even toward those who win and lose power, since all of them are subject to the same eight conditions.</p>
+        <p>Practise this today in small ways. When good news arrives, pause and note: this is gain, and it will change. When criticism arrives, note: this is blame, and it too will change. Let the pause become a habit, so that decisions are made from clarity rather than from the swing of the eight winds.</p>
+        <div class="sutta-ref">Reference: Lokadhamma Sutta, "Worldly Conditions" (Aṅguttara Nikāya 8.6), translation by Bhikkhu Sujato — <a href="https://suttacentral.net/an8.6/en/sujato" target="_blank" rel="noopener noreferrer">suttacentral.net/an8.6</a></div>
+      </div>
+    </div>
+
+    
+    <!-- SECTION: TODAY'S ESSENTIAL READING (added by essential_reading.py) -->
+    
+<style>
+  .essential-reading .reading-category { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; opacity: .75; margin: 0 0 .35rem; }
+  .essential-reading .story-title a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; }
+  .essential-reading .story-title a:hover { opacity: .8; }
+  .essential-reading .reading-meta { font-size: .85rem; opacity: .75; margin: .35rem 0 .6rem; }
+  .essential-reading .reading-omitted { font-style: italic; opacity: .8; }
+</style>
+    <div class="card essential-reading">
+      <div class="section-header">Today's Essential Reading</div>
+      <div class="story"><div class="reading-category">1. Health and Wellness</div><div class="story-title"><a href="https://www.sciencedaily.com/releases/2026/12/261201200718.htm" target="_blank" rel="noopener noreferrer">Keto diets may trigger weight loss for all the wrong reasons</a></div><div class="reading-meta">Source: ScienceDaily · Published: 7 Dec 2026 · Reading time: 6 minutes</div><div class="story-summary"><strong>Summary:</strong> Ketogenic diets often produce conflicting results, and new mouse research suggests why: protein content and genetics matter. In a Cell Metabolism study from Rockefeller University, mice on a ketogenic diet with just 5 percent protein ate roughly 40 percent less and lost weight, while those on a near-identical 10 percent protein diet ate more and gained weight, even though both produced ketones. The effect appeared only in a genetically susceptible substrain carrying mutations in NNT and NLRP12, where liver stress and inflammation raised GDF15 and LCN2, appetite-suppressing signals. Weight loss may therefore reflect a stressed liver rather than better metabolic health. This is animal work, so human relevance remains untested.</div></div>
+      <div class="story"><div class="reading-category">2. Religion and Spirituality</div><div class="story-title"><a href="https://www.lionsroar.com/the-story-i-almost-took-home/" target="_blank" rel="noopener noreferrer">The Story I Almost Took Home</a></div><div class="reading-meta">Source: Lion&#x27;s Roar · Published: 2 Dec 2026 · Reading time: 5 minutes</div><div class="story-summary"><strong>Summary:</strong> A retreat manager&#x27;s rebuke on the last silent morning left a meditation teacher angry, unheard and rehearsing the story of being wronged. Rather than forcing compassion, she turned to the body, locating tightness in her stomach and then an ache at the heart, and stayed with the sadness without replaying the narrative. As she did, the experience felt less solid and more spacious, and empathy arose naturally as she recalled how demanding it is to manage a retreat alone. The grievance loosened, and by lunch she was chatting easily with the manager. The essay closes with a short practice for dissolving lingering interpersonal stories. It is a personal account, not research, but a practical one.</div></div>
+      <div class="story"><div class="reading-category">3. Psychology, Psychiatry, and Mental Health</div><div class="story-title"><a href="https://www.additudemag.com/chronic-pain-neurodivergence-link/" target="_blank" rel="noopener noreferrer">The Chronic Pain Link to Neurodivergence Can No Longer Be Ignored</a></div><div class="reading-meta">Source: ADDitude · Published: 3 Dec 2026 · Reading time: 3 minutes</div><div class="story-summary"><strong>Summary:</strong> Migraines, digestive trouble, poor sleep and widespread aches are often treated as separate problems, but physician Michael Lenz argues that neurodivergence links many of them. Summarising his webinar, the piece notes that conditions such as fibromyalgia and migraine appear more often in people with ADHD and autism, possibly because of differences in how the nervous system processes sensory input and pain. Siloed healthcare means few clinicians ask about neurodivergence, and patients report feeling dismissed. Two studies are cited: patients with previously unrecognised ADHD reported lower pain after ADHD treatment, and women taking stimulants reported less chronic pain. These are associations rather than proof of causation, but they argue for holistic assessment of adults.</div></div>
+      <div class="story"><div class="reading-category">4. Social Media and Sociocultural Trends</div><div class="story-title"><a href="https://neurosciencenews.com/gen-z-alcohol-aging-psychology-32468/" target="_blank" rel="noopener noreferrer">Gen Z Drinks Far Less Than Older Generations</a></div><div class="reading-meta">Source: Neuroscience News · Published: 9 Dec 2026 · Reading time: 5 minutes</div><div class="story-summary"><strong>Summary:</strong> Is Gen Z&#x27;s sobriety a lasting shift or a delayed start? An analysis of 168,716 respondents to Australia&#x27;s National Drug Strategy Household Survey, published in Addiction, finds Australians born since the mid-1990s drink far less than expected for their age, from about 60 to over 100 fewer standard drinks a year, and engage in much less risky drinking, particularly those born from 1998. But the picture has nuances: their consumption rises faster with age, and early data on those born in 2007 hint at a slight rebound. Meanwhile, heavier-drinking people born in the 1970s and 1980s are reaching ages when chronic harm peaks. Household surveys capture only about half of alcohol sales, so absolute figures are understated.</div></div>
+      <div class="story"><div class="reading-category">5. Alternative Medicine and Herbology</div><div class="story-title"><a href="https://www.sci.news/medicine/acupoint-thread-embedding-weight-loss-15203.html" target="_blank" rel="noopener noreferrer">Acupuncture Thread Technique Yields Modest Weight Loss in Chinese Study | Sci.News</a></div><div class="reading-meta">Source: Sci.News: Breaking Science News · Published: 17 Nov 2026 · Reading time: 2 minutes</div><div class="story-summary"><strong>Summary:</strong> A randomized, sham-controlled trial tests acupoint thread embedding, a traditional Chinese medicine technique that leaves absorbable surgical thread beneath the skin at acupuncture points. Among 132 women aged 18 to 45 with a BMI of 24 or higher, six sessions over 12 weeks produced about 1.8 kg more weight loss than a blinded sham procedure, widening to about 3 kg by 24 weeks. More treated women lost at least 5 percent of body weight at 12 weeks (25.8 versus 9.1 percent), though blood sugar, cholesterol and patient-reported outcomes did not differ. Side effects were mild. The effect is modest and comes from one trial in Chinese women, so replication is needed.</div></div>
+      <div class="story"><div class="reading-category">6. Sex and Relationships</div><div class="story-title"><a href="https://psyche.co/ideas/the-neuroscience-of-how-gaslighting-makes-you-doubt-your-own-mind" target="_blank" rel="noopener noreferrer">The neuroscience of how gaslighting makes you doubt your own mind</a></div><div class="reading-meta">Source: Psyche · Published: 7 Dec 2026 · Reading time: 11 minutes</div><div class="story-summary"><strong>Summary:</strong> Gaslighting has become a buzzword, yet psychologists have lacked testable theories of how it makes targets doubt their own perception. This essay from a McGill PhD candidate traces the term from a 1969 Lancet case study, where relatives falsely sought to have people institutionalised, to its broader modern sense of manipulation that undermines someone&#x27;s faith in their own ability to discern what is real. It frames gaslighting as a specifically epistemic form of psychological abuse and describes emerging theory of how it happens, which the author approaches through prediction-error minimisation. The opening scenario of a partner insisting on plans never made, then blaming your forgetfulness, makes the pattern immediately recognisable.</div></div>
+      <div class="story"><div class="reading-category">7. Parenting and Special Needs</div><div class="story-title"><a href="https://hechingerreport.org/helping-parents-read-to-children/" target="_blank" rel="noopener noreferrer">The district where every kindergartner gets free books</a></div><div class="reading-meta">Source: The Hechinger Report · Published: 11 Dec 2026 · Reading time: 4 minutes</div><div class="story-summary"><strong>Summary:</strong> Fewer American parents are reading to young children, and cost is only part of the reason. A Scholastic survey found preschoolers read to at least three times a week fell from 85 percent to under 75 percent between 2019 and 2024, while one in four families owns ten or fewer children&#x27;s books. Durham Public Schools in North Carolina has partnered with the nonprofit Book Harvest to give every kindergartner ten self-chosen books, each carrying a QR code with reading tips. The superintendent expects literacy gains but stresses fostering a love of reading. Notably, parents need not be strong readers: discussing pictures helps. The piece is descriptive, with no outcome data yet.</div></div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">Personal Reflection</div>
+      <div class="reflection-body">
+        <p>A leader wins by a handful of votes, and another loses office by the same margin. An asset falls for nine weeks and rises for one day. Notice how quickly your own mood follows such scores. You may measure yourself by results that are never fully in your hands, such as a deal, a ranking or a number on a screen. Underneath the news, there is a quieter question about what you stand on when the numbers change.</p>
+        <div class="reflection-prompt">If every outside measure of your worth moved against you this week, what would still be true about who you are?</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -2506,5 +2506,78 @@
   "source": "ScienceDaily",
   "published": "2026-12-10T12:43:24+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-12-13",
+  "category": 1,
+  "url": "https://www.sciencedaily.com/releases/2026/12/261201200718.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/12/261201200718.htm",
+  "title": "Keto diets may trigger weight loss for all the wrong reasons",
+  "source": "ScienceDaily",
+  "published": "2026-12-07T04:49:30+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-13",
+  "category": 2,
+  "url": "https://www.lionsroar.com/the-story-i-almost-took-home/",
+  "norm_url": "https://lionsroar.com/the-story-i-almost-took-home",
+  "title": "The Story I Almost Took Home",
+  "source": "Lion's Roar",
+  "published": "2026-12-02T18:47:40+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-13",
+  "category": 3,
+  "url": "https://www.additudemag.com/chronic-pain-neurodivergence-link/",
+  "norm_url": "https://additudemag.com/chronic-pain-neurodivergence-link",
+  "title": "The Chronic Pain Link to Neurodivergence Can No Longer Be Ignored",
+  "source": "ADDitude",
+  "published": "2026-12-03T22:09:19+00:00",
+  "focus": [
+   "Autism",
+   "ADHD"
+  ]
+ },
+ {
+  "date": "2026-12-13",
+  "category": 4,
+  "url": "https://neurosciencenews.com/gen-z-alcohol-aging-psychology-32468/",
+  "norm_url": "https://neurosciencenews.com/gen-z-alcohol-aging-psychology-32468",
+  "title": "Gen Z Drinks Far Less Than Older Generations",
+  "source": "Neuroscience News",
+  "published": "2026-12-09T19:47:22+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-13",
+  "category": 5,
+  "url": "https://www.sci.news/medicine/acupoint-thread-embedding-weight-loss-15203.html",
+  "norm_url": "https://sci.news/medicine/acupoint-thread-embedding-weight-loss-15203.html",
+  "title": "Acupuncture Thread Technique Yields Modest Weight Loss in Chinese Study | Sci.News",
+  "source": "Sci.News: Breaking Science News",
+  "published": "2026-11-17T21:36:36+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-13",
+  "category": 6,
+  "url": "https://psyche.co/ideas/the-neuroscience-of-how-gaslighting-makes-you-doubt-your-own-mind",
+  "norm_url": "https://psyche.co/ideas/the-neuroscience-of-how-gaslighting-makes-you-doubt-your-own-mind",
+  "title": "The neuroscience of how gaslighting makes you doubt your own mind",
+  "source": "Psyche",
+  "published": "2026-12-07T11:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-13",
+  "category": 7,
+  "url": "https://hechingerreport.org/helping-parents-read-to-children/",
+  "norm_url": "https://hechingerreport.org/helping-parents-read-to-children",
+  "title": "The district where every kindergartner gets free books",
+  "source": "The Hechinger Report",
+  "published": "2026-12-11T15:22:16+00:00",
+  "focus": []
  }
 ]
