@@ -2510,34 +2510,33 @@
  {
   "date": "2026-12-13",
   "category": 1,
-  "url": "https://www.sciencedaily.com/releases/2026/12/261201200718.htm",
-  "norm_url": "https://sciencedaily.com/releases/2026/12/261201200718.htm",
-  "title": "Keto diets may trigger weight loss for all the wrong reasons",
+  "url": "https://www.sciencedaily.com/releases/2026/12/261209060235.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/12/261209060235.htm",
+  "title": "Intermittent fasting completely reverses diabetes in mice, even on a high-fat diet",
   "source": "ScienceDaily",
-  "published": "2026-12-07T04:49:30+00:00",
+  "published": "2026-12-11T12:32:24+00:00",
   "focus": []
  },
  {
   "date": "2026-12-13",
   "category": 2,
-  "url": "https://www.lionsroar.com/the-story-i-almost-took-home/",
-  "norm_url": "https://lionsroar.com/the-story-i-almost-took-home",
-  "title": "The Story I Almost Took Home",
-  "source": "Lion's Roar",
-  "published": "2026-12-02T18:47:40+00:00",
+  "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/09/17/039left-field039-life-briton-becomes-thailand039s-top-foreign-monk",
+  "norm_url": "https://thestar.com.my/aseanplus/aseanplus-news/2026/09/17/039left-field039-life-briton-becomes-thailand039s-top-foreign-monk",
+  "title": "'Left-field' life: Briton becomes Thailand's top foreign monk",
+  "source": "The Star",
+  "published": "2026-09-17T06:39:00+00:00",
   "focus": []
  },
  {
   "date": "2026-12-13",
   "category": 3,
-  "url": "https://www.additudemag.com/chronic-pain-neurodivergence-link/",
-  "norm_url": "https://additudemag.com/chronic-pain-neurodivergence-link",
-  "title": "The Chronic Pain Link to Neurodivergence Can No Longer Be Ignored",
-  "source": "ADDitude",
-  "published": "2026-12-03T22:09:19+00:00",
+  "url": "https://neurosciencenews.com/adaption-autism-neuroscience-32342/",
+  "norm_url": "https://neurosciencenews.com/adaption-autism-neuroscience-32342",
+  "title": "Why Adapting to Change Is Harder in Autism",
+  "source": "Neuroscience News",
+  "published": "2026-10-26T18:26:01+00:00",
   "focus": [
-   "Autism",
-   "ADHD"
+   "Autism"
   ]
  },
  {
@@ -2553,11 +2552,11 @@
  {
   "date": "2026-12-13",
   "category": 5,
-  "url": "https://www.sci.news/medicine/acupoint-thread-embedding-weight-loss-15203.html",
-  "norm_url": "https://sci.news/medicine/acupoint-thread-embedding-weight-loss-15203.html",
-  "title": "Acupuncture Thread Technique Yields Modest Weight Loss in Chinese Study | Sci.News",
-  "source": "Sci.News: Breaking Science News",
-  "published": "2026-11-17T21:36:36+00:00",
+  "url": "https://www.frontiersin.org/journals/oncology-reviews/articles/10.3389/or.2026.1947905/full",
+  "norm_url": "https://frontiersin.org/journals/oncology-reviews/articles/10.3389/or.2026.1947905/full",
+  "title": "Frontiers | Chinese herbal medicine combined with conventional therapy for gastric precancerous lesions: a systematic review and meta-analysis",
+  "source": "Frontiers",
+  "published": "2026-10-19T00:00:00+00:00",
   "focus": []
  },
  {
@@ -2573,11 +2572,11 @@
  {
   "date": "2026-12-13",
   "category": 7,
-  "url": "https://hechingerreport.org/helping-parents-read-to-children/",
-  "norm_url": "https://hechingerreport.org/helping-parents-read-to-children",
-  "title": "The district where every kindergartner gets free books",
-  "source": "The Hechinger Report",
-  "published": "2026-12-11T15:22:16+00:00",
+  "url": "https://theconversation.com/do-babies-know-how-to-sleep-or-do-we-need-to-teach-them-292463",
+  "norm_url": "https://theconversation.com/do-babies-know-how-to-sleep-or-do-we-need-to-teach-them-292463",
+  "title": "Do babies know how to sleep? Or do we need to teach them?",
+  "source": "The Conversation",
+  "published": "2026-12-10T00:00:00+00:00",
   "focus": []
  }
 ]
