@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Daily Impact — 14 December 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Georgia, serif;
+      background: #0a0e16 url('mainbg.png') no-repeat center center fixed;
+      background-size: cover;
+      color: #edeff2;
+      min-height: 100vh;
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 10, 5, 0.62);
+      z-index: 0;
+    }
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+    .masthead {
+      text-align: center;
+      padding: 48px 24px 36px;
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+      margin-bottom: 40px;
+    }
+    .masthead h1 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #c9a84c;
+      text-transform: uppercase;
+    }
+    .masthead .dateline {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      color: #7ecfd4;
+      text-transform: uppercase;
+    }
+    .masthead .tagline {
+      margin-top: 14px;
+      font-size: 0.95rem;
+      color: #8a9bb0;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+    .card {
+      background: rgba(12, 16, 8, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 14px;
+      padding: 32px 36px;
+      margin-bottom: 28px;
+    }
+    .section-header {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #c9a84c;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+    .news-scroll {
+      display: block;
+      max-height: 600px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+    .news-scroll::-webkit-scrollbar { width: 4px; }
+    .news-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); border-radius: 2px; }
+    .news-scroll::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.35); border-radius: 2px; }
+    .story { display: block; margin-bottom: 32px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .story:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .story-title { font-size: 1.1rem; font-weight: 700; color: #edeff2; line-height: 1.4; margin-bottom: 10px; }
+    .story-summary { font-size: 0.95rem; color: #b0bcc8; line-height: 1.7; margin-bottom: 10px; }
+    .story-impact { font-size: 0.92rem; color: #b8c8d0; line-height: 1.6; margin-bottom: 8px; font-style: normal; }
+    .story-impact strong { color: #c9a84c; font-style: normal; font-weight: 700; }
+    .story-personal { font-size: 0.92rem; color: #b8c8d0; line-height: 1.6; margin-bottom: 12px; font-style: normal; }
+    .story-personal strong { color: #c9a84c; font-style: normal; font-weight: 700; }
+    .story-source a { font-size: 0.82rem; color: #c9a84c; text-decoration: none; letter-spacing: 0.05em; }
+    .story-source a:hover { color: #7ecfd4; text-decoration: underline; }
+    .subsection-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #7ecfd4;
+      margin: 28px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(126,207,212,0.2);
+    }
+    .editorial-note { font-style: italic; font-size: 0.88rem; color: #6b7a8d; margin-bottom: 20px; line-height: 1.6; }
+    .editorial-scroll {
+      display: block;
+      max-height: 420px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+    .editorial-scroll::-webkit-scrollbar { width: 4px; }
+    .editorial-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); border-radius: 2px; }
+    .editorial-scroll::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.35); border-radius: 2px; }
+    .chat-message {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 22px;
+      width: 100%;
+    }
+    .chat-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid rgba(201,168,76,0.35);
+      flex-shrink: 0;
+      object-fit: cover;
+      background: rgba(201,168,76,0.1);
+    }
+    .chat-bubble { flex: 1; min-width: 0; }
+    .chat-name {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #c9a84c;
+      margin-bottom: 5px;
+    }
+    .chat-text {
+      font-size: 0.96rem;
+      color: #cdd5de;
+      line-height: 1.75;
+      background: rgba(255,255,255,0.04);
+      padding: 12px 16px;
+      border-radius: 0 12px 12px 12px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .dhamma-body { font-size: 0.97rem; color: #cdd5de; line-height: 1.85; }
+    .dhamma-body p { margin-bottom: 20px; }
+    .sutta-ref { margin-top: 28px; padding: 16px 20px; background: rgba(126,207,212,0.06); border-left: 3px solid #7ecfd4; border-radius: 0 8px 8px 0; font-size: 0.88rem; color: #8a9bb0; }
+    .sutta-ref a { color: #7ecfd4; text-decoration: none; }
+    .sutta-ref a:hover { text-decoration: underline; }
+    .reflection-body { font-size: 0.97rem; color: #cdd5de; line-height: 1.85; }
+    .reflection-body p { margin-bottom: 16px; }
+    .reflection-prompt {
+      margin-top: 20px;
+      font-style: italic;
+      font-size: 0.93rem;
+      color: #7ecfd4;
+      border-left: 3px solid rgba(201,168,76,0.4);
+      padding-left: 16px;
+      line-height: 1.7;
+    }
+    @media (max-width: 600px) {
+      .card { padding: 24px 20px; }
+      .page { padding: 24px 16px 60px; }
+      .chat-avatar { width: 38px; height: 38px; }
+    }
+  </style>
+<style>.story-date { font-size: 0.78rem; color: #7ecfd4; letter-spacing: 0.05em; margin-bottom: 8px; }</style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="page">
+    <div class="masthead">
+      <h1>The Daily Impact</h1>
+      <div class="dateline">Monday, 14 December 2026 · Bangkok</div>
+      <div class="tagline">Intelligence for decision-makers, innovators and mobile professionals navigating rapid global change.</div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">News</div>
+      <div class="news-scroll">
+
+        <div class="story">
+          <div class="story-title">Bitcoin ends the week near $48,000, with the record losing streak in the balance</div>
+          <div class="story-date" data-published="2026-12-14T05:04+07:00" data-kind="market">Published 14 Dec 2026, 05:04 Bangkok</div>
+          <div class="story-summary">Bitcoin rose 0.70% to about $47,933 on Sunday, while Ethereum gained 1.37% and Solana 1.50%. It needed a weekly close above roughly $46,500 to avoid a record tenth straight weekly decline. Spot Bitcoin ETFs saw about $197 million in net outflows on Friday but about $571 million in net inflows for the week.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Crypto is trading on the Fed's December rate hike and the prospect of more tightening in 2027. Short liquidations and shifting funding rates helped drive the bounce.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> A bounce driven by liquidations is not the same as a trend change, so size positions for volatility. If you hold stablecoin or crypto balances while travelling, keep your fiat runway separate from your speculative exposure.</div>
+          <div class="story-source"><a href="https://www.fool.com/coverage/stock-market-today/2026/12/13/crypto-market-today-dec-13-bitcoin-hovers-near-usd48-000-as-historic-10-week-losing-streak-looms/" target="_blank" rel="noopener noreferrer">The Motley Fool</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Oil sits at four-month lows as Brent settles at $84.77 ahead of the Sunday reopen</div>
+          <div class="story-date" data-published="2026-12-13T13:51+07:00" data-kind="market">Published 13 Dec 2026, 13:51 Bangkok</div>
+          <div class="story-summary">Brent settled at $84.77 a barrel on Friday, down 6.0% and its lowest settlement since 7 August. WTI settled at $77.20. Futures resumed Sunday evening US time, so Monday's Asian session shows whether the selloff extends.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Cheaper crude eases inflation pressure and fuel costs. It also removes some of the risk premium priced into the Gulf conflict.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Airfares, freight and energy-linked costs may soften in coming weeks. Energy exposure still carries headline risk, given Houthi attacks on Saudi infrastructure this weekend.</div>
+          <div class="story-source"><a href="https://financefeeds.com/oil-price-today-brent-84-77-sunday-futures-reopen-lowest-settle-since-august-bull-90-bear-79/" target="_blank" rel="noopener noreferrer">FinanceFeeds</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Wall Street's AI-trade confidence faces two tests: Oracle today, Micron Thursday</div>
+          <div class="story-date" data-published="2026-12-13T22:40+07:00" data-kind="market">Published 13 Dec 2026, 22:40 Bangkok</div>
+          <div class="story-summary">CNBC's week-ahead note says confidence in the AI trade has already been shaken. Oracle reports after the bell on Monday, and Micron follows on Thursday, with analysts expecting $38.24 per share on revenue of $61.99 billion. Producer prices land Tuesday and retail sales Wednesday, following a CPI reading the piece calls in line but still hot.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Data-centre funding and AI compute demand are the market's central question after a hawkish Fed and a tech selloff.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Expect large moves around these prints in AI-heavy portfolios. If your income or equity is tied to AI infrastructure, consider how much of your risk is already concentrated there.</div>
+          <div class="story-source"><a href="https://cnbc.com/investingclub/2026/12/13/4-big-things-were-watching-in-the-stock-market-this-week.html" target="_blank" rel="noopener noreferrer">CNBC</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Israel's new government seeks a diplomatic reset while Gaza strikes continue</div>
+          <div class="story-date" data-published="2026-12-13T22:44+07:00" data-kind="general">Published 13 Dec 2026, 22:44 Bangkok</div>
+          <div class="story-summary">Gadi Eisenkot took power as prime minister after a coalition ousted Benjamin Netanyahu. Foreign Minister Yair Lapid signalled a less confrontational tone, including returning an ambassador to Spain and reopening the embassy in Ireland. He also said a Palestinian state will not be established in the coming years. Gaza strikes continued, and Eisenkot told the Supreme Court he plans an inquiry into the failures before 7 October 2023.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> A softer diplomatic tone without a change on statehood tests whether Europe will pause proposed trade and sanctions measures against Israel.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Watch the EU's sanctions decision and any US–Israel meeting. A de-escalation path supports lower energy risk premia, but policy remains fluid. Keep contingency plans for regional travel.</div>
+          <div class="story-source"><a href="https://www.nbcnews.com/world/israel/israel-seeks-diplomatic-reset-west-eisenkot-continues-gaza-strikes-rcna614297" target="_blank" rel="noopener noreferrer">NBC News</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Blasts at a Serbian explosives plant kill 11 and injure more than 1,700</div>
+          <div class="story-date" data-published="2026-12-13T03:26+07:00" data-kind="general">Published 13 Dec 2026, 03:26 Bangkok</div>
+          <div class="story-summary">A series of explosions at the state-owned Prva Iskra-Namenska plant in Baric, about 20 km southwest of Belgrade, began around 3am Saturday local time. The dead include a firefighter. Serbia declared three days of mourning, and the outgoing defence minister said sabotage has not been ruled out. Officials said the drinking water is unsafe, and experts flagged longer-term contamination risks.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Defence-industrial sites are strategic assets in a Europe-wide arms build-up. Any sabotage finding would carry security and political consequences.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Treat sabotage claims as unconfirmed until investigators report. If you have supply chains or staff in the Balkans, check on local water and air advisories.</div>
+          <div class="story-source"><a href="https://www.abc.net.au/news/2026-12-13/serbia-mourns-explosives-factory-blasts-11-dead/107493680" target="_blank" rel="noopener noreferrer">ABC News (Australia)</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Houthis claim strikes on a Saudi oil pipeline pumping station, Jeddah port and Riyadh</div>
+          <div class="story-date" data-published="2026-12-13T18:14+07:00" data-kind="general">Published 13 Dec 2026, 18:14 Bangkok</div>
+          <div class="story-summary">The Houthis claimed five attacks in Saudi Arabia, including a pumping station on the East-West oil pipeline and Jeddah port, saying they retaliated for Saudi airstrikes. Saudi Arabia did not immediately comment, and the claims could not be verified. The attacks followed a Saudi strike on a Saada detention facility that Houthi media said killed at least 55 people.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> The East-West pipeline lets Saudi Arabia export via the Red Sea without using the Strait of Hormuz. Attacks on it threaten a key alternative export route.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Oil's decline this week could reverse quickly if damage is confirmed. Keep energy hedges and shipping costs in view, and avoid assuming prices will keep falling.</div>
+          <div class="story-source"><a href="https://thedefensepost.com/2026/12/13/houthis-claim-five-attacks-on-saudi-pipeline-jeddah-port-riyadh/" target="_blank" rel="noopener noreferrer">The Defense Post</a></div>
+        </div>
+
+        <div class="subsection-label">Southeast Asia</div>
+
+        <div class="story">
+          <div class="story-title">US-led group targets Southeast Asia scam hubs</div>
+          <div class="story-date" data-published="2026-12-13T23:00+07:00" data-kind="general">Published 13 Dec 2026, 23:00 Bangkok</div>
+          <div class="story-summary">The US State Department hosted the fourth meeting of a 12-nation contact group on criminal online scams in Southeast Asia, including Indonesia, Malaysia, the Philippines, Singapore, Thailand and Vietnam. Tools discussed include sanctions, visa restrictions, reward offers and asset freezes. The State Department estimates the region's scam groups stole about $18.2 billion from Americans in 2025.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> It signals more financial and visa pressure on networks that rely on trafficked labour and on governments seen as harbouring them.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Expect tighter bank and crypto compliance checks on regional transfers. Treat unsolicited investment or job offers in the region with extra caution.</div>
+          <div class="story-source"><a href="https://philstar.com/headlines/2026/12/14/2576671/us-led-group-targets-southeast-asia-scam-hubs" target="_blank" rel="noopener noreferrer">The Philippine Star</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Philippine regulator pushes to remove barriers to ASEAN cross-border power trade</div>
+          <div class="story-date" data-published="2026-12-13T21:41+07:00" data-kind="general">Published 13 Dec 2026, 21:41 Bangkok</div>
+          <div class="story-summary">At a Greater Mekong Subregion energy meeting in Laos, the Philippines' Energy Regulatory Commission raised questions about who shares cross-border transmission costs and who is responsible for outages. The Philippines chairs the ASEAN energy regulators' network for 2026–2027. ASEAN needs about $400 billion in annual energy investment and targets 45% renewables in installed capacity by 2030.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Common trading rules are a precondition for the financing that makes regional grids and renewable projects bankable.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Investors in regional renewables and grid infrastructure should track regulatory harmonisation. It may matter more to returns than headline capacity targets.</div>
+          <div class="story-source"><a href="https://tribune.net.ph/2026/12/13/erc-targets-asean-power-trades-regulatory-barriers" target="_blank" rel="noopener noreferrer">Daily Tribune</a></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">Editorial</div>
+      <div class="editorial-note">This is an imaginative editorial device. These figures are fictional constructions. These are not real quotations or historical claims.</div>
+      <div class="editorial-scroll">
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="aristotle.jpeg" alt="Aristotle">
+          <div class="chat-bubble">
+            <div class="chat-name">Aristotle</div>
+            <div class="chat-text">Begin with the mean. Oil falls six percent in a day, Bitcoin lurches toward nine losing weeks, tech sells off: markets are swinging between excess and deficiency of fear. The prudent investor seeks the middle, not by splitting the difference but by judging what the situation truly requires.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="tesla.jpeg" alt="Nikola Tesla">
+          <div class="chat-bubble">
+            <div class="chat-name">Nikola Tesla</div>
+            <div class="chat-text">The ASEAN grid story is the one that moves me. Power that cannot cross a border is power wasted. Yet the Houthis strike a Saudi pumping station and remind us how fragile centralised energy is. Build the network resilient, redundant, and shared.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="confucius.jpeg" alt="Confucius">
+          <div class="chat-bubble">
+            <div class="chat-name">Confucius</div>
+            <div class="chat-text">When names are not rectified, governance falters. A new Israeli minister speaks of a reset, yet the old position on statehood remains. Trust is rebuilt when words and conduct agree. Neighbours watch the conduct, not the speech.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="stevejobs.jpeg" alt="Steve Jobs">
+          <div class="chat-bubble">
+            <div class="chat-name">Steve Jobs</div>
+            <div class="chat-text">Oracle and Micron are today's reality check. The AI trade needs products people love, not just spending. If the data-centre math doesn't work, no amount of capex rescues it. Focus. Say no to a thousand things.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="seneca.jpeg" alt="Seneca the Younger">
+          <div class="chat-bubble">
+            <div class="chat-name">Seneca the Younger</div>
+            <div class="chat-text">Eleven dead in Serbia, and more than seventeen hundred hurt, before the sun rose. We suffer more in imagination than in reality, yes, but here reality was cruel enough. Prepare your mind for sudden loss, and keep your affairs in order while you are calm.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="sartre.jpeg" alt="Jean-Paul Sartre">
+          <div class="chat-bubble">
+            <div class="chat-name">Jean-Paul Sartre</div>
+            <div class="chat-text">Scam compounds run on trafficked people, yet someone chooses to build them. No one is merely a cog. The states that look away have chosen too. Responsibility cannot be outsourced to circumstance or to a contact group.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="leonardo.jpeg" alt="Leonardo da Vinci">
+          <div class="chat-bubble">
+            <div class="chat-name">Leonardo da Vinci</div>
+            <div class="chat-text">I would study the Serbian blast like a drawing in section: a drying unit, then a chain of secondary explosions. Understand the mechanism before naming the culprit. Observation first, accusation after. Water, fire and force all obey laws.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="brucelee.jpeg" alt="Bruce Lee">
+          <div class="chat-bubble">
+            <div class="chat-name">Bruce Lee</div>
+            <div class="chat-text">Be water. Oil just proved it, flowing down fast when the container changes. Markets that hold a rigid stance break. Stay formless, adapt, and don't cling to last week's price.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="carljung.jpeg" alt="Carl Jung">
+          <div class="chat-bubble">
+            <div class="chat-name">Carl Jung</div>
+            <div class="chat-text">A ten-week losing streak that the press cannot stop naming is a collective shadow. Traders project dread onto a chart. What we refuse to acknowledge in ourselves, we meet in the market as fate.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="einstein.jpeg" alt="Albert Einstein">
+          <div class="chat-bubble">
+            <div class="chat-name">Albert Einstein</div>
+            <div class="chat-text">Everything should be made as simple as possible, but not simpler. The week's lesson is correlation: a hawkish Fed, a paused data centre and a falling oil price all push on the same lever. Do not read three stories as three causes.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="carljung.jpeg" alt="Carl Jung">
+          <div class="chat-bubble">
+            <div class="chat-name">Carl Jung</div>
+            <div class="chat-text">Albert, I'd add that the single lever is often psychological. The same facts read as risk or as opportunity depending on the mood of the room.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="seneca.jpeg" alt="Seneca the Younger">
+          <div class="chat-bubble">
+            <div class="chat-name">Seneca the Younger</div>
+            <div class="chat-text">Carl, then the cure is the same as for any fear: rehearse the loss. If Bitcoin fell another twenty percent, could you still sleep? If yes, you may hold it.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="stevejobs.jpeg" alt="Steve Jobs">
+          <div class="chat-bubble">
+            <div class="chat-name">Steve Jobs</div>
+            <div class="chat-text">Seneca, rehearsing loss is fine, but I'd rather rehearse winning. Who actually needs the compute Oracle is building? Start from the customer and work back to the chip.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="sartre.jpeg" alt="Jean-Paul Sartre">
+          <div class="chat-bubble">
+            <div class="chat-name">Jean-Paul Sartre</div>
+            <div class="chat-text">Steve, "the customer" is an abstraction that excuses the builder. Reframe it: every spending decision is also a decision about what kind of world one is financing.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="leonardo.jpeg" alt="Leonardo da Vinci">
+          <div class="chat-bubble">
+            <div class="chat-name">Leonardo da Vinci</div>
+            <div class="chat-text">Jean-Paul, both views hold if one sketches the system whole: the customer, the financier and the grid are parts of one machine. Draw all the parts before judging any one.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="confucius.jpeg" alt="Confucius">
+          <div class="chat-bubble">
+            <div class="chat-name">Confucius</div>
+            <div class="chat-text">Leonardo speaks of parts. I add relationships. A machine of ministers, regulators and firms functions only when each knows its duty to the others. ASEAN's power rules are a question of duty as much as engineering.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="brucelee.jpeg" alt="Bruce Lee">
+          <div class="chat-bubble">
+            <div class="chat-name">Bruce Lee</div>
+            <div class="chat-text">Confucius, duty is the form, but the fight is live. Regulators who only follow forms get hit while they check the manual. Train the rules, then drop the stiffness.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="tesla.jpeg" alt="Nikola Tesla">
+          <div class="chat-bubble">
+            <div class="chat-name">Nikola Tesla</div>
+            <div class="chat-text">Bruce, I'd reframe it: a grid is both rules and physics. A regulator who ignores the physics of transmission losses writes beautiful rules for a system that cannot carry the current.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="aristotle.jpeg" alt="Aristotle">
+          <div class="chat-bubble">
+            <div class="chat-name">Aristotle</div>
+            <div class="chat-text">Nikola, you and Bruce each hold half the virtue. Rules without adaptability are rigid, and adaptability without rules is chaos. The good regulator's craft, like the investor's, is practical wisdom in the particular case.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="einstein.jpeg" alt="Albert Einstein">
+          <div class="chat-bubble">
+            <div class="chat-name">Albert Einstein</div>
+            <div class="chat-text">Aristotle, a neat synthesis, but test it. If an idea cannot be checked against what actually happens in the grid or the market, it is poetry. Poetry has value, only not in the margin call.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="tesla.jpeg" alt="Nikola Tesla">
+          <div class="chat-bubble">
+            <div class="chat-name">Nikola Tesla</div>
+            <div class="chat-text">Albert, I agree entirely. I built nothing I had not first run in my mind to its end, and then I measured. Markets reward the same discipline, only the experiments are costlier.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="aristotle.jpeg" alt="Aristotle">
+          <div class="chat-bubble">
+            <div class="chat-name">Aristotle</div>
+            <div class="chat-text">Both Nikola and Albert prize demonstration. Let me reframe: demonstration shows what is, and deliberation decides what to do. A trader needs both, and the second is harder to teach.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="seneca.jpeg" alt="Seneca the Younger">
+          <div class="chat-bubble">
+            <div class="chat-name">Seneca the Younger</div>
+            <div class="chat-text">And harder still to practise on a Monday morning with futures moving. Decide your rule while calm, Aristotle, and let the rule do the work when you are not.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="stevejobs.jpeg" alt="Steve Jobs">
+          <div class="chat-bubble">
+            <div class="chat-name">Steve Jobs</div>
+            <div class="chat-text">Seneca, I'll take that, with one edit: make the rule short. If it doesn't fit on a card, you won't follow it when it hurts.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="confucius.jpeg" alt="Confucius">
+          <div class="chat-bubble">
+            <div class="chat-name">Confucius</div>
+            <div class="chat-text">Steve, a short rule is a good beginning. But a rule learned alone is easily forgotten. Review it with a trusted colleague, and let the rule live inside a relationship.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="carljung.jpeg" alt="Carl Jung">
+          <div class="chat-bubble">
+            <div class="chat-name">Carl Jung</div>
+            <div class="chat-text">Confucius, a colleague also mirrors us. Pay attention to what irritates you in their critique: it often points to the part of your own judgement you have not yet examined.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="sartre.jpeg" alt="Jean-Paul Sartre">
+          <div class="chat-bubble">
+            <div class="chat-name">Jean-Paul Sartre</div>
+            <div class="chat-text">Carl, I'd put it differently: the mirror does not decide for you. Whatever the colleague says, the choice remains yours, and so does the blame. There is no comfortable alibi.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="leonardo.jpeg" alt="Leonardo da Vinci">
+          <div class="chat-bubble">
+            <div class="chat-name">Leonardo da Vinci</div>
+            <div class="chat-text">Jean-Paul, choice improves with curiosity. Before Thursday's Micron numbers, I would sketch three outcomes and ask what I would do in each. A prepared mind is freer than an anxious one.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="brucelee.jpeg" alt="Bruce Lee">
+          <div class="chat-bubble">
+            <div class="chat-name">Bruce Lee</div>
+            <div class="chat-text">Leonardo's three sketches are the form. Then drop the sketch and respond to what actually arrives. Preparation and spontaneity are one practice, not rivals.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="einstein.jpeg" alt="Albert Einstein">
+          <div class="chat-bubble">
+            <div class="chat-name">Albert Einstein</div>
+            <div class="chat-text">I will end with humility. We have a hike, a pipeline strike, a pause, a reset. No one at this table knows how they combine. Hold your views with open hands, and update when the evidence changes.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">Dhamma Corner</div>
+      <div class="dhamma-body">
+        <p>This week's news moves in sharp swings. Oil falls six percent in a day. A cryptocurrency strains to avoid a record losing streak. A government changes hands, and a plant explodes before dawn. The early teachings do not ask you to look away from this. They ask you to see it clearly, and to notice what your own mind adds to it.</p>
+        <p>In the Discourse on the Arrow, the Buddha distinguishes between two kinds of feeling. A person touched by a painful experience feels the first pain. An untrained person then adds a second: sorrow, resentment, panic, and a rush to blame. The trained listener feels only the first. For a leader, an investor or a traveller, this is practical. A falling price is the first arrow. The sleepless night, the rash trade made to escape discomfort, and the hardened opinion about an entire region are the second.</p>
+        <p>The teaching points to a quiet discipline: feel the contact, name it honestly, and refrain from feeding it. When you read that eleven people died in Serbia, grief is the fitting response. A rush to certainty about who is to blame is the second arrow, and it travels faster than the facts.</p>
+        <p>The same text also addresses ambition and security. The suttas say that pleasant feeling, painful feeling and neutral feeling all arise and pass away. Wealth, position and a favourable chart belong to that same stream. Nothing in the teaching says to renounce work or markets. It says not to stake your peace on conditions that cannot be held.</p>
+        <p>For those who move between countries, there is a further application. Uncertainty about visas, currencies and regional security is constant, and the mind tends to demand a final answer. Instead, ask what the present moment actually requires. Check the advisory. Keep a reserve. Speak kindly to the people near you. Then let the rest be unknown.</p>
+        <p>The first arrow cannot always be avoided, but the second is optional. Before you act on this morning's headlines, pause for three breaths and ask whether you are responding to the event or to your story about it. That small pause is often the difference between a decision and a reaction.</p>
+        <div class="sutta-ref">
+          Reference: Sallatha Sutta (The Arrow), Saṁyutta Nikāya 36.6. <a href="https://suttacentral.net/sn36.6/en/sujato" target="_blank" rel="noopener noreferrer">Read on SuttaCentral</a>
+        </div>
+      </div>
+    </div>
+
+    
+    <!-- SECTION: TODAY'S ESSENTIAL READING (added by essential_reading.py) -->
+    
+<style>
+  .essential-reading .reading-category { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; opacity: .75; margin: 0 0 .35rem; }
+  .essential-reading .story-title a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; }
+  .essential-reading .story-title a:hover { opacity: .8; }
+  .essential-reading .reading-meta { font-size: .85rem; opacity: .75; margin: .35rem 0 .6rem; }
+  .essential-reading .reading-omitted { font-style: italic; opacity: .8; }
+</style>
+    <div class="card essential-reading">
+      <div class="section-header">Today's Essential Reading</div>
+      <div class="story"><div class="reading-category">1. Health and Wellness</div><div class="story-title"><a href="https://www.sciencedaily.com/releases/2026/12/261213004700.htm" target="_blank" rel="noopener noreferrer">Popular weight-loss drugs may have a hidden health risk that users don’t even notice</a></div><div class="reading-meta">Source: ScienceDaily · Published: 13 Dec 2026 · Reading time: 5 minutes</div><div class="story-summary"><strong>Summary:</strong> Appetite-suppressing drugs such as Wegovy and Mounjaro may leave some users eating too little to meet nutritional needs, according to a small exploratory study. Fourteen patients from one general practice kept two-day food diaries. They averaged 1,231 calories daily, about 58 percent of estimated needs, and three consumed under 800. Protein was adequate, but over three-quarters fell short on fibre and vitamin D, half on iron, and none ate five portions of fruit and vegetables. Participants reported little structured follow-up, and some were shocked to learn how little they were eating. With only 14 people, a two-day snapshot and one practice, the findings are suggestive rather than conclusive, but they point to a gap in dietary guidance.</div></div>
+      <div class="story"><div class="reading-category">2. Religion and Spirituality</div><div class="story-title"><a href="https://www.lionsroar.com/you-are-not-alone/" target="_blank" rel="noopener noreferrer">You Are Not Alone</a></div><div class="reading-meta">Source: Lion&#x27;s Roar · Published: 2 Dec 2026 · Reading time: 11 minutes</div><div class="story-summary"><strong>Summary:</strong> Grief on a meditation retreat led Ghadir Shafie to the brink of leaving, until a volunteer sat beside her and whispered that she was not alone. The gesture solved nothing, yet it made the grief bearable to carry. From that moment the author builds an account of sisterhood as a covenant of witness: not sameness or mere friendship, but a chosen, reciprocal fidelity in which no one only holds or is only held. She roots it in Buddhist tradition, citing the sangha as one of the three jewels, the Buddha&#x27;s reply that good friendship is the whole of the path, and the Therigatha verses of early nuns. A personal essay, it offers a communal counterpoint to solitary practice.</div></div>
+      <div class="story"><div class="reading-category">3. Psychology, Psychiatry, and Mental Health</div><div class="story-title"><a href="https://www.additudemag.com/chronic-pain-neurodivergence-link/" target="_blank" rel="noopener noreferrer">The Chronic Pain Link to Neurodivergence Can No Longer Be Ignored</a></div><div class="reading-meta">Source: ADDitude · Published: 3 Dec 2026 · Reading time: 3 minutes</div><div class="story-summary"><strong>Summary:</strong> Migraines, digestive trouble, poor sleep and widespread aches are often treated as separate problems, but a physician argues they frequently share a link with ADHD and autism. Drawing on a webinar by Michael Lenz, the piece notes that conditions from fibromyalgia to migraine appear more often in neurodivergent people, possibly because of differences in how the nervous system processes sensory input and pain. Siloed care means few clinicians ask about neurodevelopmental history, leaving patients feeling dismissed. Two studies are cited: patients with unrecognised ADHD reported lower pain after ADHD treatment, and women with childhood diagnoses who took stimulants reported less chronic pain. As a brief recap of a talk, the evidence is only sketched.</div></div>
+      <div class="story"><div class="reading-category">4. Social Media and Sociocultural Trends</div><div class="story-title"><a href="https://www.pewresearch.org/journalism/2026/12/07/how-americans-use-search-engines-to-get-news/" target="_blank" rel="noopener noreferrer">How Americans Use Search Engines to Get News</a></div><div class="reading-meta">Source: Pew Research Center · Published: 7 Dec 2026 · Reading time: 5 minutes</div><div class="story-summary"><strong>Summary:</strong> Search engines remain one of the most common routes to news for Americans, yet few prefer them. A Pew survey of 5,166 adults in August finds 70 percent get news from search at least sometimes, up from 65 percent in 2020, while only 12 percent name search as their preferred platform, behind television, news sites and social media. Most use it to follow up on stories already heard: 61 percent to learn more and 56 percent to check whether something is true. Conventional links still outweigh AI summaries, with 82 percent of search news users seeing news through links at least sometimes. The report also asks whether people notice original sources.</div></div>
+      <div class="story"><div class="reading-category">5. Alternative Medicine and Herbology</div><div class="story-title"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13814307/" target="_blank" rel="noopener noreferrer">The effect of herbal medicine on postpartum anxiety: A systematic review and meta-analysis - PMC</a></div><div class="reading-meta">Source: pmc.ncbi.nlm.nih.gov · Published: 1 Dec 2026 · Reading time: 15 minutes</div><div class="story-summary"><strong>Summary:</strong> Mothers often avoid medication after childbirth for fear of passing drugs to the baby through breastfeeding, which makes herbal remedies for postpartum anxiety an appealing idea. Anxiety affects roughly 10 to 20 percent of women in the first year and raises the risk of later depression. This systematic review searched Persian and international databases up to August 2024 for randomized trials comparing herbal medicines with placebo or routine care. Only five trials qualified. The pooled result favoured herbs, with a standardized mean difference of about -1.19, but heterogeneity was extreme (I² 97%). Applying GRADE, the authors conclude the evidence is insufficient to recommend herbal treatment. It is a useful reminder that a nominally positive pooled estimate from few, inconsistent trials is not proof of efficacy.</div></div>
+      <div class="story"><div class="reading-category">6. Sex and Relationships</div><div class="story-title"><a href="https://www.psychologytoday.com/us/blog/the-mental-mosaic/202612/patient-zero-what-taylor-swift-gets-right-about-narcissistic-abuse" target="_blank" rel="noopener noreferrer">Patient Zero: What Taylor Swift Gets Right About Narcissistic Abuse</a></div><div class="reading-meta">Source: Psychology Today · Published: 12 Dec 2026 · Reading time: 5 minutes</div><div class="story-summary"><strong>Summary:</strong> Taylor Swift&#x27;s chart-topping &#x27;Patient Zero&#x27; becomes a lens for understanding narcissistic abuse. The song, written as a call between a woman who has left a toxic relationship and her ex&#x27;s new partner, maps onto a four-stage cycle described in recent research: idealisation or love bombing, devaluation, discard and re-entry. The author argues that the swing between hurt and warmth deepens dependence, forming a trauma bond, and that songs can give people language showing their distress stems from abuse, not personal flaw. It also stresses limits: narcissism is loosely defined online, everyone has some narcissistic traits, and people should avoid labelling others without warrant. It is cultural commentary rather than clinical evidence, but a useful primer on recognising the pattern.</div></div>
+      <div class="story"><div class="reading-category">7. Parenting and Special Needs</div><div class="story-title"><a href="https://www.psychologytoday.com/us/blog/meaning-in-context/202612/autonomy-and-agency-the-best-holiday-gifts-for-kids" target="_blank" rel="noopener noreferrer">Autonomy and Agency: The Best Holiday Gifts for Kids</a></div><div class="reading-meta">Source: Psychology Today · Published: 12 Dec 2026 · Reading time: 6 minutes</div><div class="story-summary"><strong>Summary:</strong> Holiday traditions often pressure children into hugs, kisses or Santa photos, and the author argues this teaches them that their own feelings do not count. Writing as a survivor, the author describes a familiar scene: a hesitant three-year-old is bribed with a toy to sit on a stranger&#x27;s lap while her baby brother screams for a photo. Treating such coercion as transactional, the piece says, teaches children to be compliant and that adults cannot be relied on when something feels wrong. The alternative is simple: offer choices such as a wave, high-five, fist-bump or hug, ask permission, and respect a no. It is an opinion piece built on personal experience rather than data, but its guidance is practical.</div></div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">Personal Reflection</div>
+      <div class="reflection-body">
+        <p>This week's markets rewarded people who kept their nerve and punished those who needed certainty. You probably know that feeling: a headline lands, your chest tightens, and you want an answer before you've understood the question. Underneath the numbers is something older. You want to know that you will be all right. Notice how much of your day is spent trying to feel safe, and how often that effort is itself what unsettles you.</p>
+        <div class="reflection-prompt">What would you do today if you didn't need to know how it turns out?</div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

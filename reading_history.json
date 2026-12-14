@@ -2578,5 +2578,78 @@
   "source": "The Conversation",
   "published": "2026-12-10T00:00:00+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-12-14",
+  "category": 1,
+  "url": "https://www.sciencedaily.com/releases/2026/12/261213004700.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/12/261213004700.htm",
+  "title": "Popular weight-loss drugs may have a hidden health risk that users don’t even notice",
+  "source": "ScienceDaily",
+  "published": "2026-12-13T13:25:51+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-14",
+  "category": 2,
+  "url": "https://www.lionsroar.com/you-are-not-alone/",
+  "norm_url": "https://lionsroar.com/you-are-not-alone",
+  "title": "You Are Not Alone",
+  "source": "Lion's Roar",
+  "published": "2026-12-02T18:47:40+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-14",
+  "category": 3,
+  "url": "https://www.additudemag.com/chronic-pain-neurodivergence-link/",
+  "norm_url": "https://additudemag.com/chronic-pain-neurodivergence-link",
+  "title": "The Chronic Pain Link to Neurodivergence Can No Longer Be Ignored",
+  "source": "ADDitude",
+  "published": "2026-12-03T22:09:19+00:00",
+  "focus": [
+   "Autism",
+   "ADHD"
+  ]
+ },
+ {
+  "date": "2026-12-14",
+  "category": 4,
+  "url": "https://www.pewresearch.org/journalism/2026/12/07/how-americans-use-search-engines-to-get-news/",
+  "norm_url": "https://pewresearch.org/journalism/2026/12/07/how-americans-use-search-engines-to-get-news",
+  "title": "How Americans Use Search Engines to Get News",
+  "source": "Pew Research Center",
+  "published": "2026-12-07T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-14",
+  "category": 5,
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13814307/",
+  "norm_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13814307",
+  "title": "The effect of herbal medicine on postpartum anxiety: A systematic review and meta-analysis - PMC",
+  "source": "pmc.ncbi.nlm.nih.gov",
+  "published": "2026-12-01T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-14",
+  "category": 6,
+  "url": "https://www.psychologytoday.com/us/blog/the-mental-mosaic/202612/patient-zero-what-taylor-swift-gets-right-about-narcissistic-abuse",
+  "norm_url": "https://psychologytoday.com/us/blog/the-mental-mosaic/202612/patient-zero-what-taylor-swift-gets-right-about-narcissistic-abuse",
+  "title": "Patient Zero: What Taylor Swift Gets Right About Narcissistic Abuse",
+  "source": "Psychology Today",
+  "published": "2026-12-12T14:34:31+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-14",
+  "category": 7,
+  "url": "https://www.psychologytoday.com/us/blog/meaning-in-context/202612/autonomy-and-agency-the-best-holiday-gifts-for-kids",
+  "norm_url": "https://psychologytoday.com/us/blog/meaning-in-context/202612/autonomy-and-agency-the-best-holiday-gifts-for-kids",
+  "title": "Autonomy and Agency: The Best Holiday Gifts for Kids",
+  "source": "Psychology Today",
+  "published": "2026-12-12T21:05:17+00:00",
+  "focus": []
  }
 ]
