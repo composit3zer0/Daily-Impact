@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Daily Impact — 15 December 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Georgia, serif;
+      background: #0a0e16 url('mainbg.png') no-repeat center center fixed;
+      background-size: cover;
+      color: #edeff2;
+      min-height: 100vh;
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 10, 5, 0.62);
+      z-index: 0;
+    }
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+    .masthead {
+      text-align: center;
+      padding: 48px 24px 36px;
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+      margin-bottom: 40px;
+    }
+    .masthead h1 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #c9a84c;
+      text-transform: uppercase;
+    }
+    .masthead .dateline {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      color: #7ecfd4;
+      text-transform: uppercase;
+    }
+    .masthead .tagline {
+      margin-top: 14px;
+      font-size: 0.95rem;
+      color: #8a9bb0;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+    .card {
+      background: rgba(12, 16, 8, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 14px;
+      padding: 32px 36px;
+      margin-bottom: 28px;
+    }
+    .section-header {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #c9a84c;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+    .news-scroll {
+      display: block;
+      max-height: 600px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+    .news-scroll::-webkit-scrollbar { width: 4px; }
+    .news-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); border-radius: 2px; }
+    .news-scroll::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.35); border-radius: 2px; }
+    .story { display: block; margin-bottom: 32px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .story:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .story-title { font-size: 1.1rem; font-weight: 700; color: #edeff2; line-height: 1.4; margin-bottom: 10px; }
+    .story-summary { font-size: 0.95rem; color: #b0bcc8; line-height: 1.7; margin-bottom: 10px; }
+    .story-impact { font-size: 0.92rem; color: #b8c8d0; line-height: 1.6; margin-bottom: 8px; font-style: normal; }
+    .story-impact strong { color: #c9a84c; font-style: normal; font-weight: 700; }
+    .story-personal { font-size: 0.92rem; color: #b8c8d0; line-height: 1.6; margin-bottom: 12px; font-style: normal; }
+    .story-personal strong { color: #c9a84c; font-style: normal; font-weight: 700; }
+    .story-source a { font-size: 0.82rem; color: #c9a84c; text-decoration: none; letter-spacing: 0.05em; }
+    .story-source a:hover { color: #7ecfd4; text-decoration: underline; }
+    .subsection-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #7ecfd4;
+      margin: 28px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(126,207,212,0.2);
+    }
+    .editorial-note { font-style: italic; font-size: 0.88rem; color: #6b7a8d; margin-bottom: 20px; line-height: 1.6; }
+    .editorial-scroll {
+      display: block;
+      max-height: 420px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+    .editorial-scroll::-webkit-scrollbar { width: 4px; }
+    .editorial-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); border-radius: 2px; }
+    .editorial-scroll::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.35); border-radius: 2px; }
+    .chat-message {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 22px;
+      width: 100%;
+    }
+    .chat-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid rgba(201,168,76,0.35);
+      flex-shrink: 0;
+      object-fit: cover;
+      background: rgba(201,168,76,0.1);
+    }
+    .chat-bubble { flex: 1; min-width: 0; }
+    .chat-name {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #c9a84c;
+      margin-bottom: 5px;
+    }
+    .chat-text {
+      font-size: 0.96rem;
+      color: #cdd5de;
+      line-height: 1.75;
+      background: rgba(255,255,255,0.04);
+      padding: 12px 16px;
+      border-radius: 0 12px 12px 12px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .dhamma-body { font-size: 0.97rem; color: #cdd5de; line-height: 1.85; }
+    .dhamma-body p { margin-bottom: 20px; }
+    .sutta-ref { margin-top: 28px; padding: 16px 20px; background: rgba(126,207,212,0.06); border-left: 3px solid #7ecfd4; border-radius: 0 8px 8px 0; font-size: 0.88rem; color: #8a9bb0; }
+    .sutta-ref a { color: #7ecfd4; text-decoration: none; }
+    .sutta-ref a:hover { text-decoration: underline; }
+    .reflection-body { font-size: 0.97rem; color: #cdd5de; line-height: 1.85; }
+    .reflection-body p { margin-bottom: 16px; }
+    .reflection-prompt {
+      margin-top: 20px;
+      font-style: italic;
+      font-size: 0.93rem;
+      color: #7ecfd4;
+      border-left: 3px solid rgba(201,168,76,0.4);
+      padding-left: 16px;
+      line-height: 1.7;
+    }
+    @media (max-width: 600px) {
+      .card { padding: 24px 20px; }
+      .page { padding: 24px 16px 60px; }
+      .chat-avatar { width: 38px; height: 38px; }
+    }
+  </style>
+<style>.story-date { font-size: 0.78rem; color: #7ecfd4; letter-spacing: 0.05em; margin-bottom: 8px; }</style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="page">
+    <div class="masthead">
+      <h1>The Daily Impact</h1>
+      <div class="dateline">Tuesday, 15 December 2026 · Bangkok</div>
+      <div class="tagline">A daily intelligence report on markets, power, technology and inner clarity for decision-makers on the move.</div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">News</div>
+      <div class="news-scroll">
+
+        <div class="story">
+          <div class="story-title">Wall Street slips as Oracle's AI borrowing and a hawkish Fed weigh on sentiment</div>
+          <div class="story-date" data-published="2026-12-14T23:58+07:00" data-kind="market">Published 14 Dec 2026, 23:58 Bangkok</div>
+          <div class="story-summary">The S&P 500 fell about 0.6% to near 7,023, the Dow dropped about 0.65% and the Nasdaq lost about 0.5% in Monday trading. Investors were focused on Oracle's earnings after the close and on how heavily it is borrowing to fund data centers. The Fed raised rates 25 basis points last week and signaled at least two more hikes in 2027. The 10-year Treasury yield sits near 4.86% and the VIX is above 24.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> The AI capex trade is now being priced through credit markets as well as equities. Rising rates plus leveraged AI spending is a fragile combination.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Check how much of your portfolio depends on AI-infrastructure names and on credit-sensitive issuers. Friday's triple-witching expiry and Micron's results on Thursday may bring extra volatility, so avoid forced trades into thin liquidity.</div>
+          <div class="story-source"><a href="https://finance.yahoo.com/markets/live/stock-market-today-monday-december-14-dow-sp-500-nasdaq-ai-trade-151411918.html" target="_blank" rel="noopener noreferrer">Yahoo Finance</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Brent crude near $87.60, down about 11% in a month but still 42% above a year ago</div>
+          <div class="story-date" data-published="2026-12-14T19:00+07:00" data-kind="market">Published 14 Dec 2026, 19:00 Bangkok</div>
+          <div class="story-summary">Brent traded at $87.61 a barrel on Monday morning, up $1.25 from the prior day. That is well below the $98.35 of a month ago and far above the $61.55 of a year ago. Prices have been swinging with Gulf headlines, including Iranian claims of tankers hitting mines in the Strait of Hormuz.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Oil is trading on conflict risk and diplomacy hopes rather than on demand. Energy-importing economies in Asia remain exposed to Gulf shipping disruption.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> If you hold energy-linked assets or run fuel-heavy operations, expect sharp two-way moves and size positions to match. Frequent travelers should budget for higher airfares and surcharges.</div>
+          <div class="story-source"><a href="https://fortune.com/article/price-of-oil-12-14-2026" target="_blank" rel="noopener noreferrer">Fortune</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">US firms report modest gains in China rare-earth access, but licensing delays persist</div>
+          <div class="story-date" data-published="2026-12-14T09:53+07:00" data-kind="general">Published 14 Dec 2026, 09:53 Bangkok</div>
+          <div class="story-summary">A US business survey finds American access to Chinese rare earths and critical minerals has improved modestly. Licensing reviews are still slow, about a year after Beijing pledged to ease export restrictions. The survey landed as Trump and Xi prepare for their fourth summit of the year, with the renewal of the US-China trade truce in doubt.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Rare earths underpin chips, EVs, defense systems and data-center hardware. Chinese licensing remains the main chokepoint, which gives Beijing leverage in trade talks.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Hardware founders and investors should ask suppliers about inventory buffers and non-Chinese sourcing. Watch the outcome of the Trump-Xi talks as a signal for component prices in early 2027.</div>
+          <div class="story-source"><a href="https://asia.nikkei.com/business/markets/commodities/china-rare-earth-access-improves-licensing-still-a-bottleneck-us-firms" target="_blank" rel="noopener noreferrer">Nikkei Asia</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Canada and India conclude trade talks, cutting tariffs on over 95% of bilateral trade</div>
+          <div class="story-date" data-published="2026-12-13T05:15+07:00" data-kind="general">Published 13 Dec 2026, 05:15 Bangkok</div>
+          <div class="story-summary">After talks between Narendra Modi and Mark Carney in Ottawa, the two countries announced the end of negotiations on a Comprehensive Economic Partnership Agreement. The deal is expected to be signed next year and still needs legal review and ratification. It aims to lift trade from about C$30 billion to C$70 billion by 2030. It follows a diplomatic row over the 2023 killing of a Sikh activist.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Canada is diversifying away from US dependence, which took about 70% of its exports in 2024. India gains another Western market for pharma, textiles and engineering goods.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Exporters in Indian pharma, engineering and services, and Canadian pulses, energy and agriculture, may see new openings. Treat the timeline as uncertain until ratification.</div>
+          <div class="story-source"><a href="https://theprint.in/world/india-canada-announce-finalisation-of-mega-trade-pact-following-modi-carney-talks/3125100/" target="_blank" rel="noopener noreferrer">ThePrint</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Serbian explosives plant blast leaves 14 dead and over 1,700 injured</div>
+          <div class="story-date" data-published="2026-12-14T18:00+07:00" data-kind="general">Published 14 Dec 2026, 18:00 Bangkok</div>
+          <div class="story-summary">A blast at an explosives factory near Belgrade has triggered three days of national mourning, with reports citing 14 dead and more than 1,700 injured. Euronews reports that ongoing detonations are hampering emergency access and that security has been tightened. The cause has not been confirmed.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Serbian plants are linked to European ammunition supply chains, so an outage could tighten supply for Ukraine. Sabotage has not been ruled out.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Defense-supply-chain investors should watch for production pauses and security reviews at other European plants. Travelers in the region should follow local advisories.</div>
+          <div class="story-source"><a href="https://www.euronews.com/video/2026/12/14/latest-news-bulletin-december-14th-2026-midday" target="_blank" rel="noopener noreferrer">Euronews</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">G20 leaders clash over AI regulation and Putin's virtual appearance in Miami</div>
+          <div class="story-date" data-published="2026-12-14T18:00+07:00" data-kind="general">Published 14 Dec 2026, 18:00 Bangkok</div>
+          <div class="story-summary">The two-day G20 summit at Trump's Doral resort opened with disagreement over AI rules and over Putin joining by video. Trump is due to meet Xi, and the US-China tariff truce, which expires on 10 January, is on the agenda. Euronews also reports that Britain blamed Russia's FSB for the first known state cyberattack on its energy sector.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> There is no shared framework for AI governance among the major powers, and fragmented rules raise compliance costs. Cyber risk to critical infrastructure is rising alongside it.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> If you build or deploy AI across borders, plan for diverging regulation and document your compliance. Review the cyber resilience of any energy- or infrastructure-linked holdings.</div>
+          <div class="story-source"><a href="https://www.euronews.com/video/2026/12/14/latest-news-bulletin-december-14th-2026-midday" target="_blank" rel="noopener noreferrer">Euronews</a></div>
+        </div>
+
+        <div class="subsection-label">Southeast Asia</div>
+
+        <div class="story">
+          <div class="story-title">Trump to sign trade deal with Vietnam at the G20</div>
+          <div class="story-date" data-published="2026-12-13T01:30+07:00" data-kind="general">Published 13 Dec 2026, 01:30 Bangkok</div>
+          <div class="story-summary">US officials said Trump will sign a trade agreement with Vietnamese President To Lam during the Miami G20. Details were not given. Officials also see a good chance of announcing substantial completion of a deal with India. Trump expects to extend the US-China tariff truce, which caps tariffs at 20% and expires on 10 January.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Vietnam is a key node in China-plus-one manufacturing. Clear tariff terms would reduce uncertainty for electronics and consumer-goods supply chains.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Manufacturers and investors with Vietnam exposure should watch the terms, especially any transshipment rules. Wait for the published text before repositioning.</div>
+          <div class="story-source"><a href="https://theprint.in/world/trump-to-sign-trade-deal-with-vietnam-during-g20-summit-white-house-says/3125072/" target="_blank" rel="noopener noreferrer">ThePrint</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Singapore cyberdefenders cancel year-end leave as AI-fuelled attacks surge</div>
+          <div class="story-date" data-published="2026-12-13T21:29+07:00" data-kind="general">Published 13 Dec 2026, 21:29 Bangkok</div>
+          <div class="story-summary">The Star's regional headline roundup reports that Singapore's cyberdefenders are cancelling year-end leave because of a surge in AI-fuelled attacks. The same roundup reports that personal data of 1.7 million Changi Airport passengers was leaked. It also notes that Universal Music and Temasek plan a US$800 million China music venture.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Asia's main financial and travel hub is facing more automated attacks. Data leaks at major gateways erode trust in regional digital infrastructure.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> If you travel through Changi, treat your booking and passport data as exposed and watch for phishing. Teams operating in Singapore should tighten multi-factor authentication before the holidays.</div>
+          <div class="story-source"><a href="https://thestar.com.my/aseanplus/aseanplus-news/2026/12/13/asean-news-headlines-at-10pm-on-sunday-dec-13-2026" target="_blank" rel="noopener noreferrer">The Star</a></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">Editorial</div>
+      <div class="editorial-note">This is an imaginative editorial device. These figures are fictional constructions. These are not real quotations or historical claims.</div>
+      <div class="editorial-scroll">
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="aristotle.jpeg" alt="Aristotle">
+          <div class="chat-bubble">
+            <div class="chat-name">Aristotle</div>
+            <div class="chat-text">Oil falls eleven percent in a month, then lurches upward on one rumour of mines. A price is meant to be a judgment of value, yet here it is a mood. The prudent man seeks the mean between panic and complacency, and few traders keep to it.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="seneca.jpeg" alt="Seneca the Younger">
+          <div class="chat-bubble">
+            <div class="chat-name">Seneca the Younger</div>
+            <div class="chat-text">We suffer more in imagination than in reality. Investors fear Oracle's debt, rate hikes and tankers burning, and fear it in advance. Rehearse the loss now, calmly, and the markets lose their power to frighten you.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="confucius.jpeg" alt="Confucius">
+          <div class="chat-bubble">
+            <div class="chat-name">Confucius</div>
+            <div class="chat-text">Canada and India restore a broken friendship with a trade pact. Trust was damaged by one death and is rebuilt by many small, kept promises. A treaty is only paper until both sides honor it in the harvest and the market.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="leonardo.jpeg" alt="Leonardo da Vinci">
+          <div class="chat-bubble">
+            <div class="chat-name">Leonardo da Vinci</div>
+            <div class="chat-text">Observe how one refinery in Wuxi supplies the powder for the world's best capacitors. A great machine hangs on a single small gear. Study the mechanism before you praise the engine, and then build a second gear elsewhere.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="sartre.jpeg" alt="Jean-Paul Sartre">
+          <div class="chat-bubble">
+            <div class="chat-name">Jean-Paul Sartre</div>
+            <div class="chat-text">Leaders at Miami say AI rules are impossible without agreement. Nonsense. Each of them chooses, and each hides behind the others' refusal. To say "the system made me do it" is bad faith. Regulation is a choice, and so is its absence.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="tesla.jpeg" alt="Nikola Tesla">
+          <div class="chat-bubble">
+            <div class="chat-name">Nikola Tesla</div>
+            <div class="chat-text">Singapore's defenders cancel their holidays because machines now attack machines at the speed of current. The grid and the network are one nervous system. I built for energy to flow freely, and now that flow must be guarded, ceaselessly.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="carljung.jpeg" alt="Carl Jung">
+          <div class="chat-bubble">
+            <div class="chat-name">Carl Jung</div>
+            <div class="chat-text">A Serbian factory explodes and the world reaches for blame. What we cannot face within, we meet outside as fate. Collective anxiety about war, debt and machines is a shadow, and it will keep erupting until it is acknowledged.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="stevejobs.jpeg" alt="Steve Jobs">
+          <div class="chat-bubble">
+            <div class="chat-name">Steve Jobs</div>
+            <div class="chat-text">Here's the thing: if your product depends on one supplier in one city, you don't have a product, you have a hostage situation. Simplify. Own the key part of the stack. Everyone is talking about AI valuations, but almost nobody is talking about the capacitor.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="brucelee.jpeg" alt="Bruce Lee">
+          <div class="chat-bubble">
+            <div class="chat-name">Bruce Lee</div>
+            <div class="chat-text">Be water. Oil goes up, oil goes down, and the trader who clings to a fixed stance gets hit. Adapt to the shape of the container, and don't fight the current. Stay light on your feet when the Fed hikes and the tankers burn.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="einstein.jpeg" alt="Albert Einstein">
+          <div class="chat-bubble">
+            <div class="chat-name">Albert Einstein</div>
+            <div class="chat-text">Everything depends on the frame of reference. To the Oracle bondholder the world is falling, and to the supplier of dysprosium it is rising. The curious thing is that the same facts produce opposite moods. I would calculate before I feel.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="aristotle.jpeg" alt="Aristotle">
+          <div class="chat-bubble">
+            <div class="chat-name">Aristotle</div>
+            <div class="chat-text">Albert, calculation is a virtue only when joined to practical wisdom. Numbers show what is, and not what ought to be done. I grant you the method, but deny it is sufficient.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="seneca.jpeg" alt="Seneca the Younger">
+          <div class="chat-bubble">
+            <div class="chat-name">Seneca the Younger</div>
+            <div class="chat-text">Steve, you call it a hostage situation, and I call it a lesson in dependence. Whatever fortune can take, you do not truly own. Own your judgment first, and the supply chain second.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="confucius.jpeg" alt="Confucius">
+          <div class="chat-bubble">
+            <div class="chat-name">Confucius</div>
+            <div class="chat-text">Perhaps we are all describing one matter from different sides: the strength of a structure is the quality of its relationships. Whether in trade, in code or in the household, what holds is mutual obligation. Is that not so?</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="leonardo.jpeg" alt="Leonardo da Vinci">
+          <div class="chat-bubble">
+            <div class="chat-name">Leonardo da Vinci</div>
+            <div class="chat-text">Nikola, I agree the network is a living body. But I would add that a body needs an immune system that learns. Defense that only walls things in will always lose to curiosity turned to mischief.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="sartre.jpeg" alt="Jean-Paul Sartre">
+          <div class="chat-bubble">
+            <div class="chat-name">Jean-Paul Sartre</div>
+            <div class="chat-text">Carl suggests the explosion is a shadow, and Bruce says to be water. Both describe a way of meeting events. Neither says who is responsible for the plant, and that is the question I would open next.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="tesla.jpeg" alt="Nikola Tesla">
+          <div class="chat-bubble">
+            <div class="chat-name">Nikola Tesla</div>
+            <div class="chat-text">Leonardo, an immune system is elegant, yes, but it must also be fast. Quantum threats, AI-driven phishing: the adversary now iterates faster than committees meet. Build the defense to adapt in minutes.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="carljung.jpeg" alt="Carl Jung">
+          <div class="chat-bubble">
+            <div class="chat-name">Carl Jung</div>
+            <div class="chat-text">Jean-Paul asks who is responsible, and I would ask who is afraid. Responsibility without self-knowledge becomes accusation. Perhaps both belong in the same room.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="stevejobs.jpeg" alt="Steve Jobs">
+          <div class="chat-bubble">
+            <div class="chat-name">Steve Jobs</div>
+            <div class="chat-text">Seneca, I like owning your judgment first, but judgment without shipping is philosophy. Pick the part that matters, build a second source, and ship. Fear is a reason to move.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="brucelee.jpeg" alt="Bruce Lee">
+          <div class="chat-bubble">
+            <div class="chat-name">Bruce Lee</div>
+            <div class="chat-text">Confucius says strength lies in relationships, and Steve says own the part. Maybe it is the same thing: know your own form, then move in harmony with your partner. No stance is fixed.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="einstein.jpeg" alt="Albert Einstein">
+          <div class="chat-bubble">
+            <div class="chat-name">Albert Einstein</div>
+            <div class="chat-text">Aristotle, you are right that numbers need wisdom, and I accept it with some embarrassment. I might add that the wise person also tells you the error bars. Most headlines this week are missing them.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="aristotle.jpeg" alt="Aristotle">
+          <div class="chat-bubble">
+            <div class="chat-name">Aristotle</div>
+            <div class="chat-text">Consider Confucius's question about relationships from another side: a city is the sum of its friendships, and so is a supply chain. Perhaps the right unit of analysis in all this news is neither the price nor the person, but the bond between parties.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="seneca.jpeg" alt="Seneca the Younger">
+          <div class="chat-bubble">
+            <div class="chat-name">Seneca the Younger</div>
+            <div class="chat-text">Take Bruce's water image another way: water also wears away stone. Not every loss needs a dramatic reply. Sometimes steady, unglamorous patience is the whole strategy.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="confucius.jpeg" alt="Confucius">
+          <div class="chat-bubble">
+            <div class="chat-name">Confucius</div>
+            <div class="chat-text">Carl, I would answer your point about fear with an old observation: the gentleman is calm and the small man is anxious. Yet calm is learned through ritual, practiced daily, not summoned in a crisis.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="leonardo.jpeg" alt="Leonardo da Vinci">
+          <div class="chat-bubble">
+            <div class="chat-name">Leonardo da Vinci</div>
+            <div class="chat-text">Let me turn Albert's error bars into a drawing: a sketch tells you where the shadow falls even before the paint. If every report carried its uncertainty visibly, we would read the world more truthfully.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="sartre.jpeg" alt="Jean-Paul Sartre">
+          <div class="chat-bubble">
+            <div class="chat-name">Jean-Paul Sartre</div>
+            <div class="chat-text">Steve says fear is a reason to move. Perhaps, but movement chosen from fear alone is still flight. The question is whether you act freely or merely react, and only you can answer that.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="tesla.jpeg" alt="Nikola Tesla">
+          <div class="chat-bubble">
+            <div class="chat-name">Nikola Tesla</div>
+            <div class="chat-text">Allow me to reframe Aristotle's bond between parties: resonance. Two systems tuned to the same frequency transmit energy with little loss. Trade deals, teams and networks all work best when tuned, and fail in discord.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="carljung.jpeg" alt="Carl Jung">
+          <div class="chat-bubble">
+            <div class="chat-name">Carl Jung</div>
+            <div class="chat-text">Confucius, practiced calm is what I would call integration. When we stop projecting our fear onto markets and rivals, we see them more clearly. That is a daily practice, and a worthwhile one for any leader.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="stevejobs.jpeg" alt="Steve Jobs">
+          <div class="chat-bubble">
+            <div class="chat-name">Steve Jobs</div>
+            <div class="chat-text">Reframe this: the best companies aren't the ones with no risk, they're the ones that decide what they refuse to depend on. Say no to a thousand things. Then the news cycle matters a lot less.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="brucelee.jpeg" alt="Bruce Lee">
+          <div class="chat-text-wrapper" style="display:none"></div>
+          <div class="chat-bubble">
+            <div class="chat-name">Bruce Lee</div>
+            <div class="chat-text">Seneca, patience that wears stone is still movement. It's the difference between the dead rock and the river. Stay patient, but keep flowing, and do not confuse stillness with stuckness.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="einstein.jpeg" alt="Albert Einstein">
+          <div class="chat-bubble">
+            <div class="chat-name">Albert Einstein</div>
+            <div class="chat-text">Let me end with a reframe of Leonardo's sketch: a model is a useful lie, but only if you remember it is a model. Treat every price and every forecast this week as a drawing, and keep looking at the territory.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">Dhamma Corner</div>
+      <div class="dhamma-body">
+        <p>This morning's news is a study in what early Buddhist teaching calls the worldly conditions. Indices fall, oil rebounds, a trade deal is struck, a factory explodes. Gain and loss, praise and blame, pleasure and pain arrive without asking, and most of us are carried by them as leaves are carried by a stream.</p>
+        <p>In the Lokadhamma Sutta, the Buddha teaches that eight conditions keep the world turning: gain and loss, fame and disrepute, praise and blame, pleasure and pain. The sutta says that the uninstructed ordinary person meets these without understanding that they are impermanent and subject to change. Gain intoxicates, loss wounds, and the mind is pulled toward what it likes and pushed from what it dislikes. The instructed disciple meets the same conditions, but sees them as they are: arisen, changing, passing. Because that disciple neither clings to the pleasant nor resists the unpleasant, the conditions lose their grip.</p>
+        <p>Notice what the teaching does not ask. It does not ask a leader to stop caring about outcomes, or an investor to withdraw from markets. The conditions are called worldly because they are ordinary features of any life lived in the world. The practice lies in how the mind relates to them. A portfolio fall of ten percent is a loss, and the sutta does not deny it. What it points out is the second arrow: the story that a person is ruined, the anger at those assumed to be responsible, the sleepless rehearsal of disasters that have not happened.</p>
+        <p>For the innovator, the same applies to praise. A product launch is applauded, a valuation soars, and the mind quietly builds an identity on it. When the cycle turns, as it always does, identity collapses with it. The Buddha's teaching offers a steadier footing: do good work, remain honest, and hold the result lightly.</p>
+        <p>For the digital nomad, impermanence is not abstract. Visas lapse, flights are rerouted, an airport leaks your data, a border rule changes overnight. Each is a small training ground. Can you meet the disruption, take the practical step, and keep the mind spacious enough to choose well?</p>
+        <p>Today, when a headline pulls at you, pause and name the condition: this is loss, this is praise, this is fear. Naming it creates a little distance. From that distance the next decision is usually wiser, and kinder to everyone it touches.</p>
+        <div class="sutta-ref">
+          <strong>Sutta reference:</strong> Lokadhamma Sutta (Worldly Conditions), Aṅguttara Nikāya 8.6 — <a href="https://suttacentral.net/an8.6/en/sujato" target="_blank" rel="noopener noreferrer">Read on SuttaCentral</a>
+        </div>
+      </div>
+    </div>
+
+    
+    <!-- SECTION: TODAY'S ESSENTIAL READING (added by essential_reading.py) -->
+    
+<style>
+  .essential-reading .reading-category { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; opacity: .75; margin: 0 0 .35rem; }
+  .essential-reading .story-title a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; }
+  .essential-reading .story-title a:hover { opacity: .8; }
+  .essential-reading .reading-meta { font-size: .85rem; opacity: .75; margin: .35rem 0 .6rem; }
+  .essential-reading .reading-omitted { font-style: italic; opacity: .8; }
+</style>
+    <div class="card essential-reading">
+      <div class="section-header">Today's Essential Reading</div>
+      <div class="story"><div class="reading-category">1. Health and Wellness</div><div class="story-title"><a href="https://www.sciencedaily.com/releases/2026/12/261212222006.htm" target="_blank" rel="noopener noreferrer">Creatine may help build muscle and strength even without exercise</a></div><div class="reading-meta">Source: ScienceDaily · Published: 13 Dec 2026 · Reading time: 6 minutes</div><div class="story-summary"><strong>Summary:</strong> Creatine, familiar from gyms, may serve middle-aged adults too, according to a 12-week randomized, placebo-controlled trial from Texas A&amp;M involving 64 healthy adults aged 45 to 65. Those who took 10 grams daily without any structured exercise gained about 2.4 pounds of lean tissue and improved leg press and bench press strength. Combined with resistance and aerobic training, creatine brought larger strength gains and longer time to exhaustion, but no extra aerobic capacity; with a calorie-restricted diet, participants gained nearly three pounds of lean tissue while losing fat. Caveats matter: lean tissue includes water, the sample was small, and participants chose their group.</div></div>
+      <div class="story"><div class="reading-category">2. Religion and Spirituality</div><div class="story-title"><a href="https://www.lionsroar.com/transforming-climate-anxiety/" target="_blank" rel="noopener noreferrer">Transforming Climate Anxiety</a></div><div class="reading-meta">Source: Lion&#x27;s Roar · Published: 13 Dec 2026 · Reading time: 6 minutes</div><div class="story-summary"><strong>Summary:</strong> Climate anxiety, writes Pawan Bareja, can be understood through the Buddhist lens of dukkha, or suffering: a &#x27;climate dukkha&#x27; that shows up as grief, fear, anger, guilt, helplessness or numbness, and often lodges in the body as a tight chest, shallow breathing or a restless mind. Drawing on the Sattasuriya Sutta&#x27;s vision of a world consumed by heat, and on her own childhood experience of a drought-fuelled fire that turned her family into climate migrants in India, she proposes beginning with the body, the first foundation of mindfulness. Establishing a baseline of embodied safety, by attending to what feels open and hopeful, lets difficult emotions guide wholesome action rather than paralysis. A personal, practice-oriented piece, not empirical evidence.</div></div>
+      <div class="story"><div class="reading-category">3. Psychology, Psychiatry, and Mental Health</div><div class="story-title"><a href="https://www.psychiatrictimes.com/view/samuel-neuhut-md-on-bipolar-depression-lithium-and-first-episode-psychosis" target="_blank" rel="noopener noreferrer">&lt;![CDATA[Samuel Neuhut, MD, on Bipolar Depression, Lithium, and First-Episode Psychosis]]&gt;</a></div><div class="reading-meta">Source: Psychiatric Times · Published: 10 Dec 2026 · Reading time: 5 minutes</div><div class="story-summary"><strong>Summary:</strong> An inpatient psychiatrist at a Florida hospital explains how he treats bipolar depression in 2026. Samuel Neuhut says lurasidone shifted practice away from quetiapine because of fewer side effects, with cariprazine and lumateperone now added, and that he still uses lithium plus a second-generation antipsychotic several times a week for depression, mania or mixed states. His central worry is adherence: patients who feel better after three months often want to stop, influenced by social media, whereas guidelines suggest roughly six months after a first episode, nine to twelve after a second, and possibly lifelong after a third. This is one clinician&#x27;s conference opinion, not trial evidence, and he discloses past speaker ties to the maker of lurasidone.</div></div>
+      <div class="story"><div class="reading-category">4. Social Media and Sociocultural Trends</div><div class="story-title"><a href="https://www.pewresearch.org/short-reads/2026/12/11/latter-day-saints-tend-to-have-more-children-and-atheists-and-agnostics-fewer-than-americans-overall/" target="_blank" rel="noopener noreferrer">Latter-day Saints Tend to Have More Children, and Atheists and Agnostics Fewer, Than Americans Overall</a></div><div class="reading-meta">Source: Pew Research Center · Published: 11 Dec 2026 · Reading time: 4 minutes</div><div class="story-summary"><strong>Summary:</strong> Religious identity still shapes family size in America, according to Pew&#x27;s 2023-24 Religious Landscape Study of nearly 37,000 adults. Among Americans aged 30 and older, Latter-day Saints stand out: about a third have had four or more children, 22% have had five or more, and they average 3.1 children against 2.0 nationally. At the other end, atheists and agnostics average 1.2 children, and 41% of each group have none, twice the national share of 21%. Hindus most often have two. Pew cautions that the survey cannot yield true fertility rates, and some respondents may still have more children, but the patterns hold across different age cutoffs, offering useful demographic context.</div></div>
+      <div class="story"><div class="reading-category">5. Alternative Medicine and Herbology</div><div class="story-title"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13706724/" target="_blank" rel="noopener noreferrer">Clinical Evidence of Orally Administered Herbal Preparations for Supportive Cancer Care: A PRISMA Systematic Review of Randomized Clinical Trials (1990–2026) - PMC</a></div><div class="reading-meta">Source: pmc.ncbi.nlm.nih.gov · Published: 1 Dec 2026 · Reading time: 40 minutes</div><div class="story-summary"><strong>Summary:</strong> This systematic review asks whether orally administered herbal preparations genuinely help people with cancer manage the side effects of treatment. Following PRISMA guidelines and registered in advance, the authors searched multiple databases from 1990 onward and found only eight randomized trials, testing preparations such as Rikkunshito, holy basil, Jing Si herbal tea and Renshen Yangrong Tang. Individual trials suggested benefits for sleep, fatigue, appetite, anxiety and dry mouth, but one trial found no significant differences, and the studies were too varied to pool. All outcomes were rated very-low-certainty evidence, and safety monitoring was inconsistent. The message is a useful corrective: traditional use is not proof, and larger, chemically characterized trials are needed.</div></div>
+      <div class="story"><div class="reading-category">6. Sex and Relationships</div><div class="story-title"><a href="https://www.psychologytoday.com/us/blog/the-freedom-to-change/202612/how-attachment-styles-affect-sexual-desire-and-connection" target="_blank" rel="noopener noreferrer">How Attachment Styles Affect Sexual Desire and Connection</a></div><div class="reading-meta">Source: Psychology Today · Published: 14 Dec 2026 · Reading time: 8 minutes</div><div class="story-summary"><strong>Summary:</strong> Attachment theory helps explain why sex means different things to different people. Securely attached people tend to use sex to deepen connection and can enjoy it without much emotional baggage. Avoidant people may separate sex from closeness, using it to reduce stress or preferring detached contact, and research links higher avoidance in women with less frequent orgasm. Anxious people often conflate sex with love, using it to seek reassurance and sometimes prioritising a partner&#x27;s pleasure over their own; findings on their satisfaction are mixed. Trouble arises when an anxious partner pairs with an avoidant one, as detached sex can deepen insecurity and contribute to sexual difficulties. The author stresses these are general patterns across groups, and individuals vary.</div></div>
+      <div class="story"><div class="reading-category">7. Parenting and Special Needs</div><div class="story-title"><a href="https://www.psychologytoday.com/us/blog/the-art-of-talking-with-children/202612/why-kids-need-a-little-friction" target="_blank" rel="noopener noreferrer">Why Kids Need a Little Friction</a></div><div class="reading-meta">Source: Psychology Today · Published: 14 Dec 2026 · Reading time: 4 minutes</div><div class="story-summary"><strong>Summary:</strong> AI that does children&#x27;s thinking for them may undermine learning, argues speech-language pathologist Rebecca Rolland, who proposes &#x27;cognitive friction&#x27; as a remedy. She cites a University of Pennsylvania study of nearly a thousand Turkish high school maths students: those using a standard GPT-4 chatbot performed 48 percent better in practice but 17 percent worse on the exam once it was removed, while students using a tutor-style version that gave hints scored about the same as those without AI. Rolland notes the study covers short-term maths learning in teenagers, so it cannot speak to younger children. Her practical advice: have children write their own guess before opening a chatbot, and ask for hints rather than answers.</div></div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">Personal Reflection</div>
+      <div class="reflection-body">
+        <p>Markets rose and fell this week, and so did moods. You may have noticed how quickly your sense of how things are going follows the numbers on a screen, or the opinions of others. Much of what you feel secure about may be borrowed from conditions you do not control. That is not a failure, only a human habit. But it invites a quiet inquiry: what part of you stays the same when the day's gains and losses are stripped away?</p>
+        <div class="reflection-prompt">If everything you are measured by today were taken away tomorrow, what would still be yours?</div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

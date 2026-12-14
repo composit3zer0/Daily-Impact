@@ -2651,5 +2651,77 @@
   "source": "Psychology Today",
   "published": "2026-12-12T21:05:17+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-12-15",
+  "category": 1,
+  "url": "https://www.sciencedaily.com/releases/2026/12/261212222006.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/12/261212222006.htm",
+  "title": "Creatine may help build muscle and strength even without exercise",
+  "source": "ScienceDaily",
+  "published": "2026-12-13T05:47:39+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-15",
+  "category": 2,
+  "url": "https://www.lionsroar.com/transforming-climate-anxiety/",
+  "norm_url": "https://lionsroar.com/transforming-climate-anxiety",
+  "title": "Transforming Climate Anxiety",
+  "source": "Lion's Roar",
+  "published": "2026-12-13T23:44:43+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-15",
+  "category": 3,
+  "url": "https://www.psychiatrictimes.com/view/samuel-neuhut-md-on-bipolar-depression-lithium-and-first-episode-psychosis",
+  "norm_url": "https://psychiatrictimes.com/view/samuel-neuhut-md-on-bipolar-depression-lithium-and-first-episode-psychosis",
+  "title": "<![CDATA[Samuel Neuhut, MD, on Bipolar Depression, Lithium, and First-Episode Psychosis]]>",
+  "source": "Psychiatric Times",
+  "published": "2026-12-10T17:54:11+00:00",
+  "focus": [
+   "Bipolar disorder"
+  ]
+ },
+ {
+  "date": "2026-12-15",
+  "category": 4,
+  "url": "https://www.pewresearch.org/short-reads/2026/12/11/latter-day-saints-tend-to-have-more-children-and-atheists-and-agnostics-fewer-than-americans-overall/",
+  "norm_url": "https://pewresearch.org/short-reads/2026/12/11/latter-day-saints-tend-to-have-more-children-and-atheists-and-agnostics-fewer-than-americans-overall",
+  "title": "Latter-day Saints Tend to Have More Children, and Atheists and Agnostics Fewer, Than Americans Overall",
+  "source": "Pew Research Center",
+  "published": "2026-12-11T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-15",
+  "category": 5,
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13706724/",
+  "norm_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13706724",
+  "title": "Clinical Evidence of Orally Administered Herbal Preparations for Supportive Cancer Care: A PRISMA Systematic Review of Randomized Clinical Trials (1990–2026) - PMC",
+  "source": "pmc.ncbi.nlm.nih.gov",
+  "published": "2026-12-01T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-15",
+  "category": 6,
+  "url": "https://www.psychologytoday.com/us/blog/the-freedom-to-change/202612/how-attachment-styles-affect-sexual-desire-and-connection",
+  "norm_url": "https://psychologytoday.com/us/blog/the-freedom-to-change/202612/how-attachment-styles-affect-sexual-desire-and-connection",
+  "title": "How Attachment Styles Affect Sexual Desire and Connection",
+  "source": "Psychology Today",
+  "published": "2026-12-14T15:06:57+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-15",
+  "category": 7,
+  "url": "https://www.psychologytoday.com/us/blog/the-art-of-talking-with-children/202612/why-kids-need-a-little-friction",
+  "norm_url": "https://psychologytoday.com/us/blog/the-art-of-talking-with-children/202612/why-kids-need-a-little-friction",
+  "title": "Why Kids Need a Little Friction",
+  "source": "Psychology Today",
+  "published": "2026-12-14T16:52:27+00:00",
+  "focus": []
  }
 ]
