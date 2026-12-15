@@ -2723,5 +2723,77 @@
   "source": "Psychology Today",
   "published": "2026-12-14T16:52:27+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-12-16",
+  "category": 1,
+  "url": "https://theconversation.com/fda-approves-first-blood-test-to-detect-over-50-cancers-but-caveats-about-its-effectiveness-remain-299244",
+  "norm_url": "https://theconversation.com/fda-approves-first-blood-test-to-detect-over-50-cancers-but-caveats-about-its-effectiveness-remain-299244",
+  "title": "FDA approves first blood test to detect over 50 cancers – but caveats about its effectiveness remain",
+  "source": "The Conversation",
+  "published": "2026-12-15T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-16",
+  "category": 2,
+  "url": "https://www.lionsroar.com/she-who-removes-all-fear/",
+  "norm_url": "https://lionsroar.com/she-who-removes-all-fear",
+  "title": "She Who Removes All Fear",
+  "source": "Lion's Roar",
+  "published": "2026-12-15T00:33:03+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-16",
+  "category": 3,
+  "url": "https://www.bphope.com/bipolar-disorder-related-conditions-diagnosis/",
+  "norm_url": "https://bphope.com/bipolar-disorder-related-conditions-diagnosis",
+  "title": "Bipolar Disorder and Related Conditions: How They’re Diagnosed and Told Apart",
+  "source": "bpHope",
+  "published": "2026-12-04T21:38:14+00:00",
+  "focus": [
+   "Bipolar disorder"
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "category": 4,
+  "url": "https://www.pewresearch.org/short-reads/2026/12/11/latter-day-saints-tend-to-have-more-children-and-atheists-and-agnostics-fewer-than-americans-overall/",
+  "norm_url": "https://pewresearch.org/short-reads/2026/12/11/latter-day-saints-tend-to-have-more-children-and-atheists-and-agnostics-fewer-than-americans-overall",
+  "title": "Latter-day Saints Tend to Have More Children, and Atheists and Agnostics Fewer, Than Americans Overall",
+  "source": "Pew Research Center",
+  "published": "2026-12-11T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-16",
+  "category": 5,
+  "url": "https://www.skeptic.org.uk/2026/12/new-study-finds-serious-problems-in-studies-about-herbal-medicine-and-nutritional-supplements/",
+  "norm_url": "https://skeptic.org.uk/2026/12/new-study-finds-serious-problems-in-studies-about-herbal-medicine-and-nutritional-supplements",
+  "title": "New study finds serious problems in studies about herbal medicine and nutritional supplements - The Skeptic",
+  "source": "The Skeptic",
+  "published": "2026-12-09T10:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-16",
+  "category": 6,
+  "url": "https://www.psychologytoday.com/us/blog/meet-catch-and-keep/202612/talking-about-money-goes-better-than-couples-expect",
+  "norm_url": "https://psychologytoday.com/us/blog/meet-catch-and-keep/202612/talking-about-money-goes-better-than-couples-expect",
+  "title": "Talking About Money Goes Better Than Couples Expect",
+  "source": "Psychology Today",
+  "published": "2026-12-14T22:21:52+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-16",
+  "category": 7,
+  "url": "https://hechingerreport.org/proof-points-ai-chatbots-teachers/",
+  "norm_url": "https://hechingerreport.org/proof-points-ai-chatbots-teachers",
+  "title": "First major US study of AI chatbots for teachers shows test scores increased in the districts that purchased them",
+  "source": "The Hechinger Report",
+  "published": "2026-12-14T11:00:00+00:00",
+  "focus": []
  }
 ]
