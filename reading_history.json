@@ -2655,11 +2655,11 @@
  {
   "date": "2026-12-15",
   "category": 1,
-  "url": "https://www.sciencedaily.com/releases/2026/12/261212222006.htm",
-  "norm_url": "https://sciencedaily.com/releases/2026/12/261212222006.htm",
-  "title": "Creatine may help build muscle and strength even without exercise",
+  "url": "https://www.sciencedaily.com/releases/2026/12/261214013840.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/12/261214013840.htm",
+  "title": "5 things Stanford scientists say you’re getting wrong about protein",
   "source": "ScienceDaily",
-  "published": "2026-12-13T05:47:39+00:00",
+  "published": "2026-12-14T10:31:34+00:00",
   "focus": []
  },
  {
@@ -2675,33 +2675,33 @@
  {
   "date": "2026-12-15",
   "category": 3,
-  "url": "https://www.psychiatrictimes.com/view/samuel-neuhut-md-on-bipolar-depression-lithium-and-first-episode-psychosis",
-  "norm_url": "https://psychiatrictimes.com/view/samuel-neuhut-md-on-bipolar-depression-lithium-and-first-episode-psychosis",
-  "title": "<![CDATA[Samuel Neuhut, MD, on Bipolar Depression, Lithium, and First-Episode Psychosis]]>",
-  "source": "Psychiatric Times",
-  "published": "2026-12-10T17:54:11+00:00",
+  "url": "https://neurosciencenews.com/molecular-signatures-autism-genes-31215/",
+  "norm_url": "https://neurosciencenews.com/molecular-signatures-autism-genes-31215",
+  "title": "Converging Molecular Signatures of Autism Genes in the Brain",
+  "source": "Neuroscience News",
+  "published": "2026-09-17T21:47:55+00:00",
   "focus": [
-   "Bipolar disorder"
+   "Autism"
   ]
  },
  {
   "date": "2026-12-15",
   "category": 4,
-  "url": "https://www.pewresearch.org/short-reads/2026/12/11/latter-day-saints-tend-to-have-more-children-and-atheists-and-agnostics-fewer-than-americans-overall/",
-  "norm_url": "https://pewresearch.org/short-reads/2026/12/11/latter-day-saints-tend-to-have-more-children-and-atheists-and-agnostics-fewer-than-americans-overall",
-  "title": "Latter-day Saints Tend to Have More Children, and Atheists and Agnostics Fewer, Than Americans Overall",
+  "url": "https://www.pewresearch.org/short-reads/2026/12/07/the-share-of-americans-who-get-news-from-ai-chatbots-has-ticked-up-since-2025/",
+  "norm_url": "https://pewresearch.org/short-reads/2026/12/07/the-share-of-americans-who-get-news-from-ai-chatbots-has-ticked-up-since-2025",
+  "title": "The Share of Americans Who Get News From AI Chatbots Has Ticked Up Since 2025",
   "source": "Pew Research Center",
-  "published": "2026-12-11T00:00:00+00:00",
+  "published": "2026-12-07T00:00:00+00:00",
   "focus": []
  },
  {
   "date": "2026-12-15",
   "category": 5,
-  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13706724/",
-  "norm_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13706724",
-  "title": "Clinical Evidence of Orally Administered Herbal Preparations for Supportive Cancer Care: A PRISMA Systematic Review of Randomized Clinical Trials (1990–2026) - PMC",
-  "source": "pmc.ncbi.nlm.nih.gov",
-  "published": "2026-12-01T00:00:00+00:00",
+  "url": "https://medshadow.org/integrative-health/non-drug-supplements/supplement-stacking-liver-damage/",
+  "norm_url": "https://medshadow.org/integrative-health/non-drug-supplements/supplement-stacking-liver-damage",
+  "title": "The Supplement Boom Is Fueling a Quiet Rise in Liver Injuries - MedShadow Foundation",
+  "source": "MedShadow Foundation",
+  "published": "2026-10-08T15:12:01+00:00",
   "focus": []
  },
  {
