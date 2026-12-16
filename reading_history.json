@@ -2727,9 +2727,9 @@
  {
   "date": "2026-12-16",
   "category": 1,
-  "url": "https://theconversation.com/fda-approves-first-blood-test-to-detect-over-50-cancers-but-caveats-about-its-effectiveness-remain-299244",
-  "norm_url": "https://theconversation.com/fda-approves-first-blood-test-to-detect-over-50-cancers-but-caveats-about-its-effectiveness-remain-299244",
-  "title": "FDA approves first blood test to detect over 50 cancers – but caveats about its effectiveness remain",
+  "url": "https://theconversation.com/brain-training-hacks-promise-to-prevent-cognitive-decline-heres-what-the-science-says-298026",
+  "norm_url": "https://theconversation.com/brain-training-hacks-promise-to-prevent-cognitive-decline-heres-what-the-science-says-298026",
+  "title": "Brain-training hacks promise to prevent cognitive decline – here’s what the science says",
   "source": "The Conversation",
   "published": "2026-12-15T00:00:00+00:00",
   "focus": []
@@ -2747,53 +2747,54 @@
  {
   "date": "2026-12-16",
   "category": 3,
-  "url": "https://www.bphope.com/bipolar-disorder-related-conditions-diagnosis/",
-  "norm_url": "https://bphope.com/bipolar-disorder-related-conditions-diagnosis",
-  "title": "Bipolar Disorder and Related Conditions: How They’re Diagnosed and Told Apart",
+  "url": "https://www.bphope.com/surprising-medications-and-supplements-that-could-trigger-or-worsen-bipolar-disorder/",
+  "norm_url": "https://bphope.com/surprising-medications-and-supplements-that-could-trigger-or-worsen-bipolar-disorder",
+  "title": "Medications That Can Trigger Mania or Worsen Bipolar Disorder",
   "source": "bpHope",
-  "published": "2026-12-04T21:38:14+00:00",
+  "published": "2026-12-14T18:11:20+00:00",
   "focus": [
+   "ADHD",
    "Bipolar disorder"
   ]
  },
  {
   "date": "2026-12-16",
   "category": 4,
-  "url": "https://www.pewresearch.org/short-reads/2026/12/11/latter-day-saints-tend-to-have-more-children-and-atheists-and-agnostics-fewer-than-americans-overall/",
-  "norm_url": "https://pewresearch.org/short-reads/2026/12/11/latter-day-saints-tend-to-have-more-children-and-atheists-and-agnostics-fewer-than-americans-overall",
-  "title": "Latter-day Saints Tend to Have More Children, and Atheists and Agnostics Fewer, Than Americans Overall",
-  "source": "Pew Research Center",
-  "published": "2026-12-11T00:00:00+00:00",
+  "url": "https://www.psychologytoday.com/us/blog/tiktalk-therapy/202612/is-tiktok-the-new-dsm-what-online-diagnoses-get-wrong",
+  "norm_url": "https://psychologytoday.com/us/blog/tiktalk-therapy/202612/is-tiktok-the-new-dsm-what-online-diagnoses-get-wrong",
+  "title": "Is TikTok the New DSM? What Online Diagnoses Get Wrong",
+  "source": "Psychology Today",
+  "published": "2026-12-15T22:25:27+00:00",
   "focus": []
  },
  {
   "date": "2026-12-16",
   "category": 5,
-  "url": "https://www.skeptic.org.uk/2026/12/new-study-finds-serious-problems-in-studies-about-herbal-medicine-and-nutritional-supplements/",
-  "norm_url": "https://skeptic.org.uk/2026/12/new-study-finds-serious-problems-in-studies-about-herbal-medicine-and-nutritional-supplements",
-  "title": "New study finds serious problems in studies about herbal medicine and nutritional supplements - The Skeptic",
-  "source": "The Skeptic",
-  "published": "2026-12-09T10:00:00+00:00",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13706724/",
+  "norm_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13706724",
+  "title": "Clinical Evidence of Orally Administered Herbal Preparations for Supportive Cancer Care: A PRISMA Systematic Review of Randomized Clinical Trials (1990–2026) - PMC",
+  "source": "pmc.ncbi.nlm.nih.gov",
+  "published": "2026-12-01T00:00:00+00:00",
   "focus": []
  },
  {
   "date": "2026-12-16",
   "category": 6,
-  "url": "https://www.psychologytoday.com/us/blog/meet-catch-and-keep/202612/talking-about-money-goes-better-than-couples-expect",
-  "norm_url": "https://psychologytoday.com/us/blog/meet-catch-and-keep/202612/talking-about-money-goes-better-than-couples-expect",
-  "title": "Talking About Money Goes Better Than Couples Expect",
+  "url": "https://www.psychologytoday.com/us/blog/fulfillment-at-any-age/202612/8-signals-that-a-partner-is-just-not-that-into-you",
+  "norm_url": "https://psychologytoday.com/us/blog/fulfillment-at-any-age/202612/8-signals-that-a-partner-is-just-not-that-into-you",
+  "title": "8 Signals That a Partner Is Just Not That Into You",
   "source": "Psychology Today",
-  "published": "2026-12-14T22:21:52+00:00",
+  "published": "2026-12-15T15:42:21+00:00",
   "focus": []
  },
  {
   "date": "2026-12-16",
   "category": 7,
-  "url": "https://hechingerreport.org/proof-points-ai-chatbots-teachers/",
-  "norm_url": "https://hechingerreport.org/proof-points-ai-chatbots-teachers",
-  "title": "First major US study of AI chatbots for teachers shows test scores increased in the districts that purchased them",
-  "source": "The Hechinger Report",
-  "published": "2026-12-14T11:00:00+00:00",
+  "url": "https://www.psychologytoday.com/us/blog/beyond-the-screen-time-debate/202612/its-10-pm-do-you-know-what-your-children-are-asking-ai",
+  "norm_url": "https://psychologytoday.com/us/blog/beyond-the-screen-time-debate/202612/its-10-pm-do-you-know-what-your-children-are-asking-ai",
+  "title": "It’s 10 p.m. Do You Know What Your Children Are Asking AI?",
+  "source": "Psychology Today",
+  "published": "2026-12-15T19:17:42+00:00",
   "focus": []
  }
 ]
