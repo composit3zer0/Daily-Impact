@@ -2796,5 +2796,67 @@
   "source": "Psychology Today",
   "published": "2026-12-15T19:17:42+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-12-17",
+  "category": 1,
+  "url": "https://theconversation.com/lifting-weights-could-help-keep-your-brain-healthy-as-you-age-296765",
+  "norm_url": "https://theconversation.com/lifting-weights-could-help-keep-your-brain-healthy-as-you-age-296765",
+  "title": "Lifting weights could help keep your brain healthy as you age",
+  "source": "The Conversation",
+  "published": "2026-12-16T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-17",
+  "category": 3,
+  "url": "https://www.additudemag.com/how-to-improve-memory-prevent-dementia-adhd/",
+  "norm_url": "https://additudemag.com/how-to-improve-memory-prevent-dementia-adhd",
+  "title": "13 Ways to Maintain Mental Acuity As You Age with ADHD",
+  "source": "ADDitude",
+  "published": "2026-12-15T22:42:46+00:00",
+  "focus": [
+   "ADHD"
+  ]
+ },
+ {
+  "date": "2026-12-17",
+  "category": 4,
+  "url": "https://www.pewresearch.org/short-reads/2026/12/11/latter-day-saints-tend-to-have-more-children-and-atheists-and-agnostics-fewer-than-americans-overall/",
+  "norm_url": "https://pewresearch.org/short-reads/2026/12/11/latter-day-saints-tend-to-have-more-children-and-atheists-and-agnostics-fewer-than-americans-overall",
+  "title": "Latter-day Saints Tend to Have More Children, and Atheists and Agnostics Fewer, Than Americans Overall",
+  "source": "Pew Research Center",
+  "published": "2026-12-11T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-17",
+  "category": 5,
+  "url": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2026.1903096/full",
+  "norm_url": "https://frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2026.1903096/full",
+  "title": "Frontiers | Efficacy and safety of selected Chinese herbal medicine preparations in treating carotid atherosclerosis: a systematic review and meta-analyses",
+  "source": "Frontiers",
+  "published": "2026-10-02T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-17",
+  "category": 6,
+  "url": "https://www.psychologytoday.com/us/blog/meet-catch-and-keep/202612/womens-phone-use-predicts-worse-relationship-quality",
+  "norm_url": "https://psychologytoday.com/us/blog/meet-catch-and-keep/202612/womens-phone-use-predicts-worse-relationship-quality",
+  "title": "Women's Phone Use Predicts Worse Relationship Quality",
+  "source": "Psychology Today",
+  "published": "2026-12-16T18:34:02+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-17",
+  "category": 7,
+  "url": "https://www.psychologytoday.com/us/blog/surrey-minds/202612/how-universal-is-child-development-really",
+  "norm_url": "https://psychologytoday.com/us/blog/surrey-minds/202612/how-universal-is-child-development-really",
+  "title": "How Universal Is Child Development, Really?",
+  "source": "Psychology Today",
+  "published": "2026-12-16T14:40:11+00:00",
+  "focus": []
  }
 ]
