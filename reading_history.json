@@ -2809,6 +2809,16 @@
  },
  {
   "date": "2026-12-17",
+  "category": 2,
+  "url": "https://exploringhealth.org/2026/11/27/the-faith-factor/",
+  "norm_url": "https://exploringhealth.org/2026/11/27/the-faith-factor",
+  "title": "The Faith Factor",
+  "source": "Exploring Health",
+  "published": "2026-11-27T13:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-17",
   "category": 3,
   "url": "https://www.additudemag.com/how-to-improve-memory-prevent-dementia-adhd/",
   "norm_url": "https://additudemag.com/how-to-improve-memory-prevent-dementia-adhd",
@@ -2822,21 +2832,11 @@
  {
   "date": "2026-12-17",
   "category": 4,
-  "url": "https://www.pewresearch.org/short-reads/2026/12/11/latter-day-saints-tend-to-have-more-children-and-atheists-and-agnostics-fewer-than-americans-overall/",
-  "norm_url": "https://pewresearch.org/short-reads/2026/12/11/latter-day-saints-tend-to-have-more-children-and-atheists-and-agnostics-fewer-than-americans-overall",
-  "title": "Latter-day Saints Tend to Have More Children, and Atheists and Agnostics Fewer, Than Americans Overall",
+  "url": "https://www.pewresearch.org/short-reads/2026/11/18/islam-will-soon-be-the-worlds-largest-religion-but-christianity-will-keep-growing-too/",
+  "norm_url": "https://pewresearch.org/short-reads/2026/11/18/islam-will-soon-be-the-worlds-largest-religion-but-christianity-will-keep-growing-too",
+  "title": "Islam Will Soon Be the World’s Largest Religion, but Christianity Will Keep Growing Too",
   "source": "Pew Research Center",
-  "published": "2026-12-11T00:00:00+00:00",
-  "focus": []
- },
- {
-  "date": "2026-12-17",
-  "category": 5,
-  "url": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2026.1903096/full",
-  "norm_url": "https://frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2026.1903096/full",
-  "title": "Frontiers | Efficacy and safety of selected Chinese herbal medicine preparations in treating carotid atherosclerosis: a systematic review and meta-analyses",
-  "source": "Frontiers",
-  "published": "2026-10-02T00:00:00+00:00",
+  "published": "2026-11-18T14:48:44+00:00",
   "focus": []
  },
  {
