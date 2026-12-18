@@ -2858,5 +2858,78 @@
   "source": "Psychology Today",
   "published": "2026-12-16T14:40:11+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-12-18",
+  "category": 1,
+  "url": "https://theconversation.com/new-heart-disease-guidelines-change-how-doctors-calculate-risk-and-how-you-can-lower-it-299315",
+  "norm_url": "https://theconversation.com/new-heart-disease-guidelines-change-how-doctors-calculate-risk-and-how-you-can-lower-it-299315",
+  "title": "New heart disease guidelines change how doctors calculate risk – and how you can lower it",
+  "source": "The Conversation",
+  "published": "2026-12-17T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-18",
+  "category": 2,
+  "url": "https://aeon.co/essays/how-the-heavens-gate-cult-survived-its-own-mass-suicide",
+  "norm_url": "https://aeon.co/essays/how-the-heavens-gate-cult-survived-its-own-mass-suicide",
+  "title": "The afterlife of certainty",
+  "source": "Aeon",
+  "published": "2026-12-17T11:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-18",
+  "category": 3,
+  "url": "https://psyche.co/ideas/the-popular-idea-of-masked-autism-and-adhd-doesnt-add-up",
+  "norm_url": "https://psyche.co/ideas/the-popular-idea-of-masked-autism-and-adhd-doesnt-add-up",
+  "title": "The popular idea of ‘masked’ autism and ADHD doesn’t add up",
+  "source": "Psyche",
+  "published": "2026-12-17T11:00:00+00:00",
+  "focus": [
+   "Autism",
+   "ADHD"
+  ]
+ },
+ {
+  "date": "2026-12-18",
+  "category": 4,
+  "url": "https://www.meer.com/en/111407-social-media-enters-the-attention-recession",
+  "norm_url": "https://meer.com/en/111407-social-media-enters-the-attention-recession",
+  "title": "Social media enters the attention recession",
+  "source": "Meer",
+  "published": "2026-12-12T11:00:56+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-18",
+  "category": 5,
+  "url": "https://kffhealthnews.org/aging/dementia-supplements-brain-memory-unproven-older-people-rfk-oz-fda-neuroscience/",
+  "norm_url": "https://kffhealthnews.org/aging/dementia-supplements-brain-memory-unproven-older-people-rfk-oz-fda-neuroscience",
+  "title": "Dementia Fears Fuel an $11B Global Market for Unproven Brain Supplements",
+  "source": "KFF Health News",
+  "published": "2026-12-15T10:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-18",
+  "category": 6,
+  "url": "https://www.psychologytoday.com/us/blog/hidden-desires/202612/why-you-feel-lonely-at-christmas-even-when-youre-not-alone",
+  "norm_url": "https://psychologytoday.com/us/blog/hidden-desires/202612/why-you-feel-lonely-at-christmas-even-when-youre-not-alone",
+  "title": "Why You Feel Lonely at Christmas Even When You're Not Alone",
+  "source": "Psychology Today",
+  "published": "2026-12-17T20:45:32+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-18",
+  "category": 7,
+  "url": "https://hechingerreport.org/turning-back-the-clock-on-screens-in-school/",
+  "norm_url": "https://hechingerreport.org/turning-back-the-clock-on-screens-in-school",
+  "title": "Turning back the clock on screens in school",
+  "source": "The Hechinger Report",
+  "published": "2026-12-16T06:00:00+00:00",
+  "focus": []
  }
 ]
