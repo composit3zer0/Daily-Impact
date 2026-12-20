@@ -3003,5 +3003,77 @@
   "source": "Greater Good Magazine",
   "published": "2026-12-14T17:41:00+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-12-20",
+  "category": 1,
+  "url": "https://www.sciencedaily.com/releases/2026/12/261216074037.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/12/261216074037.htm",
+  "title": "Scientists reveal the hidden cost of losing weight too quickly",
+  "source": "ScienceDaily",
+  "published": "2026-12-18T13:09:37+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-20",
+  "category": 2,
+  "url": "https://psyche.co/turning-points/how-horse-riding-opened-me-up-to-a-new-form-of-spirituality",
+  "norm_url": "https://psyche.co/turning-points/how-horse-riding-opened-me-up-to-a-new-form-of-spirituality",
+  "title": "Horseback spirituality",
+  "source": "Psyche",
+  "published": "2026-12-15T11:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-20",
+  "category": 3,
+  "url": "https://www.psychologytoday.com/us/blog/to-end-human-trafficking/202612/ptsd-the-alarm-that-never-switches-off",
+  "norm_url": "https://psychologytoday.com/us/blog/to-end-human-trafficking/202612/ptsd-the-alarm-that-never-switches-off",
+  "title": "The Alarm That Never Switches Off",
+  "source": "Psychology Today",
+  "published": "2026-12-19T17:14:44+00:00",
+  "focus": [
+   "PTSD"
+  ]
+ },
+ {
+  "date": "2026-12-20",
+  "category": 4,
+  "url": "https://theconversation.com/gta-6-could-video-games-be-helping-to-normalise-steroid-use-297789",
+  "norm_url": "https://theconversation.com/gta-6-could-video-games-be-helping-to-normalise-steroid-use-297789",
+  "title": "GTA 6: could video games be helping to normalise steroid use?",
+  "source": "The Conversation",
+  "published": "2026-12-11T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-20",
+  "category": 5,
+  "url": "https://www.sciencedaily.com/releases/2026/12/261213004709.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/12/261213004709.htm",
+  "title": "Ancient Romans may have loved this mysterious plant into extinction",
+  "source": "ScienceDaily",
+  "published": "2026-12-18T12:08:57+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-20",
+  "category": 6,
+  "url": "https://www.psychologytoday.com/us/blog/in-the-name-of-love/202612/in-praise-of-taking-your-partners-love-for-granted",
+  "norm_url": "https://psychologytoday.com/us/blog/in-the-name-of-love/202612/in-praise-of-taking-your-partners-love-for-granted",
+  "title": "In Praise of Taking Your Partner’s Love for Granted",
+  "source": "Psychology Today",
+  "published": "2026-12-19T15:46:08+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-20",
+  "category": 7,
+  "url": "https://www.additudemag.com/iron-deficiency-serum-ferritin-adhd-children/",
+  "norm_url": "https://additudemag.com/iron-deficiency-serum-ferritin-adhd-children",
+  "title": "Iron Deficiency Studies: Serum Ferritin Levels Lower in Kids with ADHD",
+  "source": "ADDitude",
+  "published": "2026-12-16T18:52:32+00:00",
+  "focus": []
  }
 ]
