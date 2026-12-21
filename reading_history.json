@@ -3075,5 +3075,77 @@
   "source": "ADDitude",
   "published": "2026-12-16T18:52:32+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-12-21",
+  "category": 1,
+  "url": "https://www.sciencedaily.com/releases/2026/12/261212222006.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/12/261212222006.htm",
+  "title": "Creatine may help build muscle and strength even without exercise",
+  "source": "ScienceDaily",
+  "published": "2026-12-13T05:47:39+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-21",
+  "category": 2,
+  "url": "https://www.lionsroar.com/the-story-i-almost-took-home/",
+  "norm_url": "https://lionsroar.com/the-story-i-almost-took-home",
+  "title": "The Story I Almost Took Home",
+  "source": "Lion's Roar",
+  "published": "2026-12-02T18:47:40+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-21",
+  "category": 3,
+  "url": "https://neurosciencenews.com/brain-blood-vessels-autism-behaviors-31271/",
+  "norm_url": "https://neurosciencenews.com/brain-blood-vessels-autism-behaviors-31271",
+  "title": "Restoring Brain Blood Vessels Reverses Autism-Related Behaviors in Mice",
+  "source": "Neuroscience News",
+  "published": "2026-09-30T16:40:26+00:00",
+  "focus": [
+   "Autism"
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "category": 4,
+  "url": "https://www.thestar.com.my/lifestyle/living/2026/10/09/why-gen-z-feels-lonely-despite-being-digitally-connected",
+  "norm_url": "https://thestar.com.my/lifestyle/living/2026/10/09/why-gen-z-feels-lonely-despite-being-digitally-connected",
+  "title": "Why Gen Z feels lonely despite being digitally connected",
+  "source": "The Star",
+  "published": "2026-10-09T02:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-21",
+  "category": 5,
+  "url": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2026.1903096/full",
+  "norm_url": "https://frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2026.1903096/full",
+  "title": "Frontiers | Efficacy and safety of selected Chinese herbal medicine preparations in treating carotid atherosclerosis: a systematic review and meta-analyses",
+  "source": "Frontiers",
+  "published": "2026-10-02T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-21",
+  "category": 6,
+  "url": "https://www.psychologytoday.com/us/blog/authenticity-101/202612/10-ways-to-be-the-best-long-term-partner-possible",
+  "norm_url": "https://psychologytoday.com/us/blog/authenticity-101/202612/10-ways-to-be-the-best-long-term-partner-possible",
+  "title": "10 Ways to Be the Best Long-Term Partner Possible",
+  "source": "Psychology Today",
+  "published": "2026-12-19T17:50:25+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-21",
+  "category": 7,
+  "url": "https://www.npr.org/2026/12/19/nx-s1-6079845/ai-toys-and-why-child-development-experts-are-concerned-about-them",
+  "norm_url": "https://npr.org/2026/12/19/nx-s1-6079845/ai-toys-and-why-child-development-experts-are-concerned-about-them",
+  "title": "AI toys and why child development experts are concerned about them",
+  "source": "NPR Shots",
+  "published": "2026-12-19T22:27:14+00:00",
+  "focus": []
  }
 ]
