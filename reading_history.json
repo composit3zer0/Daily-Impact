@@ -3147,5 +3147,77 @@
   "source": "NPR Shots",
   "published": "2026-12-19T22:27:14+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-12-22",
+  "category": 1,
+  "url": "https://theconversation.com/genes-might-determine-which-diet-is-best-for-your-brain-299142",
+  "norm_url": "https://theconversation.com/genes-might-determine-which-diet-is-best-for-your-brain-299142",
+  "title": "Genes might determine which diet is best for your brain",
+  "source": "The Conversation",
+  "published": "2026-12-21T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-22",
+  "category": 2,
+  "url": "https://www.lionsroar.com/8-essential-zen-books/",
+  "norm_url": "https://lionsroar.com/8-essential-zen-books",
+  "title": "8 Essential Zen Books",
+  "source": "Lion's Roar",
+  "published": "2026-12-13T23:42:39+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-22",
+  "category": 3,
+  "url": "https://www.bphope.com/bipolar-anger-causes-triggers-management/",
+  "norm_url": "https://bphope.com/bipolar-anger-causes-triggers-management",
+  "title": "Bipolar Anger: Causes, Triggers, and How to Manage It",
+  "source": "bpHope",
+  "published": "2026-12-07T21:48:12+00:00",
+  "focus": [
+   "Bipolar disorder"
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "category": 4,
+  "url": "https://restofworld.org/2026/openai-chatgpt-lebanon-teen-suicide-lawsuit/",
+  "norm_url": "https://restofworld.org/2026/openai-chatgpt-lebanon-teen-suicide-lawsuit",
+  "title": "OpenAI faces first lawsuit over teen suicide outside the U.S.",
+  "source": "Rest of World",
+  "published": "2026-12-21T11:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-22",
+  "category": 5,
+  "url": "https://www.sciencedaily.com/releases/2026/12/261218015847.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/12/261218015847.htm",
+  "title": "Japanese scientists discover a powerful anti-aging compound in aged garlic",
+  "source": "ScienceDaily",
+  "published": "2026-12-20T03:56:33+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-22",
+  "category": 6,
+  "url": "https://psyche.co/turning-points/id-long-mistaken-intensity-for-love-then-ronz-walked-in",
+  "norm_url": "https://psyche.co/turning-points/id-long-mistaken-intensity-for-love-then-ronz-walked-in",
+  "title": "Still attached",
+  "source": "Psyche",
+  "published": "2026-12-21T11:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-22",
+  "category": 7,
+  "url": "https://www.psychologytoday.com/us/blog/mind-blown/202612/why-remember-when-time-builds-better-emotional-regulation",
+  "norm_url": "https://psychologytoday.com/us/blog/mind-blown/202612/why-remember-when-time-builds-better-emotional-regulation",
+  "title": "Why \"Remember When?\" Time Builds Better Emotional Regulation",
+  "source": "Psychology Today",
+  "published": "2026-12-21T22:45:10+00:00",
+  "focus": []
  }
 ]
