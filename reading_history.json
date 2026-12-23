@@ -3219,5 +3219,67 @@
   "source": "Psychology Today",
   "published": "2026-12-21T22:45:10+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-12-23",
+  "category": 1,
+  "url": "https://www.sciencedaily.com/releases/2026/12/261215075926.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/12/261215075926.htm",
+  "title": "Losing muscle as you age could signal a 42% higher risk of dementia",
+  "source": "ScienceDaily",
+  "published": "2026-12-21T12:23:15+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-23",
+  "category": 2,
+  "url": "https://www.lionsroar.com/a-buddhist-reading-of-a-christmas-carol/",
+  "norm_url": "https://lionsroar.com/a-buddhist-reading-of-a-christmas-carol",
+  "title": "A Buddhist Reading of “A Christmas Carol”",
+  "source": "Lion's Roar",
+  "published": "2026-12-20T17:04:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-23",
+  "category": 3,
+  "url": "https://www.additudemag.com/dopamine-and-adhd-in-brain/",
+  "norm_url": "https://additudemag.com/dopamine-and-adhd-in-brain",
+  "title": "A Primer on Dopamine and the ADHD Brain",
+  "source": "ADDitude",
+  "published": "2026-12-12T00:01:49+00:00",
+  "focus": [
+   "ADHD"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "category": 4,
+  "url": "https://www.pewresearch.org/short-reads/2026/12/21/since-2016-americans-have-become-much-less-likely-to-say-they-closely-follow-the-news/",
+  "norm_url": "https://pewresearch.org/short-reads/2026/12/21/since-2016-americans-have-become-much-less-likely-to-say-they-closely-follow-the-news",
+  "title": "Since 2016, Americans Have Become Much Less Likely to Say They Closely Follow the News",
+  "source": "Pew Research Center",
+  "published": "2026-12-21T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-23",
+  "category": 6,
+  "url": "https://www.gottman.com/blog/what-if-we-focused-on-pleasure-instead-of-desire/",
+  "norm_url": "https://gottman.com/blog/what-if-we-focused-on-pleasure-instead-of-desire",
+  "title": "What If We Focused on Pleasure Instead of Desire?",
+  "source": "The Gottman Institute",
+  "published": "2026-12-22T20:33:34+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-23",
+  "category": 7,
+  "url": "https://www.psychologytoday.com/us/blog/the-livewire/202612/why-is-sleep-training-advice-so-critical-of-parents",
+  "norm_url": "https://psychologytoday.com/us/blog/the-livewire/202612/why-is-sleep-training-advice-so-critical-of-parents",
+  "title": "Why Is Sleep Training Advice So Critical of Parents?",
+  "source": "Psychology Today",
+  "published": "2026-12-22T21:30:06+00:00",
+  "focus": []
  }
 ]

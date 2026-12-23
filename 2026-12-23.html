@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Daily Impact — 23 December 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Georgia, serif;
+      background: #0a0e16 url('mainbg.png') no-repeat center center fixed;
+      background-size: cover;
+      color: #edeff2;
+      min-height: 100vh;
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 10, 5, 0.62);
+      z-index: 0;
+    }
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+    .masthead {
+      text-align: center;
+      padding: 48px 24px 36px;
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+      margin-bottom: 40px;
+    }
+    .masthead h1 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #c9a84c;
+      text-transform: uppercase;
+    }
+    .masthead .dateline {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      color: #7ecfd4;
+      text-transform: uppercase;
+    }
+    .masthead .tagline {
+      margin-top: 14px;
+      font-size: 0.95rem;
+      color: #8a9bb0;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+    .card {
+      background: rgba(12, 16, 8, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 14px;
+      padding: 32px 36px;
+      margin-bottom: 28px;
+    }
+    .section-header {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #c9a84c;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+    .news-scroll {
+      display: block;
+      max-height: 600px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+    .news-scroll::-webkit-scrollbar { width: 4px; }
+    .news-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); border-radius: 2px; }
+    .news-scroll::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.35); border-radius: 2px; }
+    .story { display: block; margin-bottom: 32px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .story:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .story-title { font-size: 1.1rem; font-weight: 700; color: #edeff2; line-height: 1.4; margin-bottom: 10px; }
+    .story-summary { font-size: 0.95rem; color: #b0bcc8; line-height: 1.7; margin-bottom: 10px; }
+    .story-impact { font-size: 0.92rem; color: #b8c8d0; line-height: 1.6; margin-bottom: 8px; font-style: normal; }
+    .story-impact strong { color: #c9a84c; font-style: normal; font-weight: 700; }
+    .story-personal { font-size: 0.92rem; color: #b8c8d0; line-height: 1.6; margin-bottom: 12px; font-style: normal; }
+    .story-personal strong { color: #c9a84c; font-style: normal; font-weight: 700; }
+    .story-source a { font-size: 0.82rem; color: #c9a84c; text-decoration: none; letter-spacing: 0.05em; }
+    .story-source a:hover { color: #7ecfd4; text-decoration: underline; }
+    .subsection-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #7ecfd4;
+      margin: 28px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(126,207,212,0.2);
+    }
+    .editorial-note { font-style: italic; font-size: 0.88rem; color: #6b7a8d; margin-bottom: 20px; line-height: 1.6; }
+    .editorial-scroll {
+      display: block;
+      max-height: 420px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+    .editorial-scroll::-webkit-scrollbar { width: 4px; }
+    .editorial-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); border-radius: 2px; }
+    .editorial-scroll::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.35); border-radius: 2px; }
+    .chat-message {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 22px;
+      width: 100%;
+    }
+    .chat-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid rgba(201,168,76,0.35);
+      flex-shrink: 0;
+      object-fit: cover;
+      background: rgba(201,168,76,0.1);
+    }
+    .chat-bubble { flex: 1; min-width: 0; }
+    .chat-name {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #c9a84c;
+      margin-bottom: 5px;
+    }
+    .chat-text {
+      font-size: 0.96rem;
+      color: #cdd5de;
+      line-height: 1.75;
+      background: rgba(255,255,255,0.04);
+      padding: 12px 16px;
+      border-radius: 0 12px 12px 12px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .dhamma-body { font-size: 0.97rem; color: #cdd5de; line-height: 1.85; }
+    .dhamma-body p { margin-bottom: 20px; }
+    .sutta-ref { margin-top: 28px; padding: 16px 20px; background: rgba(126,207,212,0.06); border-left: 3px solid #7ecfd4; border-radius: 0 8px 8px 0; font-size: 0.88rem; color: #8a9bb0; }
+    .sutta-ref a { color: #7ecfd4; text-decoration: none; }
+    .sutta-ref a:hover { text-decoration: underline; }
+    .reflection-body { font-size: 0.97rem; color: #cdd5de; line-height: 1.85; }
+    .reflection-body p { margin-bottom: 16px; }
+    .reflection-prompt {
+      margin-top: 20px;
+      font-style: italic;
+      font-size: 0.93rem;
+      color: #7ecfd4;
+      border-left: 3px solid rgba(201,168,76,0.4);
+      padding-left: 16px;
+      line-height: 1.7;
+    }
+    @media (max-width: 600px) {
+      .card { padding: 24px 20px; }
+      .page { padding: 24px 16px 60px; }
+      .chat-avatar { width: 38px; height: 38px; }
+    }
+  </style>
+<style>.story-date { font-size: 0.78rem; color: #7ecfd4; letter-spacing: 0.05em; margin-bottom: 8px; }</style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="page">
+    <div class="masthead">
+      <h1>The Daily Impact</h1>
+      <div class="dateline">Wednesday, 23 December 2026 · Bangkok</div>
+      <div class="tagline">Strategic intelligence for decision-makers, investors, innovators and mobile professionals.</div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">News</div>
+      <div class="news-scroll">
+
+        <div class="story">
+          <div class="story-title">Brent jumps 3.6% to near $94 as Wall Street slips and Asian shares diverge</div>
+          <div class="story-date" data-published="2026-12-23T03:36+07:00" data-kind="market">Published 23 Dec 2026, 03:36 Bangkok</div>
+          <div class="story-summary">Brent crude rose 3.6% to US$93.88 a barrel and WTI gained 3.5% to US$84.52 in early Australian trade. On Wall Street, the S&P 500 fell 0.4% and the Nasdaq dropped 1.1%, while the Dow was flat. Australia's ASX 200 climbed 1.0% to 8,977 points.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Energy is repricing risk again while the Gulf conflict continues, and tech-heavy indices are absorbing the shock more heavily than broad ones.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Fuel, freight and flight costs are likely to rise early in 2027, so check your travel and logistics budgets. If you hold growth-heavy portfolios, a diversified energy hedge may deserve a second look.</div>
+          <div class="story-source"><a href="https://abc.net.au/news/2026-12-23/asx-markets-business-live-news/107530044" target="_blank" rel="noopener noreferrer">ABC News (Australia)</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Gold slips 0.8% to $3,589 while Bitcoin rebounds 7.5% to $48,346</div>
+          <div class="story-date" data-published="2026-12-23T03:36+07:00" data-kind="market">Published 23 Dec 2026, 03:36 Bangkok</div>
+          <div class="story-summary">Spot gold fell 0.8% to about US$3,589 an ounce in the same ABC markets report. Bitcoin moved the other way, rising 7.5% to US$48,346. Moves of this size in a single session show how unevenly capital is flowing between traditional havens and digital assets.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Gold and Bitcoin are diverging on the same day that oil is rising. That undercuts any simple "haven" narrative and signals thin, headline-driven liquidity into year-end.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Holiday liquidity is thin, so avoid large market orders and set limit prices. If you keep operating funds in volatile assets, consider holding a fiat or stablecoin buffer to cover a few months of expenses.</div>
+          <div class="story-source"><a href="https://abc.net.au/news/2026-12-23/asx-markets-business-live-news/107530044" target="_blank" rel="noopener noreferrer">ABC News (Australia)</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Khamenei adviser vows Iraq drone strike on Iranians will not go "unanswered"</div>
+          <div class="story-date" data-published="2026-12-22T10:31+07:00" data-kind="general">Published 22 Dec 2026, 10:31 Bangkok</div>
+          <div class="story-summary">Khaleej Times' live coverage of the US–Iran conflict reports that a drone hit a vehicle in Iraq, killing three Iranians and an Iraqi. Iraqi sources told AFP the Iranians were Revolutionary Guards members. Washington has not claimed the strike, and an adviser to Khamenei called it a "terrorist" attack that would be answered.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> A deniable strike on Iranian personnel inside Iraq widens the theatre. It also raises the odds of retaliation against US forces and Gulf energy and shipping assets.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Gulf airspace and shipping disruptions can change with little notice, so keep flexible bookings if you are routing through the region. Expect energy-cost volatility to stay in your planning assumptions.</div>
+          <div class="story-source"><a href="https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-22-2026" target="_blank" rel="noopener noreferrer">Khaleej Times</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Netanyahu says he ordered a unilateral Iran strike; Iranian chemical-weapons scientist killed by car bomb</div>
+          <div class="story-date" data-published="2026-12-22T19:00+07:00" data-kind="general">Published 22 Dec 2026, 19:00 Bangkok</div>
+          <div class="story-summary">Just Security's Early Edition, citing Axios, says Netanyahu claims he ordered a strike on Iran shortly before Israel's new government took office, which Prime Minister Gadi Eisenkot denies cancelling. Axios sources also say Reza Shahrabi Farahani, killed by a car bomb on Sunday, led Iran's chemical weapons project. No one has claimed the attack.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Disputes over who authorised what inside Israel's transition point to a policy gap toward Iran, while targeted killings keep escalation risk high.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Treat Israeli–Iranian escalation as a live tail risk for Gulf operations and energy prices. If your business depends on regional supply chains, review your contingency routes now rather than after a headline.</div>
+          <div class="story-source"><a href="https://justsecurity.org/180354/early-edition-december-22-2026" target="_blank" rel="noopener noreferrer">Just Security</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Kushner tells Europe to strike a deal with Russia before any US guarantee for Ukraine</div>
+          <div class="story-date" data-published="2026-12-22T19:00+07:00" data-kind="general">Published 22 Dec 2026, 19:00 Bangkok</div>
+          <div class="story-summary">Per Politico, cited in Just Security's briefing, US Special Envoy Jared Kushner said Europe must first agree a new security order with Russia before Washington would consider a security guarantee for Ukraine. Separately, Russia's Defense Ministry said it hit a bridge in Zaporizhzhia and cargo vessels near Chornomorsk.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Making the guarantee conditional shifts the burden of any settlement onto Europe. Continued strikes on ports and bridges threaten Black Sea grain and logistics flows.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Grain and fertiliser prices remain exposed to Black Sea disruption. If you run European operations, expect more defence and energy-security spending to shape policy and tax debates in 2027.</div>
+          <div class="story-source"><a href="https://justsecurity.org/180354/early-edition-december-22-2026" target="_blank" rel="noopener noreferrer">Just Security</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">US Congress passes sweeping controls on chip exports to China</div>
+          <div class="story-date" data-published="2026-12-22T04:59+07:00" data-kind="general">Published 22 Dec 2026, 04:59 Bangkok</div>
+          <div class="story-summary">Congress passed bipartisan legislation tightening export controls on advanced semiconductors and AI technology. The move responds to concerns that China is still obtaining Nvidia's most advanced chips despite existing restrictions. Nikkei says the rules affect firms such as Nvidia, Tokyo Electron and ASML.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Tighter oversight shifts chip supply toward a regulated model and raises compliance costs across the semiconductor chain. It also adds friction to US–China relations.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> If you own chip or AI-infrastructure stocks, expect more regulatory-headline volatility. If you build on cloud GPUs, check your providers' compliance exposure and fallback capacity.</div>
+          <div class="story-source"><a href="https://asia.nikkei.com/politics/international-relations/us-congress-passes-sweeping-controls-on-chip-exports-to-china" target="_blank" rel="noopener noreferrer">Nikkei Asia</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">First-ever MERS cases in Xinjiang: experts say no cause for alarm</div>
+          <div class="story-date" data-published="2026-12-23T00:00+07:00" data-kind="general">Published 23 Dec 2026, 00:00 Bangkok</div>
+          <div class="story-summary">China reported three MERS cases in Urumqi, the first detected in Xinjiang. One elderly woman died, one recovered and one is improving. The WHO found no secondary cases among 367 contacts, but none of the patients had travelled or had known camel contact. Sequencing of the fatal case closely matched virus from camels in Kazakhstan.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> The unexplained infection route is the open question. Experts see no sign of wider spread, but the case shows how zoonotic spillover can appear in unexpected places.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> No travel changes are warranted on current information. If you travel through Central Asia or China, watch for WHO updates and avoid raw camel products.</div>
+          <div class="story-source"><a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/23/mers-cases-unusual-but-not-cause-for-alarm-say-experts" target="_blank" rel="noopener noreferrer">The Star (Malaysia)</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Indonesia's Constitutional Court upholds soldiers' roles in 14 state institutions</div>
+          <div class="story-date" data-published="2026-12-23T00:00+07:00" data-kind="general">Published 23 Dec 2026, 00:00 Bangkok</div>
+          <div class="story-summary">The court rejected a petition seeking to bar active-duty officers from key government posts, calling the objections "legally groundless." The revised armed forces law lets serving soldiers work in 14 ministries and agencies, up from 10. Plaintiffs say the ruling accelerates the remilitarisation of the civilian bureaucracy.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> The ruling removes a main legal check on the military's expanding civilian role under Prabowo, with consequences for governance and the investment climate.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> If you invest or operate in Indonesia, factor governance and regulatory-discretion risk into your due diligence. Watch how this affects permitting and procurement.</div>
+          <div class="story-source"><a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/23/court-rejects-ngos-bid-to-bar-active-military-officers-from-key-govt-jobs" target="_blank" rel="noopener noreferrer">The Star (Malaysia)</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Malaysia names Treasury chief Johan Mahmood Merican as finance minister</div>
+          <div class="story-date" data-published="2026-12-22T07:30+07:00" data-kind="general">Published 22 Dec 2026, 07:30 Bangkok</div>
+          <div class="story-summary">Prime Minister Anwar Ibrahim announced a cabinet reshuffle on 21 December and handed the finance portfolio to Treasury secretary-general Johan Mahmood Merican, 54. Anwar takes over the Home Ministry. Johan is expected to focus on reducing the fiscal deficit, improving spending efficiency and targeting subsidies.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Putting a career technocrat in charge of finance signals continuity on fiscal consolidation during a political shake-up.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Expect subsidy reform to be a theme in Malaysian policy next year, which could affect fuel and utility costs. Investors in ringgit assets should follow the 2027 budget path closely.</div>
+          <div class="story-source"><a href="https://www.malaymail.com/news/malaysia/2026/12/22/who-is-johan-mahmood-merican-malaysias-incoming-finance-minister/248045" target="_blank" rel="noopener noreferrer">Malay Mail</a></div>
+        </div>
+
+        <div class="subsection-label">Southeast Asia</div>
+
+        <div class="story">
+          <div class="story-title">Barisan Nasional pulls support for Anwar; analysts see a chance to build strength before GE16</div>
+          <div class="story-date" data-published="2026-12-22T05:30+07:00" data-kind="general">Published 22 Dec 2026, 05:30 Bangkok</div>
+          <div class="story-summary">Barisan Nasional chairman Ahmad Zahid Hamidi said the coalition had lost confidence in Anwar's leadership and withdrew from the unity government. Anwar answered with a cabinet reshuffle. Analysts quoted by Free Malaysia Today say the crisis could let him consolidate his position ahead of the next general election.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> The loss of a core coalition partner tests the stability of Southeast Asia's fourth-largest economy and could bring forward an election.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Political uncertainty can move the ringgit and local equities, so stagger exposure rather than making single large moves. If you are based in Malaysia, keep an eye on visa and digital-nomad policies as the cabinet changes.</div>
+          <div class="story-source"><a href="https://www.freemalaysiatoday.com/category/nation/2026/12/22/bn-s-withdrawal-chance-for-anwar-to-shore-up-support-for-ge16-say-analysts" target="_blank" rel="noopener noreferrer">Free Malaysia Today</a></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">Editorial</div>
+      <div class="editorial-note">This is an imaginative editorial device. These figures are fictional constructions. These are not real quotations or historical claims.</div>
+      <div class="editorial-scroll">
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="aristotle.jpeg" alt="Aristotle">
+          <div class="chat-bubble">
+            <div class="chat-name">Aristotle</div>
+            <div class="chat-text">Oil up, gold down, Bitcoin leaping seven percent in a day. A market of one mood is not a market of reason. The virtue here is the mean: neither the panic of the oil trader nor the euphoria of the crypto holder. Judge by evidence, and let proportion govern your decisions.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="seneca.jpeg" alt="Seneca the Younger">
+          <div class="chat-bubble">
+            <div class="chat-name">Seneca the Younger</div>
+            <div class="chat-text">We suffer more in imagination than in fact. A drone strike in Iraq, a car bomb in Tehran: leaders rehearse revenge before the blow has even fallen. Prepare for the worst, so that fortune's swings find you ready. And keep your reserves in something fortune cannot repossess.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="confucius.jpeg" alt="Confucius">
+          <div class="chat-text-wrapper-placeholder" style="display:none"></div>
+          <div class="chat-bubble">
+            <div class="chat-name">Confucius</div>
+            <div class="chat-text">Malaysia's coalition has withdrawn its trust, and trust is the foundation of any government. Without it, neither armies nor budgets will hold the state. A ruler who rectifies names and keeps his word needs fewer reshuffles. The new finance minister should remember that frugality in the treasury builds the people's confidence.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="leonardo.jpeg" alt="Leonardo da Vinci">
+          <div class="chat-bubble">
+            <div class="chat-name">Leonardo da Vinci</div>
+            <div class="chat-text">I see a chip as a very small bridge, and Congress has decided who may cross it. But knowledge leaks like water through a sieve. Close one channel and the stream finds another. Better to study the whole machine of supply, from sand to silicon, than to guard a single gate.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="sartre.jpeg" alt="Jean-Paul Sartre">
+          <div class="chat-bubble">
+            <div class="chat-name">Jean-Paul Sartre</div>
+            <div class="chat-text">Kushner says Europe must first choose: negotiate with Russia, or remain unprotected. Always the language of constraint, yet it is a choice, and one made in bad faith if disguised as necessity. Every minister, every soldier in a civilian ministry in Jakarta, every investor holding Bitcoin: you are condemned to choose, and responsible.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="tesla.jpeg" alt="Nikola Tesla">
+          <div class="chat-bubble">
+            <div class="chat-name">Nikola Tesla</div>
+            <div class="chat-text">Nations argue over chips while the true bottleneck is energy. Brent at ninety-four, Indonesian smelters burning more coal each year: the world's industry still runs on combustion. Build generation that cannot be mined, blockaded or sanctioned, and half these crises lose their leverage.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="carljung.jpeg" alt="Carl Jung">
+          <div class="chat-bubble">
+            <div class="chat-name">Carl Jung</div>
+            <div class="chat-text">Notice the shadow in today's headlines. Each side calls the other's strike "terrorist" while projecting its own aggression outward. Nations, like individuals, attack in others what they refuse to see in themselves. The MERS story is the same: a quiet fear of what crosses unseen from the animal world into ours.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="stevejobs.jpeg" alt="Steve Jobs">
+          <div class="chat-bubble">
+            <div class="chat-name">Steve Jobs</div>
+            <div class="chat-text">Here's what I think about the chip bill: regulation will decide the winners now, not just engineering. Great companies design for the constraint. Don't whine about the rules, build the product so good, and so well-sourced, that it survives them. Focus. Say no to ten things.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="brucelee.jpeg" alt="Bruce Lee">
+          <div class="chat-bubble">
+            <div class="chat-name">Bruce Lee</div>
+            <div class="chat-text">Be water. The market jumps, the gold falls, the coalition breaks. The fighter who sets his stance in stone gets hit. Stay fluid, stay balanced, keep your centre. Adapt what is useful, discard what is not, and add what is specifically your own.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="einstein.jpeg" alt="Albert Einstein">
+          <div class="chat-bubble">
+            <div class="chat-name">Albert Einstein</div>
+            <div class="chat-text">A scientist notes that three MERS cases, one death, 367 contacts, and no spread is a clean experiment. The politicians, by contrast, run theirs without controls. Let me say plainly: the problems we make with force cannot be solved by the same level of thinking that created them.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="sartre.jpeg" alt="Jean-Paul Sartre">
+          <div class="chat-bubble">
+            <div class="chat-name">Jean-Paul Sartre</div>
+            <div class="chat-text">Aristotle, your "mean" is a comfortable word for people who can afford to wait. A trader who holds on in a market of one mood has still chosen, and moderation is not an alibi. Reason does not absolve you.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="seneca.jpeg" alt="Seneca the Younger">
+          <div class="chat-bubble">
+            <div class="chat-name">Seneca the Younger</div>
+            <div class="chat-text">Sartre, you are half right, and I will take the half. Choice is real, yet the Stoic adds that most outcomes are not ours to command. Choose your conduct, release the result.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="tesla.jpeg" alt="Nikola Tesla">
+          <div class="chat-bubble">
+            <div class="chat-name">Nikola Tesla</div>
+            <div class="chat-text">Leonardo, you say knowledge leaks through the sieve. Agreed, but only if you can actually build. A bill can restrict a shipment; it cannot restrict a clever engineer with a workshop and a deadline.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="confucius.jpeg" alt="Confucius">
+          <div class="chat-bubble">
+            <div class="chat-name">Confucius</div>
+            <div class="chat-text">Consider this angle, Tesla: a workshop and a law are both products of order. When order is trusted, the engineer builds and the regulator governs without conflict. When it is not, each treats the other as an enemy.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="stevejobs.jpeg" alt="Steve Jobs">
+          <div class="chat-bubble">
+            <div class="chat-name">Steve Jobs</div>
+            <div class="chat-text">Confucius, order is nice, but order alone never shipped a thing. Seneca, I like the prepare-for-the-worst line, though. Keep cash, keep a small team, keep the option to change direction.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="carljung.jpeg" alt="Carl Jung">
+          <div class="chat-bubble">
+            <div class="chat-name">Carl Jung</div>
+            <div class="chat-text">Notice that Jobs and Seneca both speak of preparation, yet neither names what is being prepared against. Is it the market, or the fear itself? That question is worth sitting with before the portfolio is touched.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="leonardo.jpeg" alt="Leonardo da Vinci">
+          <div class="chat-bubble">
+            <div class="chat-name">Leonardo da Vinci</div>
+            <div class="chat-text">Tesla, I accept your correction: the workshop outlasts the decree. But I add a caution. Even the cleverest engineer needs materials, and materials come through ports, which Zaporizhzhia and Hormuz show to be fragile.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="einstein.jpeg" alt="Albert Einstein">
+          <div class="chat-bubble">
+            <div class="chat-name">Albert Einstein</div>
+            <div class="chat-text">Jung, I like your question, though I'd test it. If fear drives the selling, we should see volume spikes before news, not after. A good hypothesis can be tested; a good philosophy can survive the test.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="aristotle.jpeg" alt="Aristotle">
+          <div class="chat-bubble">
+            <div class="chat-name">Aristotle</div>
+            <div class="chat-text">Sartre accuses my mean of being an alibi. Let me reframe: the mean is not the midpoint between two options, it is the right action for this person, in this moment, for this reason. It demands more judgment, not less.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="brucelee.jpeg" alt="Bruce Lee">
+          <div class="chat-bubble">
+            <div class="chat-name">Bruce Lee</div>
+            <div class="chat-text">Steve, saying no to ten things is a good stance, but a stance is only useful when you can leave it. Knowing when to drop your own plan is the real discipline.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="seneca.jpeg" alt="Seneca the Younger">
+          <div class="chat-bubble">
+            <div class="chat-name">Seneca the Younger</div>
+            <div class="chat-text">Bruce, well said. Einstein, I'd answer that fear is not always visible in volume; sometimes it hides in what people stop doing. The merchant who stops signing contracts before the crash tells you more than any chart.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="stevejobs.jpeg" alt="Steve Jobs">
+          <div class="chat-bubble">
+            <div class="chat-name">Steve Jobs</div>
+            <div class="chat-text">Let me turn that around. Everyone here is describing risk. What's the product people will want in two years? Cheap, local, clean energy and trustworthy chips. Build toward that, and today's noise becomes a footnote.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="einstein.jpeg" alt="Albert Einstein">
+          <div class="chat-bubble">
+            <div class="chat-name">Albert Einstein</div>
+            <div class="chat-text">Seneca, a fair point; absence is data too. I concede it with pleasure. And Jobs, I would only add that imagination matters more than knowledge here, but imagination needs a laboratory with open doors.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="sartre.jpeg" alt="Jean-Paul Sartre">
+          <div class="chat-bubble">
+            <div class="chat-name">Jean-Paul Sartre</div>
+            <div class="chat-text">Consider an odd convergence: Aristotle's judgment, Seneca's release and Lee's fluidity all describe the same freedom. We simply argue over whether to call it virtue, acceptance or water.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="leonardo.jpeg" alt="Leonardo da Vinci">
+          <div class="chat-bubble">
+            <div class="chat-name">Leonardo da Vinci</div>
+            <div class="chat-text">Jobs, I agree entirely, and Confucius would too: the best products are made by people who first observe. Watch the water, the wing and the market closely, and the design follows.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="confucius.jpeg" alt="Confucius">
+          <div class="chat-bubble">
+            <div class="chat-name">Confucius</div>
+            <div class="chat-text">Leonardo, to observe and to learn without thought is wasted, and to think without learning is dangerous. Let the Malaysian ministers and the engineers alike hold both.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="brucelee.jpeg" alt="Bruce Lee">
+          <div class="chat-bubble">
+            <div class="chat-name">Bruce Lee</div>
+            <div class="chat-text">Let me reframe Jung's question. If fear is the opponent, you don't fight it; you meet it. Jung, try sparring with your shadow for a week and report back.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="tesla.jpeg" alt="Nikola Tesla">
+          <div class="chat-bubble">
+            <div class="chat-name">Nikola Tesla</div>
+            <div class="chat-text">Jobs, I will grant you this: the product people want in two years is power without permission. Build that and Einstein's open laboratory becomes the whole planet.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="carljung.jpeg" alt="Carl Jung">
+          <div class="chat-bubble">
+            <div class="chat-name">Carl Jung</div>
+            <div class="chat-text">Bruce, I accept the invitation, though my sparring is done in dreams. Sartre, your "convergence" pleases me: the Self often speaks through one voice in many names. Today's headlines are those names, all asking us to integrate rather than project.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="aristotle.jpeg" alt="Aristotle">
+          <div class="chat-bubble">
+            <div class="chat-name">Aristotle</div>
+            <div class="chat-text">Einstein, a laboratory with open doors is what I called a polis. Let us end on practice, not theory: act well daily, and character will shape the outcome that the market cannot.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">Dhamma Corner</div>
+      <div class="dhamma-body">
+        <p>Oil jumps, gold falls, Bitcoin leaps seven percent; a drone strikes a car in Iraq and each camp tells a different story about who did it and why. In such a day the mind hungers for certainty and grabs the first narrative that feels right. The early teachings offer a sober alternative.</p>
+        <p>In the Kesamutti Sutta, often called the Kalama Sutta, the villagers of Kesaputta tell the Buddha that many teachers pass through, each praising his own view and condemning the rest. They are confused. The Buddha does not ask them to accept his authority. As the sutta presents it, he advises them not to rely on hearsay, tradition, rumour, scripture alone, logic, appearances, or a speaker's charisma. Instead, they should look at what actually arises in the mind and see whether it leads to harm and suffering or to benefit and happiness.</p>
+        <p>The test the sutta gives is ethical and practical. Greed, hatred and delusion, when they arise, lead to harm. Their absence leads to welfare. A trader acting from panic or a leader acting from vengeance can be examined in exactly this light. Is this decision driven by craving, by aversion, or by confusion? If so, the sutta suggests, pause.</p>
+        <p>For an investor, this means asking whether a position springs from fear of missing out or from clear assessment. For a founder facing a new export regulation, it means noticing whether anger at the rule is distorting planning. For a digital nomad deciding whether to leave a region because of a headline, it means separating real risk from mental noise.</p>
+        <p>The teaching on impermanence deepens this. Prices, coalitions and ceasefires all arise and pass. Holding any of them as a permanent refuge sets us up for suffering. This is not a call to passivity. It is an invitation to act with care while seeing that outcomes depend on many conditions beyond our control.</p>
+        <p>The sutta also carries compassion. The Buddha goes on to describe a mind free of ill will, pervaded with loving-kindness in every direction. In a week of reported killings and retaliation threats, that practice is not naive. It protects the one practising from becoming another carrier of the same hatred.</p>
+        <p>Today, before you act on a headline, ask three questions: what do I actually know, what is craving or fear adding, and what action would cause the least harm? That simple discipline is a form of wealth that markets cannot take from you.</p>
+        <div class="sutta-ref">
+          <strong>Sutta reference:</strong> Kesamutti Sutta (Kalama Sutta), Anguttara Nikaya 3.65 — <a href="https://suttacentral.net/an3.65/en/sujato" target="_blank" rel="noopener noreferrer">Read on SuttaCentral</a>
+        </div>
+      </div>
+    </div>
+
+    
+    <!-- SECTION: TODAY'S ESSENTIAL READING (added by essential_reading.py) -->
+    
+<style>
+  .essential-reading .reading-category { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; opacity: .75; margin: 0 0 .35rem; }
+  .essential-reading .story-title a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; }
+  .essential-reading .story-title a:hover { opacity: .8; }
+  .essential-reading .reading-meta { font-size: .85rem; opacity: .75; margin: .35rem 0 .6rem; }
+  .essential-reading .reading-omitted { font-style: italic; opacity: .8; }
+</style>
+    <div class="card essential-reading">
+      <div class="section-header">Today's Essential Reading</div>
+      <div class="story"><div class="reading-category">1. Health and Wellness</div><div class="story-title"><a href="https://www.sciencedaily.com/releases/2026/12/261215075926.htm" target="_blank" rel="noopener noreferrer">Losing muscle as you age could signal a 42% higher risk of dementia</a></div><div class="reading-meta">Source: ScienceDaily · Published: 21 Dec 2026 · Reading time: 4 minutes</div><div class="story-summary"><strong>Summary:</strong> Losing muscle with age may be an overlooked marker of dementia risk, according to a systematic review and meta-analysis of more than 80 cohort studies from Curtin University. People with sarcopenia, the decline in muscle mass, strength and function, had a 42% higher risk of dementia. Obesity showed an age-dependent pattern: in middle age, before 65, it was linked to a 9% higher risk, while in those 65 and older it was associated with a 17% lower risk. The authors stress this does not mean gaining weight later in life. Only four studies examined sarcopenic obesity, finding no significant link. Being observational, the findings show association rather than causation, but they support protecting muscle through activity and nutrition.</div></div>
+      <div class="story"><div class="reading-category">2. Religion and Spirituality</div><div class="story-title"><a href="https://www.lionsroar.com/a-buddhist-reading-of-a-christmas-carol/" target="_blank" rel="noopener noreferrer">A Buddhist Reading of “A Christmas Carol”</a></div><div class="reading-meta">Source: Lion&#x27;s Roar · Published: 20 Dec 2026 · Reading time: 7 minutes</div><div class="story-summary"><strong>Summary:</strong> Reading Dickens through a Buddhist lens, the author finds a story of karma and transformation. Marley&#x27;s ghost, dragging the chain he forged link by link in life, becomes an image of karma itself, and Scrooge&#x27;s visitors resemble wrathful deities who frighten in order to guide. The Ghost of Christmas Past shows Scrooge the childhood pain that shaped him, which the author links to the Second Noble Truth: recognising the roots of suffering allows us to dissolve it. The Ghost of Christmas Present echoes the safety of present-moment practice and the duty to embody our own values rather than blame others. It is a personal, Mahayana-flavoured seasonal reflection rather than scholarship.</div></div>
+      <div class="story"><div class="reading-category">3. Psychology, Psychiatry, and Mental Health</div><div class="story-title"><a href="https://www.additudemag.com/dopamine-and-adhd-in-brain/" target="_blank" rel="noopener noreferrer">A Primer on Dopamine and the ADHD Brain</a></div><div class="reading-meta">Source: ADDitude · Published: 12 Dec 2026 · Reading time: 2 minutes</div><div class="story-summary"><strong>Summary:</strong> Dopamine drives the cycle of wanting, working, reward and rest, and in ADHD that cycle works differently, affecting motivation and executive function. This short primer explains the biology: the body builds dopamine from phenylalanine, obtained through food, via tyrosine and L-DOPA, and the molecule then binds receptors on neighbouring neurons to carry signals along neural pathways. Dopamine transporter proteins clear excess dopamine back into the releasing neuron, regulating signalling. Stimulants act on this step. Methylphenidate blocks the transporters, while amphetamine-dextroamphetamine both blocks them and promotes release of stored dopamine, increasing availability. It is a basic explainer, not new research, but it clarifies why medication helps many people.</div></div>
+      <div class="story"><div class="reading-category">4. Social Media and Sociocultural Trends</div><div class="story-title"><a href="https://www.pewresearch.org/short-reads/2026/12/21/since-2016-americans-have-become-much-less-likely-to-say-they-closely-follow-the-news/" target="_blank" rel="noopener noreferrer">Since 2016, Americans Have Become Much Less Likely to Say They Closely Follow the News</a></div><div class="reading-meta">Source: Pew Research Center · Published: 21 Dec 2026 · Reading time: 3 minutes</div><div class="story-summary"><strong>Summary:</strong> Americans are paying less attention to the news than a decade ago. Pew&#x27;s June 2026 survey of 3,488 adults finds that 31% follow the news all or most of the time, down 20 points from 51% in 2016. The fall spans every age group: 53% of those 65 and older, down 22 points, and 14% of under-30s, down from 27%. Republicans and Republican leaners fell from 57% to 31%, versus 49% to 34% among Democrats. Yet news may still find people: by 2025 half said they mostly come across news incidentally, and 47% feel informed without actively following it.</div></div>
+      <div class="story"><div class="reading-category">5. Alternative Medicine and Herbology</div><div class="story-summary reading-omitted">No recommendation today — The only on-topic candidate is a sneering homeopathy piece that mocks rather than evaluates efficacy and safety, and the others are not about alternative medicine.</div></div>
+      <div class="story"><div class="reading-category">6. Sex and Relationships</div><div class="story-title"><a href="https://www.gottman.com/blog/what-if-we-focused-on-pleasure-instead-of-desire/" target="_blank" rel="noopener noreferrer">What If We Focused on Pleasure Instead of Desire?</a></div><div class="reading-meta">Source: The Gottman Institute · Published: 22 Dec 2026 · Reading time: 7 minutes</div><div class="story-summary"><strong>Summary:</strong> A couples therapist with three decades of experience argues that worries about sex fixate on desire and frequency when pleasure may be the better question. Drawing on Emily Nagoski&#x27;s distinction between spontaneous and responsive desire, she goes further: pleasure need not lead to desire at all. Couples often stop kissing, cuddling or offering massages because each gesture carries an unspoken expectation of sex, leaving one partner feeling pressured and the other rejected. Her suggestion is to explore together what feels good, extending Gottman&#x27;s Love Maps to pleasure, and to create physical closeness with an explicit agreement that nothing more is expected. It is clinical advice rather than trial evidence.</div></div>
+      <div class="story"><div class="reading-category">7. Parenting and Special Needs</div><div class="story-title"><a href="https://www.psychologytoday.com/us/blog/the-livewire/202612/why-is-sleep-training-advice-so-critical-of-parents" target="_blank" rel="noopener noreferrer">Why Is Sleep Training Advice So Critical of Parents?</a></div><div class="reading-meta">Source: Psychology Today · Published: 22 Dec 2026 · Reading time: 6 minutes</div><div class="story-summary"><strong>Summary:</strong> Sleep-training advice, argues this psychologist, tends to blame parents. Most of it rests on behaviourism, which treats the baby as a blank slate: reward a behaviour and it persists, withhold the reward and it fades. When crying it out fails, the only explanation left is parental error, as with a mother told she had not been strong enough, whose baby was later diagnosed with silent reflux. The author challenges labels such as bad habits, crutches and sleep-onset association disorder, noting that needing help to sleep is developmentally normal and that more sensitive infants need soothing. She says no research shows patterns are harder to change later. This is a perspective piece, not a study.</div></div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">Personal Reflection</div>
+      <div class="reflection-body">
+        <p>Today's news is full of people certain they know who is to blame and what happens next. Yet prices swung, governments reshuffled, and a drone found its target in the space between competing stories. You also carry a story about how your year went and what your next one must contain. Notice how tightly you hold it. Some of what feels like a fixed fact about you may be a habit of attention, repeated until it hardened into identity. Before the year ends, you have a chance to look again, gently.</p>
+        <div class="reflection-prompt">Which story about yourself would you be willing to hold more loosely as this year closes?</div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
