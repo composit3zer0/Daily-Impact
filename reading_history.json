@@ -3306,23 +3306,23 @@
  {
   "date": "2026-12-24",
   "category": 2,
-  "url": "https://www.pewresearch.org/religion/2026/11/18/the-future-of-the-global-buddhist-population/",
-  "norm_url": "https://pewresearch.org/religion/2026/11/18/the-future-of-the-global-buddhist-population",
-  "title": "The Future of the Global Buddhist Population",
+  "url": "https://www.pewresearch.org/short-reads/2026/12/21/chinas-shrinking-population-will-have-a-big-effect-on-the-religious-landscape-globally/",
+  "norm_url": "https://pewresearch.org/short-reads/2026/12/21/chinas-shrinking-population-will-have-a-big-effect-on-the-religious-landscape-globally",
+  "title": "China’s Shrinking Population Will Have a Big Effect on the Religious Landscape Globally",
   "source": "Pew Research Center",
-  "published": "2026-11-18T14:19:32+00:00",
+  "published": "2026-12-21T00:00:00+00:00",
   "focus": []
  },
  {
   "date": "2026-12-24",
   "category": 3,
-  "url": "https://neurosciencenews.com/crispr-genetics-autism-32415/",
-  "norm_url": "https://neurosciencenews.com/crispr-genetics-autism-32415",
-  "title": "CRISPR Enhancer Editing Rescues Autism Brain Organoids",
-  "source": "Neuroscience News",
-  "published": "2026-11-13T20:33:43+00:00",
+  "url": "https://www.bphope.com/rebuilding-life-bipolar-relapse/",
+  "norm_url": "https://bphope.com/rebuilding-life-bipolar-relapse",
+  "title": "How to Recover After a Bipolar Episode",
+  "source": "bpHope",
+  "published": "2026-12-18T19:11:08+00:00",
   "focus": [
-   "Autism"
+   "Bipolar disorder"
   ]
  },
  {
@@ -3333,6 +3333,16 @@
   "title": "Since 2016, Americans Have Become Much Less Likely to Say They Closely Follow the News",
   "source": "Pew Research Center",
   "published": "2026-12-21T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-24",
+  "category": 5,
+  "url": "https://www.sciencedaily.com/releases/2026/12/261201200729.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/12/261201200729.htm",
+  "title": "This little-known green fruit could help lower blood pressure",
+  "source": "ScienceDaily",
+  "published": "2026-12-07T21:42:49+00:00",
   "focus": []
  },
  {
@@ -3348,11 +3358,11 @@
  {
   "date": "2026-12-24",
   "category": 7,
-  "url": "https://www.psychologytoday.com/us/blog/the-livewire/202612/why-is-sleep-training-advice-so-critical-of-parents",
-  "norm_url": "https://psychologytoday.com/us/blog/the-livewire/202612/why-is-sleep-training-advice-so-critical-of-parents",
-  "title": "Why Is Sleep Training Advice So Critical of Parents?",
-  "source": "Psychology Today",
-  "published": "2026-12-22T21:30:06+00:00",
+  "url": "https://hechingerreport.org/top-proof-points-2026/",
+  "norm_url": "https://hechingerreport.org/top-proof-points-2026",
+  "title": "ADHD, grade inflation, school shootings and AI: What the research reveals",
+  "source": "The Hechinger Report",
+  "published": "2026-12-21T11:00:00+00:00",
   "focus": []
  }
 ]
