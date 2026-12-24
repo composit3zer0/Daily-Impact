@@ -3292,5 +3292,67 @@
   "source": "The Conversation",
   "published": "2026-12-22T00:00:00+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-12-24",
+  "category": 1,
+  "url": "https://www.sciencedaily.com/releases/2026/12/261222034052.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/12/261222034052.htm",
+  "title": "This simple upgrade to the Mediterranean diet cuts diabetes risk by 31%",
+  "source": "ScienceDaily",
+  "published": "2026-12-23T11:51:31+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-24",
+  "category": 2,
+  "url": "https://www.pewresearch.org/religion/2026/11/18/the-future-of-the-global-buddhist-population/",
+  "norm_url": "https://pewresearch.org/religion/2026/11/18/the-future-of-the-global-buddhist-population",
+  "title": "The Future of the Global Buddhist Population",
+  "source": "Pew Research Center",
+  "published": "2026-11-18T14:19:32+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-24",
+  "category": 3,
+  "url": "https://neurosciencenews.com/crispr-genetics-autism-32415/",
+  "norm_url": "https://neurosciencenews.com/crispr-genetics-autism-32415",
+  "title": "CRISPR Enhancer Editing Rescues Autism Brain Organoids",
+  "source": "Neuroscience News",
+  "published": "2026-11-13T20:33:43+00:00",
+  "focus": [
+   "Autism"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "category": 4,
+  "url": "https://www.pewresearch.org/short-reads/2026/12/21/since-2016-americans-have-become-much-less-likely-to-say-they-closely-follow-the-news/",
+  "norm_url": "https://pewresearch.org/short-reads/2026/12/21/since-2016-americans-have-become-much-less-likely-to-say-they-closely-follow-the-news",
+  "title": "Since 2016, Americans Have Become Much Less Likely to Say They Closely Follow the News",
+  "source": "Pew Research Center",
+  "published": "2026-12-21T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-24",
+  "category": 6,
+  "url": "https://www.psychologytoday.com/us/blog/the-erotic-brain/202612/is-sex-just-too-much-work",
+  "norm_url": "https://psychologytoday.com/us/blog/the-erotic-brain/202612/is-sex-just-too-much-work",
+  "title": "Is Sex Just Too Much Work?",
+  "source": "Psychology Today",
+  "published": "2026-12-23T22:47:09+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-24",
+  "category": 7,
+  "url": "https://www.psychologytoday.com/us/blog/the-livewire/202612/why-is-sleep-training-advice-so-critical-of-parents",
+  "norm_url": "https://psychologytoday.com/us/blog/the-livewire/202612/why-is-sleep-training-advice-so-critical-of-parents",
+  "title": "Why Is Sleep Training Advice So Critical of Parents?",
+  "source": "Psychology Today",
+  "published": "2026-12-22T21:30:06+00:00",
+  "focus": []
  }
 ]
