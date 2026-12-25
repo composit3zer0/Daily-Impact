@@ -3364,5 +3364,77 @@
   "source": "The Hechinger Report",
   "published": "2026-12-21T11:00:00+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-12-25",
+  "category": 1,
+  "url": "https://www.sciencedaily.com/releases/2026/12/261215075926.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/12/261215075926.htm",
+  "title": "Losing muscle as you age could signal a 42% higher risk of dementia",
+  "source": "ScienceDaily",
+  "published": "2026-12-21T12:23:15+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-25",
+  "category": 2,
+  "url": "https://www.mindful.org/grief-and-showing-up-as-your-worst-self/",
+  "norm_url": "https://mindful.org/grief-and-showing-up-as-your-worst-self",
+  "title": "Grief And Showing Up As Your Worst Self",
+  "source": "Mindful",
+  "published": "2026-12-21T17:34:24+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-25",
+  "category": 3,
+  "url": "https://www.additudemag.com/dopamine-and-adhd-in-brain/",
+  "norm_url": "https://additudemag.com/dopamine-and-adhd-in-brain",
+  "title": "A Primer on Dopamine and the ADHD Brain",
+  "source": "ADDitude",
+  "published": "2026-12-12T00:01:49+00:00",
+  "focus": [
+   "ADHD"
+  ]
+ },
+ {
+  "date": "2026-12-25",
+  "category": 4,
+  "url": "https://www.pewresearch.org/social-trends/2026/12/10/about-1-in-5-u-s-mothers-living-with-a-partner-are-stay-at-home-moms/",
+  "norm_url": "https://pewresearch.org/social-trends/2026/12/10/about-1-in-5-u-s-mothers-living-with-a-partner-are-stay-at-home-moms",
+  "title": "About 1 in 5 U.S. Mothers Living With a Partner Are Stay-at-Home Moms",
+  "source": "Pew Research Center",
+  "published": "2026-12-10T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-25",
+  "category": 5,
+  "url": "https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2026.2037461/full",
+  "norm_url": "https://frontiersin.org/journals/medicine/articles/10.3389/fmed.2026.2037461/full",
+  "title": "Frontiers | Efficacy and safety of Chinese herbal medicine in the treatment of post-infectious cough: a systematic review and meta-analysis of randomized controlled trials",
+  "source": "Frontiers",
+  "published": "2026-12-23T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-25",
+  "category": 6,
+  "url": "https://www.gottman.com/blog/what-if-we-focused-on-pleasure-instead-of-desire/",
+  "norm_url": "https://gottman.com/blog/what-if-we-focused-on-pleasure-instead-of-desire",
+  "title": "What If We Focused on Pleasure Instead of Desire?",
+  "source": "The Gottman Institute",
+  "published": "2026-12-22T20:33:34+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-25",
+  "category": 7,
+  "url": "https://www.psychologytoday.com/us/blog/going-beyond-intelligence/202612/ban-cartwheels-no",
+  "norm_url": "https://psychologytoday.com/us/blog/going-beyond-intelligence/202612/ban-cartwheels-no",
+  "title": "Ban Cartwheels? No!",
+  "source": "Psychology Today",
+  "published": "2026-12-24T14:49:45+00:00",
+  "focus": []
  }
 ]
