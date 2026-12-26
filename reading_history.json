@@ -3440,43 +3440,53 @@
  {
   "date": "2026-12-26",
   "category": 1,
-  "url": "https://www.sciencedaily.com/releases/2026/12/261214215244.htm",
-  "norm_url": "https://sciencedaily.com/releases/2026/12/261214215244.htm",
-  "title": "The secret to a longer life may involve less protein, not fewer calories",
+  "url": "https://www.sciencedaily.com/releases/2026/12/261201200718.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/12/261201200718.htm",
+  "title": "Keto diets may trigger weight loss for all the wrong reasons",
   "source": "ScienceDaily",
-  "published": "2026-12-16T10:42:12+00:00",
+  "published": "2026-12-07T04:49:30+00:00",
   "focus": []
  },
  {
   "date": "2026-12-26",
   "category": 2,
-  "url": "https://theconversation.com/truth-evidence-and-controversy-richard-dawkins-the-god-delusion-at-20-290331",
-  "norm_url": "https://theconversation.com/truth-evidence-and-controversy-richard-dawkins-the-god-delusion-at-20-290331",
-  "title": "Truth, evidence and controversy: Richard Dawkins’ The God Delusion at 20",
-  "source": "The Conversation",
-  "published": "2026-10-06T00:00:00+00:00",
+  "url": "https://www.pewresearch.org/religion/2026/11/18/the-future-of-world-religions-population-growth-projections-2020-2070/",
+  "norm_url": "https://pewresearch.org/religion/2026/11/18/the-future-of-world-religions-population-growth-projections-2020-2070",
+  "title": "The Future of World Religions: Population Growth Projections, 2020-2070",
+  "source": "Pew Research Center",
+  "published": "2026-11-18T14:19:32+00:00",
   "focus": []
  },
  {
   "date": "2026-12-26",
   "category": 3,
-  "url": "https://bbrfoundation.org/content/study-reveals-how-high-impact-autism-mutations-alter-way-proteins-interact-driving",
-  "norm_url": "https://bbrfoundation.org/content/study-reveals-how-high-impact-autism-mutations-alter-way-proteins-interact-driving",
-  "title": "Study Reveals How High-Impact Autism Mutations Alter the Way Proteins Interact, Driving Neurodevelopmental Pathology & Pointing to New Therapeutic Targets",
-  "source": "Brain & Behavior Research Foundation",
-  "published": "2026-11-05T14:00:00+00:00",
+  "url": "https://www.bphope.com/the-dating-game/",
+  "norm_url": "https://bphope.com/the-dating-game",
+  "title": "Dating With Bipolar Disorder",
+  "source": "bpHope",
+  "published": "2026-12-22T15:06:37+00:00",
   "focus": [
-   "Autism"
+   "Bipolar disorder"
   ]
  },
  {
   "date": "2026-12-26",
   "category": 4,
-  "url": "https://theconversation.com/problem-gaming-some-video-games-make-it-harder-to-take-a-day-off-299323",
-  "norm_url": "https://theconversation.com/problem-gaming-some-video-games-make-it-harder-to-take-a-day-off-299323",
-  "title": "Problem gaming: some video games make it harder to take a day off",
-  "source": "The Conversation",
-  "published": "2026-12-23T00:00:00+00:00",
+  "url": "https://www.noemamag.com/the-end-of-empathy/",
+  "norm_url": "https://noemamag.com/the-end-of-empathy",
+  "title": "The End Of Empathy | NOEMA",
+  "source": "NOEMA",
+  "published": "2026-12-17T15:40:01+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-26",
+  "category": 5,
+  "url": "https://pmc.ncbi.nlm.nih.gov:443/articles/PMC12847374/",
+  "norm_url": "https://pmc.ncbi.nlm.nih.gov:443/articles/PMC12847374",
+  "title": "Pediatric efficacy and safety in common cold treated with herbal medicine (PEACH): a systematic review and meta-analysis - PMC",
+  "source": "pmc.ncbi.nlm.nih.gov:443",
+  "published": "2026-12-01T00:00:00+00:00",
   "focus": []
  },
  {
@@ -3487,16 +3497,6 @@
   "title": "How to Outsmart the 7-Year Itch",
   "source": "Psychology Today",
   "published": "2026-12-24T17:05:36+00:00",
-  "focus": []
- },
- {
-  "date": "2026-12-26",
-  "category": 7,
-  "url": "https://www.psychologytoday.com/us/blog/the-inner-life-of-foster-care/202612/the-recycling-of-grief",
-  "norm_url": "https://psychologytoday.com/us/blog/the-inner-life-of-foster-care/202612/the-recycling-of-grief",
-  "title": "The Recycling of Grief",
-  "source": "Psychology Today",
-  "published": "2026-12-24T21:49:50+00:00",
   "focus": []
  }
 ]
