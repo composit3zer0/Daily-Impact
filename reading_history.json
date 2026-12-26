@@ -3436,5 +3436,67 @@
   "source": "Psychology Today",
   "published": "2026-12-24T14:49:45+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-12-26",
+  "category": 1,
+  "url": "https://www.sciencedaily.com/releases/2026/12/261214215244.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/12/261214215244.htm",
+  "title": "The secret to a longer life may involve less protein, not fewer calories",
+  "source": "ScienceDaily",
+  "published": "2026-12-16T10:42:12+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-26",
+  "category": 2,
+  "url": "https://theconversation.com/truth-evidence-and-controversy-richard-dawkins-the-god-delusion-at-20-290331",
+  "norm_url": "https://theconversation.com/truth-evidence-and-controversy-richard-dawkins-the-god-delusion-at-20-290331",
+  "title": "Truth, evidence and controversy: Richard Dawkins’ The God Delusion at 20",
+  "source": "The Conversation",
+  "published": "2026-10-06T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-26",
+  "category": 3,
+  "url": "https://bbrfoundation.org/content/study-reveals-how-high-impact-autism-mutations-alter-way-proteins-interact-driving",
+  "norm_url": "https://bbrfoundation.org/content/study-reveals-how-high-impact-autism-mutations-alter-way-proteins-interact-driving",
+  "title": "Study Reveals How High-Impact Autism Mutations Alter the Way Proteins Interact, Driving Neurodevelopmental Pathology & Pointing to New Therapeutic Targets",
+  "source": "Brain & Behavior Research Foundation",
+  "published": "2026-11-05T14:00:00+00:00",
+  "focus": [
+   "Autism"
+  ]
+ },
+ {
+  "date": "2026-12-26",
+  "category": 4,
+  "url": "https://theconversation.com/problem-gaming-some-video-games-make-it-harder-to-take-a-day-off-299323",
+  "norm_url": "https://theconversation.com/problem-gaming-some-video-games-make-it-harder-to-take-a-day-off-299323",
+  "title": "Problem gaming: some video games make it harder to take a day off",
+  "source": "The Conversation",
+  "published": "2026-12-23T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-26",
+  "category": 6,
+  "url": "https://www.psychologytoday.com/us/blog/your-recipe-for-a-healthy-mind/202612/how-to-outsmart-the-7-year-itch",
+  "norm_url": "https://psychologytoday.com/us/blog/your-recipe-for-a-healthy-mind/202612/how-to-outsmart-the-7-year-itch",
+  "title": "How to Outsmart the 7-Year Itch",
+  "source": "Psychology Today",
+  "published": "2026-12-24T17:05:36+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-26",
+  "category": 7,
+  "url": "https://www.psychologytoday.com/us/blog/the-inner-life-of-foster-care/202612/the-recycling-of-grief",
+  "norm_url": "https://psychologytoday.com/us/blog/the-inner-life-of-foster-care/202612/the-recycling-of-grief",
+  "title": "The Recycling of Grief",
+  "source": "Psychology Today",
+  "published": "2026-12-24T21:49:50+00:00",
+  "focus": []
  }
 ]
