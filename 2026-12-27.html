@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Daily Impact — 27 December 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Georgia, serif;
+      background: #0a0e16 url('mainbg.png') no-repeat center center fixed;
+      background-size: cover;
+      color: #edeff2;
+      min-height: 100vh;
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 10, 5, 0.62);
+      z-index: 0;
+    }
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+    .masthead {
+      text-align: center;
+      padding: 48px 24px 36px;
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+      margin-bottom: 40px;
+    }
+    .masthead h1 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #c9a84c;
+      text-transform: uppercase;
+    }
+    .masthead .dateline {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      color: #7ecfd4;
+      text-transform: uppercase;
+    }
+    .masthead .tagline {
+      margin-top: 14px;
+      font-size: 0.95rem;
+      color: #8a9bb0;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+    .card {
+      background: rgba(12, 16, 8, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 14px;
+      padding: 32px 36px;
+      margin-bottom: 28px;
+    }
+    .section-header {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #c9a84c;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+    .news-scroll {
+      display: block;
+      max-height: 600px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+    .news-scroll::-webkit-scrollbar { width: 4px; }
+    .news-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); border-radius: 2px; }
+    .news-scroll::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.35); border-radius: 2px; }
+    .story { display: block; margin-bottom: 32px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .story:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .story-title { font-size: 1.1rem; font-weight: 700; color: #edeff2; line-height: 1.4; margin-bottom: 10px; }
+    .story-summary { font-size: 0.95rem; color: #b0bcc8; line-height: 1.7; margin-bottom: 10px; }
+    .story-impact { font-size: 0.92rem; color: #b8c8d0; line-height: 1.6; margin-bottom: 8px; font-style: normal; }
+    .story-impact strong { color: #c9a84c; font-style: normal; font-weight: 700; }
+    .story-personal { font-size: 0.92rem; color: #b8c8d0; line-height: 1.6; margin-bottom: 12px; font-style: normal; }
+    .story-personal strong { color: #c9a84c; font-style: normal; font-weight: 700; }
+    .story-source a { font-size: 0.82rem; color: #c9a84c; text-decoration: none; letter-spacing: 0.05em; }
+    .story-source a:hover { color: #7ecfd4; text-decoration: underline; }
+    .subsection-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #7ecfd4;
+      margin: 28px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(126,207,212,0.2);
+    }
+    .editorial-note { font-style: italic; font-size: 0.88rem; color: #6b7a8d; margin-bottom: 20px; line-height: 1.6; }
+    .editorial-scroll {
+      display: block;
+      max-height: 420px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+    .editorial-scroll::-webkit-scrollbar { width: 4px; }
+    .editorial-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); border-radius: 2px; }
+    .editorial-scroll::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.35); border-radius: 2px; }
+    .chat-message {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 22px;
+      width: 100%;
+    }
+    .chat-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid rgba(201,168,76,0.35);
+      flex-shrink: 0;
+      object-fit: cover;
+      background: rgba(201,168,76,0.1);
+    }
+    .chat-bubble { flex: 1; min-width: 0; }
+    .chat-name {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #c9a84c;
+      margin-bottom: 5px;
+    }
+    .chat-text {
+      font-size: 0.96rem;
+      color: #cdd5de;
+      line-height: 1.75;
+      background: rgba(255,255,255,0.04);
+      padding: 12px 16px;
+      border-radius: 0 12px 12px 12px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .dhamma-body { font-size: 0.97rem; color: #cdd5de; line-height: 1.85; }
+    .dhamma-body p { margin-bottom: 20px; }
+    .sutta-ref { margin-top: 28px; padding: 16px 20px; background: rgba(126,207,212,0.06); border-left: 3px solid #7ecfd4; border-radius: 0 8px 8px 0; font-size: 0.88rem; color: #8a9bb0; }
+    .sutta-ref a { color: #7ecfd4; text-decoration: none; }
+    .sutta-ref a:hover { text-decoration: underline; }
+    .reflection-body { font-size: 0.97rem; color: #cdd5de; line-height: 1.85; }
+    .reflection-body p { margin-bottom: 16px; }
+    .reflection-prompt {
+      margin-top: 20px;
+      font-style: italic;
+      font-size: 0.93rem;
+      color: #7ecfd4;
+      border-left: 3px solid rgba(201,168,76,0.4);
+      padding-left: 16px;
+      line-height: 1.7;
+    }
+    @media (max-width: 600px) {
+      .card { padding: 24px 20px; }
+      .page { padding: 24px 16px 60px; }
+      .chat-avatar { width: 38px; height: 38px; }
+    }
+  </style>
+<style>.story-date { font-size: 0.78rem; color: #7ecfd4; letter-spacing: 0.05em; margin-bottom: 8px; }</style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="page">
+    <div class="masthead">
+      <h1>The Daily Impact</h1>
+      <div class="dateline">Sunday, 27 December 2026 · Bangkok</div>
+      <div class="tagline">Intelligence for decision-makers, builders, investors and mobile professionals — verified, concise, and strategic.</div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">News</div>
+      <div class="news-scroll">
+
+        <div class="story">
+          <div class="story-title">Russian missiles hit Kyiv hours after Christmas truce expires</div>
+          <div class="story-date" data-published="2026-12-27T04:11+07:00" data-kind="general">Published 27 Dec 2026, 04:11 Bangkok</div>
+          <div class="story-summary">Russian strikes on Kyiv killed one person and wounded 13 shortly after a 48-hour, US-backed Christmas ceasefire ended. Moscow and Kyiv accused each other of violations, though Russia's Defense Ministry said the truce was "overall" observed and that two more holiday truces are planned. President Zelensky warned that Moscow is preparing a "massive" new strike.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Short, choreographed truces show diplomacy is alive but not yet converging on a durable settlement, and the risk of a large escalation remains.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Treat European energy, defense and grain-linked exposures as headline-sensitive into early January. Mobile professionals routing through Central and Eastern Europe should watch airspace notices.</div>
+          <div class="story-source"><a href="https://www.france24.com/en/europe/20261226-russian-strikes-on-kyiv-kill-1-wound-13-after-christmas-ceasefire-ends" target="_blank" rel="noopener noreferrer">France 24</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Poland and Finland report new Russian airspace incursions</div>
+          <div class="story-date" data-published="2026-12-26T00:00+07:00" data-kind="general">Published 26 Dec 2026 (time not stated)</div>
+          <div class="story-summary">Poland's military said a Russian drone entered its airspace on Saturday and was likely diverted by Ukrainian electronic interference; a team searched near Hrubieszow. Finland reported a suspected violation by a Russian military plane over the Gulf of Finland and said an object shot down two days earlier was probably an armed cruise missile. The incidents came as Russia resumed attacks after the ceasefire.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Repeated spillover onto NATO territory tests alliance thresholds and raises the cost of any miscalculation along the eastern flank.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Baltic and Nordic logistics, aviation and insurance costs are the pressure points. Companies with operations there should confirm contingency routing and coverage terms.</div>
+          <div class="story-source"><a href="https://www.aljazeera.com/news/2026/12/26/poland-and-finland-report-new-russian-military-airspace-violations" target="_blank" rel="noopener noreferrer">Al Jazeera</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">DR Congo Ebola toll passes 7,000 in worst outbreak on record</div>
+          <div class="story-date" data-published="2026-12-26T17:12+07:00" data-kind="general">Published 26 Dec 2026, 17:12 Bangkok</div>
+          <div class="story-summary">Government data show 7,021 deaths and nearly 14,000 confirmed cases across eight provinces since the outbreak was declared on 15 May. It involves the Bundibugyo species, for which no licensed vaccine or cure exists. More than half of those infected have died, and over 60% of deaths occur outside treatment centres.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Without a licensed countermeasure, containment depends on community-level surveillance, which is failing where deaths occur outside clinics.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Direct travel risk is limited for most, but watch for border screening changes in Central and East Africa. Biotech and diagnostics investors may see renewed interest in Bundibugyo-specific candidates.</div>
+          <div class="story-source"><a href="https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows" target="_blank" rel="noopener noreferrer">France 24</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Bitcoin holds near $50,000 as ETF inflows return into 2027</div>
+          <div class="story-date" data-published="2026-12-27T04:56+07:00" data-kind="market">Published 27 Dec 2026, 04:56 Bangkok</div>
+          <div class="story-summary">Bitcoin slipped 0.99% to $49,362 after briefly topping $50,000 over the holiday. Ethereum fell 0.76% to $1,575.82 and Solana 1.97% to $60.15. US spot Bitcoin ETFs took in about $281.7 million on Christmas Eve, though they recorded their first annual net outflows this year. The article cites a Fed rate rise in December and a strong dollar as headwinds.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Flow data, not price alone, is the signal: a sustained ETF bid and a decisive close above $50,000 would mark a real change in tone.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Thin holiday liquidity exaggerates moves, so avoid reading too much into one session. Size positions for volatility and a possible further Fed tightening in 2027.</div>
+          <div class="story-source"><a href="https://www.fool.com/coverage/stock-market-today/2026/12/26/crypto-market-today-dec-26-crypto-markets-show-signs-of-life-as-bitcoin-holds-near-usd50-000-heading-into-2027/" target="_blank" rel="noopener noreferrer">The Motley Fool</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Gold steady near $3,637 in thin holiday session as Fed tightening looms</div>
+          <div class="story-date" data-published="2026-12-26T11:16+07:00" data-kind="market">Published 26 Dec 2026, 11:16 Bangkok</div>
+          <div class="story-summary">Spot gold was little changed at US$3,637 an ounce at Friday's close in a quiet holiday session. The briefing notes the Fed raised rates 25 basis points on 9 December to 4%–4.25% on a 12–0 vote, while Brazil's central bank held its Selic at 13.75%. Japan's November housing starts rose 4.9% year on year.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Gold is holding firm despite a hiking Fed, suggesting demand tied to geopolitical hedging rather than rate expectations alone.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> A rising-rate environment favours cash yields, but a metal hedge still earns its place against conflict risk. Rebalance at year-end rather than chase thin-market moves.</div>
+          <div class="story-source"><a href="https://www.riotimesonline.com/global-economy-briefing-december-26-2026" target="_blank" rel="noopener noreferrer">The Rio Times</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Tencent releases open-weight Hy4.1 Flash, narrowing the gap with DeepSeek at far lower cost</div>
+          <div class="story-date" data-published="2026-12-26T00:00+07:00" data-kind="general">Published 26 Dec 2026 (time not stated)</div>
+          <div class="story-summary">Tencent's new open-weight model handles text and image inputs with a 1M-token context, activating roughly 12B of 220B parameters per token. Tencent says it trails DeepSeek V4.1-Flash slightly on an internal office benchmark at about 5 cents per task versus nearly 40 cents. It completes 74.9% of OSWorld 2.1 computer-use tasks versus DeepSeek's reported 83.3%.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Cost per task, not peak capability, is becoming the competitive axis, and Chinese labs are pushing it hard with open weights. Figures are company-reported.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> Cheaper open models make self-hosted automation of office workflows more viable. Test on your own tasks before trusting vendor benchmarks.</div>
+          <div class="story-source"><a href="https://the-decoder.com/tencent-claims-hy4-1-flash-nearly-matches-deepseek-on-office-work-for-far-less/" target="_blank" rel="noopener noreferrer">The Decoder</a></div>
+        </div>
+
+        <div class="story">
+          <div class="story-title">Astronauts to attempt second spacewalk to replace failed ISS cooling pump</div>
+          <div class="story-date" data-published="2026-12-26T00:00+07:00" data-kind="general">Published 26 Dec 2026 (time not stated)</div>
+          <div class="story-summary">Canadian Joshua Kutryk and NASA's Anil Menon will spacewalk Sunday at 12:30 p.m. GMT to replace a pump in one of the station's two external cooling loops, which shut down unexpectedly on Monday. On a Christmas Eve spacewalk they detached two of four ammonia lines but a stuck clamp blocked a third. NASA says the crew is safe, the other loop is normal, and a third spacewalk may follow.</div>
+          <div class="story-impact"><strong>Why it matters:</strong> Thermal control is a single-point-of-failure issue for an ageing station, and the repair tests orbital maintenance as commercial successors are planned.</div>
+          <div class="story-personal"><strong>What it might mean for you:</strong> For space-sector investors, this underscores the value of serviceable, redundant design. Expect schedule risk on station-dependent research and payload contracts.</div>
+          <div class="story-source"><a href="https://phys.org/news/2026-12-astronauts-spacewalk-iss-cooling.html" target="_blank" rel="noopener noreferrer">Phys.org</a></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">Editorial</div>
+      <div class="editorial-note">This is an imaginative editorial device. These figures are fictional constructions. These are not real quotations or historical claims.</div>
+      <div class="editorial-scroll">
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="aristotle.jpeg" alt="Aristotle">
+          <div class="chat-bubble">
+            <div class="chat-name">Aristotle</div>
+            <div class="chat-text">A truce of forty-eight hours is a mean between war and peace only in name. Virtue is a settled habit, and the Kyiv strikes show that neither side has formed the habit of peace. Judge the Ebola toll the same way: a city that lacks the habit of care cannot improvise it in an epidemic.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="seneca.jpeg" alt="Seneca the Younger">
+          <div class="chat-bubble">
+            <div class="chat-name">Seneca the Younger</div>
+            <div class="chat-text">We suffer more in imagination than in reality. Bitcoin at fifty thousand, gold at thirty-six hundred: men stare at the board as though fortune had promised them something. Fortune promises nothing. Hold your wealth loosely, and you will hold your temper too.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="confucius.jpeg" alt="Confucius">
+          <div class="chat-bubble">
+            <div class="chat-name">Confucius</div>
+            <div class="chat-text">When names are not correct, affairs do not succeed. Call a two-day pause a "ceasefire" and men expect peace; call it a pause and they prepare. A ruler who wants trust must first make his word reliable. Without trust, no state can stand.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="leonardo.jpeg" alt="Leonardo da Vinci">
+          <div class="chat-bubble">
+            <div class="chat-name">Leonardo da Vinci</div>
+            <div class="chat-text">Ah, a failed pump on the station, and two men with a stuck clamp! I love it. Every machine teaches by breaking. Study the clamp, sketch it, ask why it jammed. Redundancy is not waste; it is the wisdom of a good bridge-builder who sleeps at night.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="sartre.jpeg" alt="Jean-Paul Sartre">
+          <div class="chat-bubble">
+            <div class="chat-name">Jean-Paul Sartre</div>
+            <div class="chat-text">Everyone speaks of drones that "wandered" into Poland. Drones do not wander; people choose. A state that sends a machine across a border has chosen, and bad faith is pretending otherwise. We are condemned to be responsible, even for our algorithms.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="tesla.jpeg" alt="Nikola Tesla">
+          <div class="chat-bubble">
+            <div class="chat-name">Nikola Tesla</div>
+            <div class="chat-text">Tencent activates twelve billion of two hundred twenty billion parameters per token. Efficiency! Nature never wastes current. The future belongs to whoever extracts the most work from the least energy, and for five cents a task the world will build astonishing things. Or terrible ones.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="carljung.jpeg" alt="Carl Jung">
+          <div class="chat-bubble">
+            <div class="chat-name">Carl Jung</div>
+            <div class="chat-text">Notice the shadow in today's headlines. A truce is declared, and what is denied returns at once as missiles. What we refuse to look at in ourselves we project onto an enemy. Nations behave exactly like individuals here, only louder.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="stevejobs.jpeg" alt="Steve Jobs">
+          <div class="chat-bubble">
+            <div class="chat-name">Steve Jobs</div>
+            <div class="chat-text">Everyone's cheering a cheaper model. Cheap is not the point. Does it feel inevitable when you use it? Benchmarks are a spreadsheet. Product is taste. Most of these agents complete seventy-five percent of tasks, and the other twenty-five is where customers leave.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="brucelee.jpeg" alt="Bruce Lee">
+          <div class="chat-bubble">
+            <div class="chat-name">Bruce Lee</div>
+            <div class="chat-text">Be water. Bitcoin spent the week bouncing off fifty thousand like a fighter hitting a wall. Stop fighting the wall. Flow around it, adapt, and keep your stance. Rigid traders break; supple ones survive the holiday lull.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="einstein.jpeg" alt="Albert Einstein">
+          <div class="chat-bubble">
+            <div class="chat-name">Albert Einstein</div>
+            <div class="chat-text">I find it curious that we can fix a pump in orbit yet cannot fix our quarrels on a continent. The physics is easy; the politics is hard. Seven thousand dead from one virus, and we lack a vaccine. Priorities are a moral experiment, and we are failing the control group.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="seneca.jpeg" alt="Seneca the Younger">
+          <div class="chat-bubble">
+            <div class="chat-name">Seneca the Younger</div>
+            <div class="chat-text">Aristotle, you ask for habit, and I agree, but the habit begins with the individual. Rehearse the loss of the thing you cherish, and the strike on Kyiv lands less like a shock and more like a lesson.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="tesla.jpeg" alt="Nikola Tesla">
+          <div class="chat-bubble">
+            <div class="chat-name">Nikola Tesla</div>
+            <div class="chat-text">Steve, taste is fine, but taste does not run on an empty battery. Make it cheap enough and you will be unable to stop it. Whether it feels inevitable is a luxury of those who already have electricity.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="aristotle.jpeg" alt="Aristotle">
+          <div class="chat-bubble">
+            <div class="chat-name">Aristotle</div>
+            <div class="chat-text">Seneca, rehearsal is useful, yet a community cannot rehearse its way out of an epidemic. Practical wisdom needs institutions: clinics, supply lines, laws. One man's calm is not a polis.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="stevejobs.jpeg" alt="Steve Jobs">
+          <div class="chat-bubble">
+            <div class="chat-name">Steve Jobs</div>
+            <div class="chat-text">Nikola, you're half right. Cheap gets you adopted once. Care gets you adopted for ten years. Someone has to say no to the nineteen features nobody needs.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="confucius.jpeg" alt="Confucius">
+          <div class="chat-bubble">
+            <div class="chat-name">Confucius</div>
+            <div class="chat-text">Aristotle speaks of institutions. I would add that institutions are only the bones; ritual and sincere conduct are the flesh. A clinic without trusted people in it is an empty house.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="sartre.jpeg" alt="Jean-Paul Sartre">
+          <div class="chat-bubble">
+            <div class="chat-name">Jean-Paul Sartre</div>
+            <div class="chat-text">Confucius, "ritual" can become another way of hiding from freedom. Though I admit that a shared script is what lets strangers trust one another across a border. Perhaps freedom needs a form.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="leonardo.jpeg" alt="Leonardo da Vinci">
+          <div class="chat-bubble">
+            <div class="chat-name">Leonardo da Vinci</div>
+            <div class="chat-text">Reframing Sartre and Confucius: a bridge needs both stone and span. Form is the stone, freedom the arch's open space. Neither holds the load alone.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="einstein.jpeg" alt="Albert Einstein">
+          <div class="chat-bubble">
+            <div class="chat-name">Albert Einstein</div>
+            <div class="chat-text">Leonardo, lovely, and note that the arch carries load by compression. The nations here are in tension, not compression. Perhaps the question is how to turn one into the other.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="carljung.jpeg" alt="Carl Jung">
+          <div class="chat-bubble">
+            <div class="chat-name">Carl Jung</div>
+            <div class="chat-text">Steve, you speak of the twenty-five percent that fails. That is the unconscious of every product: the part we did not design for. The market always returns to collect it.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="brucelee.jpeg" alt="Bruce Lee">
+          <div class="chat-bubble">
+            <div class="chat-name">Bruce Lee</div>
+            <div class="chat-text">Seneca, rehearsing loss is good training. But do not rehearse so long you forget to move. Practice, then act. Absorb what is useful, discard the rest.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="sartre.jpeg" alt="Jean-Paul Sartre">
+          <div class="chat-bubble">
+            <div class="chat-name">Jean-Paul Sartre</div>
+            <div class="chat-text">Bruce, "be water" is a fine slogan, but water does not choose. A trader who flows with the market has surrendered his choice to the current. Flow, yes, but decide where.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="einstein.jpeg" alt="Albert Einstein">
+          <div class="chat-bubble">
+            <div class="chat-name">Albert Einstein</div>
+            <div class="chat-text">Reframing Tesla and Jobs: efficiency and elegance are one thing seen from two sides. A good theory is both cheap in assumptions and beautiful. If either fails, I suspect the theory.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="seneca.jpeg" alt="Seneca the Younger">
+          <div class="chat-bubble">
+            <div class="chat-name">Seneca the Younger</div>
+            <div class="chat-text">Bruce, fair. A philosopher who only rehearses is a coward in a robe. Let him meditate at dawn and act before noon.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="brucelee.jpeg" alt="Bruce Lee">
+          <div class="chat-bubble">
+            <div class="chat-name">Bruce Lee</div>
+            <div class="chat-text">Sartre, I take the point. Water chooses its shape when it meets a vessel; the vessel is the choice. Pick your vessel, then flow.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="carljung.jpeg" alt="Carl Jung">
+          <div class="chat-bubble">
+            <div class="chat-name">Carl Jung</div>
+            <div class="chat-text">Reframing Einstein: the beauty he trusts is the psyche recognising itself in a pattern. Elegance is less a property of the theory than a meeting between mind and world.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="confucius.jpeg" alt="Confucius">
+          <div class="chat-bubble">
+            <div class="chat-name">Confucius</div>
+            <div class="chat-text">Jung, your meeting between mind and world is what I call cultivation. Study without thought is vain, thought without study is dangerous. Return to the lesson each morning.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="stevejobs.jpeg" alt="Steve Jobs">
+          <div class="chat-bubble">
+            <div class="chat-name">Steve Jobs</div>
+            <div class="chat-text">Einstein, I'll steal that. Cheap in assumptions, beautiful in result. That's a product spec. Ship the one where both are true, and delete the rest.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="aristotle.jpeg" alt="Aristotle">
+          <div class="chat-bubble">
+            <div class="chat-name">Aristotle</div>
+            <div class="chat-text">Reframing Confucius and Jung: cultivation is the road, the meeting is the destination, and both are found in the daily practice of ordinary acts. The good life is an activity, not a possession.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="leonardo.jpeg" alt="Leonardo da Vinci">
+          <div class="chat-bubble">
+            <div class="chat-name">Leonardo da Vinci</div>
+            <div class="chat-text">Then let us end as we began: with a repair. Fix the pump, fix the clinic, fix the habit. Small, careful, repeated. Nothing great is made otherwise.</div>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <img class="chat-avatar" src="tesla.jpeg" alt="Nikola Tesla">
+          <div class="chat-bubble">
+            <div class="chat-name">Nikola Tesla</div>
+            <div class="chat-text">Agreed, Leonardo, and may the current run in the right direction for once. Happy new year to the engineers, who will do the real work while we talk.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">Dhamma Corner</div>
+      <div class="dhamma-body">
+        <p>A week of headlines: a truce that lasted two days, drones crossing borders, an epidemic with no cure, a market that rises and falls on holiday thin air. For anyone who must act on this information, the first discipline is not analysis but how one receives it.</p>
+        <p>In the Sallatha Sutta, the Buddha teaches that an untrained person, touched by a painful feeling, sorrows, laments and is distraught. That person feels two pains, as if a man were struck by one arrow and then by a second. The trained disciple, touched by the same painful feeling, feels only the first. The second arrow is the mental reaction: the dread, the resentment, the spiral of rumination layered on top of what has actually happened.</p>
+        <p>This is a precise tool for modern leaders. The Kyiv strike, the Ebola figures, a Bitcoin candle: these are first arrows, real events with real consequences that deserve a clear response. The second arrow is the sleepless scrolling, the panic trade, the sharp message sent in anger, the cynicism that says nothing matters. It is optional. The sutta does not ask for indifference; it describes a mind that feels what is there and still sees clearly enough to act well.</p>
+        <p>The same text notes that pleasant feelings also have a hook. When pleasure arises, the untrained person delights in it and is bound by craving. A rally, a funding round, a successful launch: these too can become a second arrow if we cling to them and fear their ending. Impermanence cuts in both directions.</p>
+        <p>For the investor, this suggests a simple practice before any decision: name the first arrow in a single sentence, then ask what in the response comes from the second. For the founder, it means letting a hard piece of news land and be felt, then choosing action from steadiness rather than alarm. For the nomad, far from familiar structures, it means noticing that the sense of precarity is partly a story the mind adds to uncertain circumstances.</p>
+        <p>Compassion belongs here too. Seven thousand deaths and a city under missile fire are not abstractions. Steadiness is not coldness; a settled mind is better able to help. Let the first arrow be felt with care, decline the second, and act with what is left.</p>
+        <div class="sutta-ref">
+          <strong>Reference:</strong> Sallatha Sutta, "The Arrow," Saṁyutta Nikāya 36.6 —
+          <a href="https://suttacentral.net/sn36.6/en/sujato" target="_blank" rel="noopener noreferrer">suttacentral.net/sn36.6</a>
+        </div>
+      </div>
+    </div>
+
+    
+    <!-- SECTION: TODAY'S ESSENTIAL READING (added by essential_reading.py) -->
+    
+<style>
+  .essential-reading .reading-category { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; opacity: .75; margin: 0 0 .35rem; }
+  .essential-reading .story-title a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; }
+  .essential-reading .story-title a:hover { opacity: .8; }
+  .essential-reading .reading-meta { font-size: .85rem; opacity: .75; margin: .35rem 0 .6rem; }
+  .essential-reading .reading-omitted { font-style: italic; opacity: .8; }
+</style>
+    <div class="card essential-reading">
+      <div class="section-header">Today's Essential Reading</div>
+      <div class="story"><div class="reading-category">1. Health and Wellness</div><div class="story-title"><a href="https://www.sciencedaily.com/releases/2026/12/261220024136.htm" target="_blank" rel="noopener noreferrer">Eating more fiber helps lower blood pressure, and we may finally know why</a></div><div class="reading-meta">Source: ScienceDaily · Published: 24 Dec 2026 · Reading time: 3 minutes</div><div class="story-summary"><strong>Summary:</strong> Fibre&#x27;s blood-pressure benefit may run through an unexpected route: the immune system. Monash University researchers report that killer T cells, better known for fighting viruses and cancer, can sense the acidity created when gut bacteria ferment fibre, and use that signal to restrain inflammation linked to hypertension. In preclinical models, one week of a high-fibre diet made the large intestine more acidic, while animals lacking the acid-sensing receptor GPR65 developed high blood pressure and scarring of the heart and kidneys. Human genetic data link the receptor to cardiovascular disease, and an earlier clinical study found less acidic guts in hypertensive people. The work is preclinical, but fibre is cheap and safe.</div></div>
+      <div class="story"><div class="reading-category">2. Religion and Spirituality</div><div class="story-title"><a href="https://www.mindful.org/rituals-for-reflection-a-practice-for-honoring-grief-joy/" target="_blank" rel="noopener noreferrer">Rituals for Reflection: A Practice for Honoring Grief &amp; Joy</a></div><div class="reading-meta">Source: Mindful · Published: 26 Dec 2026 · Reading time: 4 minutes</div><div class="story-summary"><strong>Summary:</strong> A mindfulness educator offers a gentle, schedule-free alternative to the pressure to feel the &quot;right&quot; emotion at the &quot;right&quot; time. After losing her father at 20, Janice Martellucci developed reflection rituals built on three steps: visualise welcoming whatever feeling or memory arises as a beloved visitor; listen with compassion and without agenda, perhaps with a hand on the heart; and speak your love aloud, to a friend, a pet or the wind. Her own example is a wind chime that now prompts a quiet greeting to her father and is echoed by her son. The piece is personal rather than empirical, but it treats grief and joy as equally worth meeting, with no finish line.</div></div>
+      <div class="story"><div class="reading-category">3. Psychology, Psychiatry, and Mental Health</div><div class="story-title"><a href="https://neurosciencenews.com/crispr-genetics-autism-32415/" target="_blank" rel="noopener noreferrer">CRISPR Enhancer Editing Rescues Autism Brain Organoids</a></div><div class="reading-meta">Source: Neuroscience News · Published: 13 Nov 2026 · Reading time: 5 minutes</div><div class="story-summary"><strong>Summary:</strong> Autism-linked mutations often leave one working copy of a key gene, and a UCLA team reports a way to turn that copy up without overshooting. Using a modified CRISPR activation technique aimed at noncoding enhancers, the dimmer dials of gene expression, they boosted CHD8 and SCN2A in human stem-cell-derived neurons and cortical organoids. Tissue growth and neuronal firing moved back toward typical patterns in mutated cells, while healthy cell lines were left alone, and timing mattered: rescue was strongest in particular developmental windows. This is strictly early-stage, in vitro work, and the authors stress that delivery across the blood-brain barrier and efficacy beyond early development remain major hurdles, so it is a direction, not a therapy.</div></div>
+      <div class="story"><div class="reading-category">4. Social Media and Sociocultural Trends</div><div class="story-title"><a href="https://restofworld.org/2026/workers-cooperatives-ai-alternatives/" target="_blank" rel="noopener noreferrer">How grassroots workers are taking back AI power</a></div><div class="reading-meta">Source: Rest of World · Published: 23 Dec 2026 · Reading time: 5 minutes</div><div class="story-summary"><strong>Summary:</strong> Debates about AI usually ask which nations can rival America and China; this piece asks what happens when farmers, workers and cooperatives build and govern the systems themselves. It describes a solidarity stack that places each layer, from energy and compute to data, models and labour, under democratic ownership, with 1.2 million workers in 53 countries already contributing. Examples include Brazil&#x27;s Iaraa farming chatbot, Argentine cooperatives&#x27; tool for anonymising court rulings, and a Tanzanian data cooperative. The author is candid about limits: projects are scattered, and even Iaraa runs largely on Claude and Chinese open models. The proposed lever is demand, with unions and public bodies committing to buy from providers meeting solidarity standards.</div></div>
+      <div class="story"><div class="reading-category">5. Alternative Medicine and Herbology</div><div class="story-title"><a href="https://biz.heraldcorp.com/article/10927527" target="_blank" rel="noopener noreferrer">&#x27;Looks safe, but isn&#x27;t&#x27;: Natural supplements linked to liver damage 29 times the normal level</a></div><div class="reading-meta">Source: The Herald Business · Published: 5 Nov 2026 · Reading time: 5 minutes</div><div class="story-summary"><strong>Summary:</strong> A series of studies this year suggests that supplements prized for their natural origins can occasionally injure the liver. The report opens with a 27-year-old who developed jaundice three days after starting ashwagandha, with liver enzymes about 29 times the upper normal limit. A review of 26 ashwagandha cases found most patients recovered after stopping, though severe cases needed intensive care or transplants. The US Pharmacopeia reviewed about 30 turmeric cases and recommended a liver warning, and Health Canada made such labels mandatory. Reactions look idiosyncratic rather than dose-related, and 72 percent of green tea extract cases carried the gene variant HLA-B*35:01. Caveat: case reports skew towards severe outcomes, so true frequency remains unknown.</div></div>
+      <div class="story"><div class="reading-category">6. Sex and Relationships</div><div class="story-title"><a href="https://www.psychologytoday.com/us/blog/in-the-name-of-love/202612/can-love-that-starts-fast-last-long" target="_blank" rel="noopener noreferrer">Can Love That Starts Fast Last Long?</a></div><div class="reading-meta">Source: Psychology Today · Published: 26 Dec 2026 · Reading time: 6 minutes</div><div class="story-summary"><strong>Summary:</strong> Intense attraction can start a relationship quickly, but does it help love last? The author argues the problem is not passion itself but the gap between what we feel and what we know. Love at first sight, the author says, is not blind but nearsighted: it may perceive something real while we fill the gaps with imagination and projection, assuming an attractive person is also tolerant, generous and trustworthy. If those assumptions prove right, a passionate start can be a fine foundation; if wrong, attraction may lead us to excuse troubling behaviour. Fast beginnings are neither a guarantee nor an obstacle, and time alone is not enough. This is philosophical reflection, illustrated with reader anecdotes, rather than new empirical evidence.</div></div>
+      <div class="story"><div class="reading-category">7. Parenting and Special Needs</div><div class="story-title"><a href="https://www.psychologytoday.com/us/blog/the-real-science-of-motivation/202612/2-ways-to-want-your-child-to-be-happy-only-one-helps" target="_blank" rel="noopener noreferrer">There Are 2 Ways to Want Your Child to Be Happy. Only One Helps.</a></div><div class="reading-meta">Source: Psychology Today · Published: 26 Dec 2026 · Reading time: 4 minutes</div><div class="story-summary"><strong>Summary:</strong> Wanting your child to be happy sounds like an unambiguous good, but two studies in Emotion suggest the framing matters. In the first, 238 American parents ranked goals for their children&#x27;s future; those who valued future happiness more reported no more positive emotion, life satisfaction or closeness, and no less conflict, over the following week. In the second, 130 parents were followed for a month, and those motivated by their child&#x27;s happiness in everyday caregiving showed a completely different pattern. The distinction is between an abstract aspiration and daily attentiveness. The findings are correlational, and the author notes that supporting happiness means tolerating a child&#x27;s sadness and frustration rather than trying to eliminate them.</div></div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">Personal Reflection</div>
+      <div class="reflection-body">
+        <p>This year closes with news of truces that don't hold and numbers that climb. You may have noticed how quickly a headline becomes a mood, and how the mood then quietly directs your day. Between the event and your response there is a small space, easy to miss. In that space, you choose what to carry into the new year and what to set down. Not everything that reaches you is yours to hold. Some of it simply asks to be seen, felt, and let go.</p>
+        <div class="reflection-prompt">What are you carrying into next year that was never yours to carry?</div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

@@ -3498,5 +3498,77 @@
   "source": "Psychology Today",
   "published": "2026-12-24T17:05:36+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-12-27",
+  "category": 1,
+  "url": "https://www.sciencedaily.com/releases/2026/12/261220024136.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/12/261220024136.htm",
+  "title": "Eating more fiber helps lower blood pressure, and we may finally know why",
+  "source": "ScienceDaily",
+  "published": "2026-12-24T14:22:59+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-27",
+  "category": 2,
+  "url": "https://www.mindful.org/rituals-for-reflection-a-practice-for-honoring-grief-joy/",
+  "norm_url": "https://mindful.org/rituals-for-reflection-a-practice-for-honoring-grief-joy",
+  "title": "Rituals for Reflection: A Practice for Honoring Grief & Joy",
+  "source": "Mindful",
+  "published": "2026-12-26T15:55:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-27",
+  "category": 3,
+  "url": "https://neurosciencenews.com/crispr-genetics-autism-32415/",
+  "norm_url": "https://neurosciencenews.com/crispr-genetics-autism-32415",
+  "title": "CRISPR Enhancer Editing Rescues Autism Brain Organoids",
+  "source": "Neuroscience News",
+  "published": "2026-11-13T20:33:43+00:00",
+  "focus": [
+   "Autism"
+  ]
+ },
+ {
+  "date": "2026-12-27",
+  "category": 4,
+  "url": "https://restofworld.org/2026/workers-cooperatives-ai-alternatives/",
+  "norm_url": "https://restofworld.org/2026/workers-cooperatives-ai-alternatives",
+  "title": "How grassroots workers are taking back AI power",
+  "source": "Rest of World",
+  "published": "2026-12-23T11:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-27",
+  "category": 5,
+  "url": "https://biz.heraldcorp.com/article/10927527",
+  "norm_url": "https://biz.heraldcorp.com/article/10927527",
+  "title": "'Looks safe, but isn't': Natural supplements linked to liver damage 29 times the normal level",
+  "source": "The Herald Business",
+  "published": "2026-11-05T13:10:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-27",
+  "category": 6,
+  "url": "https://www.psychologytoday.com/us/blog/in-the-name-of-love/202612/can-love-that-starts-fast-last-long",
+  "norm_url": "https://psychologytoday.com/us/blog/in-the-name-of-love/202612/can-love-that-starts-fast-last-long",
+  "title": "Can Love That Starts Fast Last Long?",
+  "source": "Psychology Today",
+  "published": "2026-12-26T15:24:26+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-27",
+  "category": 7,
+  "url": "https://www.psychologytoday.com/us/blog/the-real-science-of-motivation/202612/2-ways-to-want-your-child-to-be-happy-only-one-helps",
+  "norm_url": "https://psychologytoday.com/us/blog/the-real-science-of-motivation/202612/2-ways-to-want-your-child-to-be-happy-only-one-helps",
+  "title": "There Are 2 Ways to Want Your Child to Be Happy. Only One Helps.",
+  "source": "Psychology Today",
+  "published": "2026-12-26T19:45:33+00:00",
+  "focus": []
  }
 ]
