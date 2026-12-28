@@ -3570,5 +3570,77 @@
   "source": "Psychology Today",
   "published": "2026-12-26T19:45:33+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-12-28",
+  "category": 1,
+  "url": "https://www.sciencedaily.com/releases/2026/12/261214215244.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/12/261214215244.htm",
+  "title": "The secret to a longer life may involve less protein, not fewer calories",
+  "source": "ScienceDaily",
+  "published": "2026-12-16T10:42:12+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-28",
+  "category": 2,
+  "url": "https://www.mindful.org/fear-is-here-a-kinder-way-to-look-back-on-your-year/",
+  "norm_url": "https://mindful.org/fear-is-here-a-kinder-way-to-look-back-on-your-year",
+  "title": "Fear Is Here: A Kinder Way to Look Back on Your Year",
+  "source": "Mindful",
+  "published": "2026-12-25T15:29:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-28",
+  "category": 3,
+  "url": "https://www.psychologytoday.com/us/blog/personalized-medicine-in-psychiatry/202612/adhd-in-the-time-of-idi-amin",
+  "norm_url": "https://psychologytoday.com/us/blog/personalized-medicine-in-psychiatry/202612/adhd-in-the-time-of-idi-amin",
+  "title": "ADHD in the Time of Idi Amin",
+  "source": "Psychology Today",
+  "published": "2026-12-27T14:09:51+00:00",
+  "focus": [
+   "ADHD"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "category": 4,
+  "url": "https://theconversation.com/why-we-cant-get-enough-of-dystopian-stories-299351",
+  "norm_url": "https://theconversation.com/why-we-cant-get-enough-of-dystopian-stories-299351",
+  "title": "Why we can’t get enough of dystopian stories",
+  "source": "The Conversation",
+  "published": "2026-12-23T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-28",
+  "category": 5,
+  "url": "https://www.gov.uk/government/publications/8th-december-2026-committee-on-toxicity-meeting/herb-induced-liver-injury-draft-state-of-the-science-paper",
+  "norm_url": "https://gov.uk/government/publications/8th-december-2026-committee-on-toxicity-meeting/herb-induced-liver-injury-draft-state-of-the-science-paper",
+  "title": "Herb Induced Liver Injury - draft state of the science paper",
+  "source": "GOV.UK",
+  "published": "2026-12-01T11:56:20+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-28",
+  "category": 6,
+  "url": "https://greatergood.berkeley.edu/article/item/can_you_take_a_different_perspective_on_family_who_hurt_you",
+  "norm_url": "https://greatergood.berkeley.edu/article/item/can_you_take_a_different_perspective_on_family_who_hurt_you",
+  "title": "Can You Take a Different Perspective on Family Who Hurt You?",
+  "source": "Greater Good Magazine",
+  "published": "2026-12-21T16:43:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-28",
+  "category": 7,
+  "url": "https://theconversation.com/four-ways-to-make-christmas-more-welcoming-for-autistic-people-299328",
+  "norm_url": "https://theconversation.com/four-ways-to-make-christmas-more-welcoming-for-autistic-people-299328",
+  "title": "Four ways to make Christmas more welcoming for autistic people",
+  "source": "The Conversation",
+  "published": "2026-12-21T00:00:00+00:00",
+  "focus": []
  }
 ]
