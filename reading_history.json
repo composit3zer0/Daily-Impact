@@ -3642,5 +3642,77 @@
   "source": "The Conversation",
   "published": "2026-12-21T00:00:00+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-12-29",
+  "category": 1,
+  "url": "https://www.npr.org/2026/12/28/nx-s1-6072199/glp1-longevity-drug-aging-disease",
+  "norm_url": "https://npr.org/2026/12/28/nx-s1-6072199/glp1-longevity-drug-aging-disease",
+  "title": "Could GLP-1s be a longevity drug — or is the hype ahead of the science?",
+  "source": "NPR Shots",
+  "published": "2026-12-28T10:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-29",
+  "category": 2,
+  "url": "https://www.christianitytoday.com/2026/12/the-gospel-bigger-than-conversions-culture-wars/",
+  "norm_url": "https://christianitytoday.com/2026/12/the-gospel-bigger-than-conversions-culture-wars",
+  "title": "The Gospel Is Bigger Than Conversions and Culture Wars - Christianity Today",
+  "source": "Christianity Today",
+  "published": "2026-12-17T11:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-29",
+  "category": 3,
+  "url": "https://neurosciencenews.com/brain-signature-autism-sleep-32514/",
+  "norm_url": "https://neurosciencenews.com/brain-signature-autism-sleep-32514",
+  "title": "Brain Signature Detects Profound Autism Risk in Toddlers as Young as 1",
+  "source": "Neuroscience News",
+  "published": "2026-12-21T20:28:56+00:00",
+  "focus": [
+   "Autism"
+  ]
+ },
+ {
+  "date": "2026-12-29",
+  "category": 4,
+  "url": "https://www.the74million.org/article/gen-z-is-in-its-anti-algorithm-era/",
+  "norm_url": "https://the74million.org/article/gen-z-is-in-its-anti-algorithm-era",
+  "title": "Gen Z Is in Its Anti-Algorithm Era",
+  "source": "the74million.org",
+  "published": "2026-11-11T15:30:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-29",
+  "category": 5,
+  "url": "https://sciencebasedmedicine.org/fda-approving-clinical-trial-injecting-bleach-into-cancerous-tumors/",
+  "norm_url": "https://sciencebasedmedicine.org/fda-approving-clinical-trial-injecting-bleach-into-cancerous-tumors",
+  "title": "The FDA approving a clinical trial by a nonphysician injecting bleach into cancerous tumors is peak 2026 MAHA",
+  "source": "Science-Based Medicine",
+  "published": "2026-12-28T08:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-29",
+  "category": 6,
+  "url": "https://www.psychologytoday.com/us/blog/understanding-the-erotic-code/202612/who-gets-to-decide-what-counts-as-real-sex",
+  "norm_url": "https://psychologytoday.com/us/blog/understanding-the-erotic-code/202612/who-gets-to-decide-what-counts-as-real-sex",
+  "title": "Who Gets to Decide What Counts as Real Sex?",
+  "source": "Psychology Today",
+  "published": "2026-12-28T17:59:12+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-29",
+  "category": 7,
+  "url": "https://neurosciencenews.com/language-adhd-child-development-32518/",
+  "norm_url": "https://neurosciencenews.com/language-adhd-child-development-32518",
+  "title": "11-Item Scale Spots Children Needing Support Early",
+  "source": "Neuroscience News",
+  "published": "2026-12-28T19:46:02+00:00",
+  "focus": []
  }
 ]
