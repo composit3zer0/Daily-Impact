@@ -3714,5 +3714,67 @@
   "source": "Neuroscience News",
   "published": "2026-12-28T19:46:02+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-12-30",
+  "category": 1,
+  "url": "https://www.sciencedaily.com/releases/2026/12/261221080327.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/12/261221080327.htm",
+  "title": "Hardly anyone uses this surprisingly simple way to lower blood pressure",
+  "source": "ScienceDaily",
+  "published": "2026-12-27T16:03:59+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-30",
+  "category": 3,
+  "url": "https://www.additudemag.com/how-to-let-go-of-resentment-adhd-relationships/",
+  "norm_url": "https://additudemag.com/how-to-let-go-of-resentment-adhd-relationships",
+  "title": "The Art of Releasing Resentment in Your ADHD Relationship",
+  "source": "ADDitude",
+  "published": "2026-11-27T10:42:13+00:00",
+  "focus": [
+   "ADHD"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "category": 4,
+  "url": "https://aeon.co/essays/deciding-who-belongs-is-not-a-states-prerogative",
+  "norm_url": "https://aeon.co/essays/deciding-who-belongs-is-not-a-states-prerogative",
+  "title": "Permission to belong",
+  "source": "Aeon",
+  "published": "2026-12-07T11:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-30",
+  "category": 5,
+  "url": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2026.1984540/full",
+  "norm_url": "https://frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2026.1984540/full",
+  "title": "Frontiers | Synergy research in herbal medicines: a scoping review of rationale, methods, and advances in optimizing combinations",
+  "source": "Frontiers",
+  "published": "2026-12-02T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-30",
+  "category": 6,
+  "url": "https://psyche.co/turning-points/my-fiance-doesnt-like-dogs-the-red-flag-was-my-reaction",
+  "norm_url": "https://psyche.co/turning-points/my-fiance-doesnt-like-dogs-the-red-flag-was-my-reaction",
+  "title": "The last heresy",
+  "source": "Psyche",
+  "published": "2026-12-23T11:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-30",
+  "category": 7,
+  "url": "https://www.psychologytoday.com/us/blog/the-social-lives-of-children/202612/what-happens-to-childrens-lying-over-time",
+  "norm_url": "https://psychologytoday.com/us/blog/the-social-lives-of-children/202612/what-happens-to-childrens-lying-over-time",
+  "title": "What Happens to Children's Lying Over Time?",
+  "source": "Psychology Today",
+  "published": "2026-12-29T14:06:24+00:00",
+  "focus": []
  }
 ]
