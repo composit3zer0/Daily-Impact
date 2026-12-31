@@ -356,6 +356,124 @@ def reading_rescue_round_fills_a_category_claude_left_empty():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def run_reading_with(step2, search=lambda prompt: {'urls': []}):
+    """Run the reading section offline. `step2(n, ids, prompt)` answers one category of a
+    choose-and-write call; `search(prompt)` answers web searches. URLs containing 'old'
+    are dated 2025 (too old). Returns (section html, history)."""
+    tmp = tempfile.mkdtemp()
+    saved = (er.HERE, er.HISTORY_FILE, er.fetch_feed, er.HTTP.get, claude_llm.ask)
+    try:
+        er.HISTORY_FILE = os.path.join(tmp, 'reading_history.json')
+        er.HERE = tmp
+        with open(er.HISTORY_FILE, 'w') as f:
+            json.dump([], f)
+
+        def fake_feed(url, now=None):
+            slug = re.sub(r'\W+', '-', url)[-30:]
+            title = 'New thinking on ADHD' if 'adhd' in url else 'Article'
+            return [{'title': f'{title} {i} {slug}', 'url': f'https://{er.domain_of(url)}/a/{slug}-{i}',
+                     'published': NOW - timedelta(days=i + 1), 'summary': 'teaser'} for i in range(2)], None
+
+        class R:
+            def __init__(self, url):
+                date = '2025-01-06' if 'old' in url else '2026-11-06'
+                self.url, self.status_code = url, 200
+                self.text = ('<html><head><meta property="og:title" content="T"><script type="application/'
+                             'ld+json">{"datePublished":"' + date + 'T00:00:00Z"}</script></head><body><article><p>'
+                             + 'word ' * 2400 + '</p></article></body></html>')
+
+        def fake_ask(prompt, schema=None, **kw):
+            if 'Step 1 of 2' in prompt:
+                out, taken = {}, set()
+                for n in range(1, 8):
+                    block = prompt.split(f'## Category {n}:')[1].split('## Category')[0]
+                    ids = [i for i in re.findall(r'^(F\d+) \|', block, re.M) if i not in taken][:3]
+                    taken.update(ids)
+                    out[str(n)] = ids
+                return out
+            if 'Step 2 of 2' in prompt:
+                out = {}
+                for n in schema['required']:
+                    block = prompt.split(f'## Category {n}:')[1].split('## Category')[0]
+                    out[n] = step2(n, re.findall(r'^### ([FS]\d+) \|', block, re.M), prompt)
+                return out
+            return search(prompt)
+
+        er.fetch_feed, er.HTTP.get, claude_llm.ask = fake_feed, lambda url, **kw: R(url), fake_ask
+        out = er.add_essential_reading(page(), NOW)
+        return out[out.index("Today's Essential Reading"):], json.load(open(er.HISTORY_FILE))
+    finally:
+        er.HERE, er.HISTORY_FILE, er.fetch_feed, er.HTTP.get, claude_llm.ask = saved
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def pick(ids, words=100):
+    return {'id': ids[0], 'summary': ' '.join(['insight'] * words)} if ids else {'id': None, 'reason': 'none'}
+
+
+@test
+def reading_correction_that_comes_back_empty_keeps_the_original_pick():
+    # 26 Dec 2026: category 7's pick was 121 words; the correction answered null and the
+    # category was published empty.
+    def step2(n, ids, prompt):
+        if 'CORRECTIONS NEEDED' in prompt:
+            return {'id': None, 'reason': 'could not shorten'}
+        return pick(ids, 121 if n == '7' else 100)
+    sec, hist = run_reading_with(step2)
+    assert sec.count('<a href') == 7, f"expected 7 picks, got {sec.count('<a href')}"
+    assert any(h['category'] == 7 for h in hist), 'category 7 must keep its pick'
+
+
+@test
+def reading_rescue_searches_again_when_the_first_finds_only_old_articles():
+    # 30-31 Dec 2026: rescue searches returned articles months past the limit, so the
+    # category stayed empty. The search must state the cutoff date and get a second try.
+    searches = []
+
+    def step2(n, ids, prompt):
+        if n == '4':
+            ids = [i for i in ids if i.startswith('S')] if 'RESCUE ROUND' in prompt else []
+        return pick(ids)
+
+    def search(prompt):
+        if "None of today's candidates for category 4" not in prompt:
+            return {'urls': []}
+        searches.append(prompt)
+        if len(searches) == 1:
+            return {'urls': ['https://culture.example.org/old-essay']}
+        return {'urls': ['https://culture.example.org/fresh-essay']}
+
+    sec, hist = run_reading_with(step2, search)
+    assert len(searches) == 2, f'expected a second rescue search, got {len(searches)}'
+    cutoff = (NOW - timedelta(days=er.MAX_AGE_DAYS)).strftime('%d %B %Y').lstrip('0')
+    assert cutoff in searches[0], 'rescue search must state the oldest allowed date'
+    assert 'old-essay' in searches[1] and 'too old' in searches[1], 'second search must say what failed'
+    assert 'culture.example.org/fresh-essay' in sec, 'category 4 should be rescued'
+    assert 'old-essay' not in sec, 'an article past the age limit must never be published'
+    assert sec.count('<a href') == 7, f"expected 7 picks, got {sec.count('<a href')}"
+
+
+@test
+def reading_rescue_gives_declined_feed_candidates_a_last_chance():
+    # 31 Dec 2026: category 2 had 3 verified articles, Claude declined them all ("repeats a
+    # recent theme") and the rescue search found nothing usable.
+    def step2(n, ids, prompt):
+        if n == '2' and 'RESCUE ROUND' not in prompt:
+            return {'id': None, 'reason': 'repeats a recent theme'}
+        return pick(ids)
+    sec, hist = run_reading_with(step2)
+    assert sec.count('<a href') == 7, f"expected 7 picks, got {sec.count('<a href')}"
+    assert any(h['category'] == 2 for h in hist), 'category 2 should get a pick in the rescue round'
+
+
+@test
+def reading_rescue_still_respects_a_category_with_nothing_that_fits():
+    def step2(n, ids, prompt):
+        return {'id': None, 'reason': 'nothing fits'} if n == '6' else pick(ids)
+    sec, hist = run_reading_with(step2)
+    assert sec.count('<a href') == 6 and 'nothing fits' in sec, 'an honest empty category stays empty'
+
+
 @test
 def reading_failure_never_breaks_the_briefing():
     real, real_hist = claude_llm.ask, er.HISTORY_FILE

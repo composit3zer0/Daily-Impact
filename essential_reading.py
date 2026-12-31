@@ -52,6 +52,7 @@ MIN_ARTICLE_WORDS = 350          # shorter than this is usually a teaser or a bl
 SUMMARY_WORDS = (80, 120)
 MAX_CANDIDATES_PER_CATEGORY = 12
 TITLE_SIMILARITY = 0.85          # headline match against past Daily Impact stories
+RESCUE_SEARCHES = 2              # web searches per category left without a pick
 TIME_BUDGET_SECONDS = 15 * 60    # the whole section; remaining fallback work is skipped after this
 _deadline = [float('inf')]
 
@@ -495,11 +496,15 @@ def shortlist(model, system, candidates, context_text, focus=None, history=()):
             for num, _ in CATEGORIES}
 
 
-def search_fallback(model, system, num, context_text, blocked, focus_label=None, rejected=None):
+def search_fallback(model, system, num, context_text, blocked, focus_label=None, rejected=None,
+                    now=None, failed=None):
     """Ask Claude (with web search) for candidate URLs for one category.
 
     `rejected`: why today's candidates were turned down (rescue round), so the search
     looks for articles that squarely fit the category instead.
+    `now`: states today's date and the oldest allowed publication date, so the search
+    doesn't return articles that are months too old (the most common rescue failure).
+    `failed`: URLs an earlier search returned that failed our checks, with the reason.
     """
     import claude_llm
     what = (f"article on {focus_label} (the editorial focus) for category {num}: {CATEGORY_NAMES[num]}"
@@ -507,10 +512,21 @@ def search_fallback(model, system, num, context_text, blocked, focus_label=None,
     opening = (f"None of today's candidates for category {num}: {CATEGORY_NAMES[num]} could be "
                f"recommended ({rejected.rstrip('.')}). Find articles that squarely fit this category. "
                if rejected else f"Our curated feeds have no {what} today. ")
+    if now:
+        cutoff = (now - timedelta(days=MAX_AGE_DAYS)).strftime('%d %B %Y').lstrip('0')
+        window = (f"published within the last {MAX_AGE_DAYS} days: today is "
+                  f"{now.strftime('%d %B %Y').lstrip('0')}, so only articles published on or after {cutoff}. "
+                  "Check each article's publication date before listing it; older articles are rejected")
+    else:
+        window = f"published within the last {MAX_AGE_DAYS} days"
+    if failed:
+        opening += ("An earlier search returned these URLs, which failed our checks; do not list them "
+                    "again, and avoid the same problems: "
+                    + '; '.join(f"{u} ({why})" for u, why in failed[:8]) + ". ")
     prompt = (
         opening +
-        f"Use web search to find up to 4 exceptional, freely accessible articles or essays "
-        f"{'on ' + focus_label if focus_label else 'in this category'} published within the last {MAX_AGE_DAYS} days. Exclude these paywalled or unsuitable "
+        f"Use web search to find up to 6 exceptional, freely accessible articles or essays "
+        f"{'on ' + focus_label if focus_label else 'in this category'} {window}. Exclude these paywalled or unsuitable "
         f"domains: {', '.join(blocked)}. Give the direct article URL exactly as published; do not guess "
         f"URLs. Our script will open and verify each one.\n\n{context_text}\n\n"
         'Answer with the list of URLs you found.')
@@ -684,7 +700,7 @@ def build_picks(model, report, now, today):
         if label:
             log(f"cat {num}: no verified focus article from feeds; searching for {label}")
         try:
-            urls = search_fallback(model, system, num, context_text, blocked, label)
+            urls = search_fallback(model, system, num, context_text, blocked, label, now=now)
         except Exception as e:  # noqa: BLE001
             log(f"cat {num} search fallback failed: {e}")
             continue
@@ -747,8 +763,15 @@ def build_picks(model, report, now, today):
         try:
             redo = write_summaries(model, system, verified, context_text, only=set(bad), feedback=fb)
             for num in bad:
-                if str(num) in redo:
-                    choices[str(num)] = redo[str(num)]
+                new = redo.get(str(num)) or {}
+                if new.get('id'):
+                    choices[str(num)] = new
+                elif bad[num].startswith('summary was'):
+                    # Only the length was off: keep the original pick (the final check still
+                    # requires 60-150 words) rather than lose the category to an empty answer.
+                    log(f"cat {num}: correction came back empty; keeping the original pick")
+                else:
+                    choices[str(num)] = new
         except Exception as e:  # noqa: BLE001
             log(f"correction round failed: {e}")
 
@@ -757,44 +780,68 @@ def build_picks(model, report, now, today):
     rescue = [num for num, _ in CATEGORIES if not (choices.get(str(num)) or {}).get('id')]
     if rescue:
         log(f"rescue round for categories {rescue}")
+    # Each category gets up to RESCUE_SEARCHES searches: when the first returns nothing that
+    # passes the checks (usually: too old), the next is told which URLs failed and why.
     newly = set()
     for num in rescue:
-        if out_of_time():
-            log(f"cat {num}: time budget used up, skipping rescue search")
-            break
         reason = (choices.get(str(num)) or {}).get('reason') or 'no candidate met the editorial bar'
         label = focus[num]['label'] if num in focus else None
-        try:
-            urls = search_fallback(model, system, num, context_text, blocked, label, rejected=reason)
-        except Exception as e:  # noqa: BLE001
-            log(f"cat {num} rescue search failed: {e}")
-            continue
         known = {normalize_url(v['final_url']) for v in verified[num]}
-        for _, res in verify_many([{'url': u} for u in urls]):
-            if not res['ok']:
-                log(f"cat {num} rescue rejected {res['url']}: {res['reason']}")
+        failed = []
+        for attempt in range(RESCUE_SEARCHES):
+            if out_of_time():
+                log(f"cat {num}: time budget used up, skipping rescue search")
+                break
+            try:
+                urls = search_fallback(model, system, num, context_text, blocked, label, rejected=reason,
+                                       now=now, failed=failed)
+            except Exception as e:  # noqa: BLE001
+                log(f"cat {num} rescue search failed: {e}")
                 continue
-            if not accept(res, res['title']) or normalize_url(res['final_url']) in known:
-                continue
-            art = tag_focus(num, dict(res, id=f"S{sid + 1}",
-                                      source=res.get('site_name') or domain_of(res['final_url'])))
-            if num in focus and any(v.get('focus') for v in verified[num]) and not art.get('focus'):
-                continue                    # keep the focus filter's guarantee
-            sid += 1
-            known.add(normalize_url(res['final_url']))
-            verified[num].append(art)
-            newly.add(num)
-    if newly:
+            for _, res in verify_many([{'url': u} for u in urls]):
+                if not res['ok']:
+                    log(f"cat {num} rescue rejected {res['url']}: {res['reason']}")
+                    failed.append((res['url'], res['reason']))
+                    continue
+                if not accept(res, res['title']):
+                    failed.append((res['url'], 'featured in Daily Impact before'))
+                    continue
+                if normalize_url(res['final_url']) in known:
+                    continue
+                art = tag_focus(num, dict(res, id=f"S{sid + 1}",
+                                          source=res.get('site_name') or domain_of(res['final_url'])))
+                if num in focus and any(v.get('focus') for v in verified[num]) and not art.get('focus'):
+                    failed.append((res['url'], f"not about {label}"))
+                    continue                # keep the focus filter's guarantee
+                sid += 1
+                known.add(normalize_url(res['final_url']))
+                verified[num].append(art)
+                newly.add(num)
+            if num in newly:
+                break
+            if attempt + 1 < RESCUE_SEARCHES:
+                log(f"cat {num}: rescue search found nothing usable; searching again")
+    # Every rescue category that has verified candidates (new or from the feeds) gets one more
+    # choice, with all its candidates shown. An empty category is the last resort.
+    retry = [num for num in rescue if verified[num]]
+    if retry:
         used_ids = [ch.get('id') for ch in choices.values() if isinstance(ch, dict) and ch.get('id')]
-        fb = ("RESCUE ROUND (answer only these categories): new candidates were found by a targeted "
-              "search because no pick was made earlier. Choose one that genuinely fits, or null with a "
-              "reason. Articles already used elsewhere today: " + (', '.join(used_ids) or 'none') + '.')
+        fb = ("RESCUE ROUND (answer only these categories): no pick was made earlier, so these categories "
+              "would be published empty. New candidates from a targeted search are listed with the earlier "
+              "ones (ids starting with S are new). Leaving a category empty is the last resort: choose the "
+              "best candidate that genuinely fits the category, even if it is not ideal or touches a theme "
+              "picked in recent days. Use null only if no candidate fits the category at all. "
+              "Articles already used elsewhere today: " + (', '.join(used_ids) or 'none') + '.')
         try:
-            redo = write_summaries(model, system, verified, context_text, only=newly, feedback=fb)
-            for num in newly:
-                if (redo.get(str(num)) or {}).get('id'):
-                    choices[str(num)] = redo[str(num)]
+            redo = write_summaries(model, system, verified, context_text, only=set(retry), feedback=fb)
+            for num in retry:
+                new = redo.get(str(num)) or {}
+                if new.get('id'):
+                    choices[str(num)] = new
                     log(f"cat {num}: rescued")
+                elif new.get('reason'):
+                    choices[str(num)] = new
+                    log(f"cat {num}: still no pick after rescue: {new['reason']}")
         except Exception as e:  # noqa: BLE001
             log(f"rescue summaries failed: {e}")
 
