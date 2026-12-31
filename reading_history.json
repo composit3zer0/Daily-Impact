@@ -3776,5 +3776,67 @@
   "source": "Psychology Today",
   "published": "2026-12-29T14:06:24+00:00",
   "focus": []
+ },
+ {
+  "date": "2026-12-31",
+  "category": 1,
+  "url": "https://theconversation.com/lifting-weights-may-be-more-effective-than-aerobic-exercise-for-easing-depression-297553",
+  "norm_url": "https://theconversation.com/lifting-weights-may-be-more-effective-than-aerobic-exercise-for-easing-depression-297553",
+  "title": "Lifting weights may be more effective than aerobic exercise for easing depression",
+  "source": "The Conversation",
+  "published": "2026-12-30T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-31",
+  "category": 3,
+  "url": "https://www.bphope.com/bipolar-disorder-related-conditions-diagnosis/",
+  "norm_url": "https://bphope.com/bipolar-disorder-related-conditions-diagnosis",
+  "title": "Bipolar Disorder and Related Conditions: How They’re Diagnosed and Told Apart",
+  "source": "bpHope",
+  "published": "2026-12-04T21:38:14+00:00",
+  "focus": [
+   "Bipolar disorder"
+  ]
+ },
+ {
+  "date": "2026-12-31",
+  "category": 4,
+  "url": "https://theconversation.com/problem-gaming-some-video-games-make-it-harder-to-take-a-day-off-299323",
+  "norm_url": "https://theconversation.com/problem-gaming-some-video-games-make-it-harder-to-take-a-day-off-299323",
+  "title": "Problem gaming: some video games make it harder to take a day off",
+  "source": "The Conversation",
+  "published": "2026-12-23T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-31",
+  "category": 5,
+  "url": "https://www.sciencedaily.com/releases/2026/12/261230080901.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/12/261230080901.htm",
+  "title": "Scientists discover how discarded strawberry leaves could help fight Parkinson’s",
+  "source": "ScienceDaily",
+  "published": "2026-12-30T13:40:21+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-31",
+  "category": 6,
+  "url": "https://www.psychologytoday.com/us/blog/between-insight-and-instinct/202608/are-you-seeking-sex-or-regulation",
+  "norm_url": "https://psychologytoday.com/us/blog/between-insight-and-instinct/202608/are-you-seeking-sex-or-regulation",
+  "title": "Are You Seeking Sex or Regulation?",
+  "source": "Psychology Today",
+  "published": "2026-12-30T15:57:27+00:00",
+  "focus": []
+ },
+ {
+  "date": "2026-12-31",
+  "category": 7,
+  "url": "https://www.psychologytoday.com/us/blog/challenging-kids/202612/when-parenting-feels-like-a-five-alarm-fire",
+  "norm_url": "https://psychologytoday.com/us/blog/challenging-kids/202612/when-parenting-feels-like-a-five-alarm-fire",
+  "title": "When Parenting Feels Like a Five-Alarm Fire",
+  "source": "Psychology Today",
+  "published": "2026-12-30T16:54:31+00:00",
+  "focus": []
  }
 ]
