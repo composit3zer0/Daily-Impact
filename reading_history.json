@@ -3789,25 +3789,25 @@
  },
  {
   "date": "2026-12-31",
-  "category": 3,
-  "url": "https://www.bphope.com/bipolar-disorder-related-conditions-diagnosis/",
-  "norm_url": "https://bphope.com/bipolar-disorder-related-conditions-diagnosis",
-  "title": "Bipolar Disorder and Related Conditions: How They’re Diagnosed and Told Apart",
-  "source": "bpHope",
-  "published": "2026-12-04T21:38:14+00:00",
-  "focus": [
-   "Bipolar disorder"
-  ]
+  "category": 2,
+  "url": "https://www.deseret.com/faith/2026/12/27/top-faith-religion-stories-from-2026/",
+  "norm_url": "https://deseret.com/faith/2026/12/27/top-faith-religion-stories-from-2026",
+  "title": "From AI debates to Gen Z revival: Faith stories that shaped 2026",
+  "source": "Deseret News",
+  "published": "2026-12-27T11:00:00+00:00",
+  "focus": []
  },
  {
   "date": "2026-12-31",
-  "category": 4,
-  "url": "https://theconversation.com/problem-gaming-some-video-games-make-it-harder-to-take-a-day-off-299323",
-  "norm_url": "https://theconversation.com/problem-gaming-some-video-games-make-it-harder-to-take-a-day-off-299323",
-  "title": "Problem gaming: some video games make it harder to take a day off",
-  "source": "The Conversation",
-  "published": "2026-12-23T00:00:00+00:00",
-  "focus": []
+  "category": 3,
+  "url": "https://www.additudemag.com/how-to-deal-with-shame-adhd-late-diagnosis/",
+  "norm_url": "https://additudemag.com/how-to-deal-with-shame-adhd-late-diagnosis",
+  "title": "“ADHD Treatment Changed My Life. But It Didn’t Heal My Shame.”",
+  "source": "ADDitude",
+  "published": "2026-12-30T10:56:53+00:00",
+  "focus": [
+   "ADHD"
+  ]
  },
  {
   "date": "2026-12-31",
@@ -3822,21 +3822,21 @@
  {
   "date": "2026-12-31",
   "category": 6,
-  "url": "https://www.psychologytoday.com/us/blog/between-insight-and-instinct/202608/are-you-seeking-sex-or-regulation",
-  "norm_url": "https://psychologytoday.com/us/blog/between-insight-and-instinct/202608/are-you-seeking-sex-or-regulation",
-  "title": "Are You Seeking Sex or Regulation?",
+  "url": "https://www.psychologytoday.com/us/blog/women-who-stray/202612/is-problematic-porn-use-actually-normal",
+  "norm_url": "https://psychologytoday.com/us/blog/women-who-stray/202612/is-problematic-porn-use-actually-normal",
+  "title": "Is \"Problematic\" Porn Use Actually Normal?",
   "source": "Psychology Today",
-  "published": "2026-12-30T15:57:27+00:00",
+  "published": "2026-12-31T00:14:22+00:00",
   "focus": []
  },
  {
   "date": "2026-12-31",
   "category": 7,
-  "url": "https://www.psychologytoday.com/us/blog/challenging-kids/202612/when-parenting-feels-like-a-five-alarm-fire",
-  "norm_url": "https://psychologytoday.com/us/blog/challenging-kids/202612/when-parenting-feels-like-a-five-alarm-fire",
-  "title": "When Parenting Feels Like a Five-Alarm Fire",
-  "source": "Psychology Today",
-  "published": "2026-12-30T16:54:31+00:00",
+  "url": "https://hechingerreport.org/head-start-faces-trump-administration-overhaul/",
+  "norm_url": "https://hechingerreport.org/head-start-faces-trump-administration-overhaul",
+  "title": "Head Start faces Trump administration overhaul",
+  "source": "The Hechinger Report",
+  "published": "2026-12-30T06:00:00+00:00",
   "focus": []
  }
 ]
