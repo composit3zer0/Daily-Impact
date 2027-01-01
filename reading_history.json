@@ -3838,5 +3838,77 @@
   "source": "The Hechinger Report",
   "published": "2026-12-30T06:00:00+00:00",
   "focus": []
+ },
+ {
+  "date": "2027-01-01",
+  "category": 1,
+  "url": "https://www.sciencedaily.com/releases/2026/12/261220235612.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/12/261220235612.htm",
+  "title": "Vitamin D could cut cancer deaths by 13%, but only for certain people",
+  "source": "ScienceDaily",
+  "published": "2026-12-28T14:50:22+00:00",
+  "focus": []
+ },
+ {
+  "date": "2027-01-01",
+  "category": 2,
+  "url": "https://catholicphilly.com/2026/12/vatican/this-week-pope-leo-leads-catholic-dialogue-with-other-churches-other-religions/",
+  "norm_url": "https://catholicphilly.com/2026/12/vatican/this-week-pope-leo-leads-catholic-dialogue-with-other-churches-other-religions",
+  "title": "This Week: Pope Leo Leads Catholic Dialogue with Other Churches, Other Religions - CatholicPhilly",
+  "source": "CatholicPhilly",
+  "published": "2026-12-04T18:07:35+00:00",
+  "focus": []
+ },
+ {
+  "date": "2027-01-01",
+  "category": 3,
+  "url": "https://www.bphope.com/bipolar-booze-a-one-sided-relationship/",
+  "norm_url": "https://bphope.com/bipolar-booze-a-one-sided-relationship",
+  "title": "Self-Medicating Bipolar Disorder With Alcohol",
+  "source": "bpHope",
+  "published": "2026-12-23T15:11:24+00:00",
+  "focus": [
+   "Bipolar disorder"
+  ]
+ },
+ {
+  "date": "2027-01-01",
+  "category": 4,
+  "url": "https://www.pewresearch.org/newsletter/weekly-roundup/weekly-12-26-26-striking-findings/",
+  "norm_url": "https://pewresearch.org/newsletter/weekly-roundup/weekly-12-26-26-striking-findings",
+  "title": "⚡Striking findings from 2026",
+  "source": "Pew Research Center",
+  "published": "2026-11-20T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2027-01-01",
+  "category": 5,
+  "url": "https://theconversation.com/cold-water-swimming-while-pregnant-what-the-limited-research-says-298521",
+  "norm_url": "https://theconversation.com/cold-water-swimming-while-pregnant-what-the-limited-research-says-298521",
+  "title": "Cold water swimming while pregnant: what the limited research says",
+  "source": "The Conversation",
+  "published": "2026-12-27T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2027-01-01",
+  "category": 6,
+  "url": "https://www.psychologytoday.com/us/blog/head-games/202612/what-makes-a-woman-finally-decide-to-divorce",
+  "norm_url": "https://psychologytoday.com/us/blog/head-games/202612/what-makes-a-woman-finally-decide-to-divorce",
+  "title": "What Makes a Woman Finally Decide to Divorce?",
+  "source": "Psychology Today",
+  "published": "2026-12-31T20:01:40+00:00",
+  "focus": []
+ },
+ {
+  "date": "2027-01-01",
+  "category": 7,
+  "url": "https://www.additudemag.com/what-makes-a-good-parent-neurodivergent-family/",
+  "norm_url": "https://additudemag.com/what-makes-a-good-parent-neurodivergent-family",
+  "title": "“I’m Giving My Daughter What I Needed as a Child. But Is It What She Needs?”",
+  "source": "ADDitude",
+  "published": "2026-12-31T10:22:20+00:00",
+  "focus": []
  }
 ]
