@@ -3910,5 +3910,77 @@
   "source": "ADDitude",
   "published": "2026-12-31T10:22:20+00:00",
   "focus": []
+ },
+ {
+  "date": "2027-01-02",
+  "category": 1,
+  "url": "https://theconversation.com/feeling-lonely-from-time-to-time-is-normal-but-persistent-loneliness-may-have-implications-for-brain-health-298993",
+  "norm_url": "https://theconversation.com/feeling-lonely-from-time-to-time-is-normal-but-persistent-loneliness-may-have-implications-for-brain-health-298993",
+  "title": "Feeling lonely from time to time is normal – but persistent loneliness may have implications for brain health",
+  "source": "The Conversation",
+  "published": "2026-12-21T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2027-01-02",
+  "category": 2,
+  "url": "https://www.deseret.com/faith/2026/11/18/muslims-surpass-christians-2035-united-states-pew/",
+  "norm_url": "https://deseret.com/faith/2026/11/18/muslims-surpass-christians-2035-united-states-pew",
+  "title": "America’s Christian majority is projected to fall below half by 2070",
+  "source": "Deseret News",
+  "published": "2026-11-18T22:27:44+00:00",
+  "focus": []
+ },
+ {
+  "date": "2027-01-02",
+  "category": 3,
+  "url": "https://www.sciencedaily.com/releases/2026/12/261220024143.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/12/261220024143.htm",
+  "title": "Autism’s many genetic causes may share a surprising biological connection",
+  "source": "ScienceDaily",
+  "published": "2026-12-27T00:46:06+00:00",
+  "focus": [
+   "Autism"
+  ]
+ },
+ {
+  "date": "2027-01-02",
+  "category": 4,
+  "url": "https://theconversation.com/ai-cheating-from-smart-glasses-to-wireless-earphones-forces-south-korea-to-redesign-national-exams-297036",
+  "norm_url": "https://theconversation.com/ai-cheating-from-smart-glasses-to-wireless-earphones-forces-south-korea-to-redesign-national-exams-297036",
+  "title": "AI cheating, from smart glasses to wireless earphones, forces South Korea to redesign national exams",
+  "source": "The Conversation",
+  "published": "2026-12-13T00:00:00+00:00",
+  "focus": []
+ },
+ {
+  "date": "2027-01-02",
+  "category": 5,
+  "url": "https://www.sciencedaily.com/releases/2026/12/261218221248.htm",
+  "norm_url": "https://sciencedaily.com/releases/2026/12/261218221248.htm",
+  "title": "A natural compound in green tea may help build muscle and fight fat",
+  "source": "ScienceDaily",
+  "published": "2027-01-01T15:05:26+00:00",
+  "focus": []
+ },
+ {
+  "date": "2027-01-02",
+  "category": 6,
+  "url": "https://www.psychologytoday.com/us/blog/mindful-relationships/202612/who-does-the-dishes-shows-up-in-your-stress-hormones",
+  "norm_url": "https://psychologytoday.com/us/blog/mindful-relationships/202612/who-does-the-dishes-shows-up-in-your-stress-hormones",
+  "title": "Who Does the Dishes Shows Up in Your Stress Hormones",
+  "source": "Psychology Today",
+  "published": "2027-01-02T00:13:26+00:00",
+  "focus": []
+ },
+ {
+  "date": "2027-01-02",
+  "category": 7,
+  "url": "https://www.psychologytoday.com/us/blog/the-algorithmic-mind/202612/before-children-get-ai-ask-who-it-was-tested-on",
+  "norm_url": "https://psychologytoday.com/us/blog/the-algorithmic-mind/202612/before-children-get-ai-ask-who-it-was-tested-on",
+  "title": "Before Children Get AI, Ask Who It Was Tested On",
+  "source": "Psychology Today",
+  "published": "2027-01-01T16:57:49+00:00",
+  "focus": []
  }
 ]
